@@ -214,6 +214,9 @@ final class CreatePageTreeCommand extends Command
 
     /**
      * Siblings are chained with a negative pid ("after this page"), so they keep the order of the definition.
+     *
+     * @param array<int|string, array<string, mixed>> $pages
+     * @param list<array<string, mixed>> $definitions
      */
     private function addPages(array &$pages, array $definitions, string $parent): void
     {
@@ -256,6 +259,7 @@ final class CreatePageTreeCommand extends Command
     }
 
     /**
+     * @param array<string, array<int|string, array<string, mixed>>> $data
      * @return array<string, int> NEW id => uid
      */
     private function process(array $data): array

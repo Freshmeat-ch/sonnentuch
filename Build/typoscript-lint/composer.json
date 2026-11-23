@@ -1,0 +1,11 @@
+{
+  "description": "Separate install: typo3-typoscript-lint does not support Symfony 8, which TYPO3 14 requires.",
+  "require-dev": {
+    "helmich/typo3-typoscript-lint": "^3.3"
+  },
+  "config": {
+    "platform": {
+      "php": "8.4.0"
+    }
+  }
+}

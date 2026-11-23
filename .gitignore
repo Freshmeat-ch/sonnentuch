@@ -13,6 +13,8 @@ CLAUDE.md
 /var
 /node_modules
 /.vite/
+/.php-cs-fixer.cache
+/Build/typoscript-lint/vendor
 
 
 # TYPO3

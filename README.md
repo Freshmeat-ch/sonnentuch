@@ -91,6 +91,20 @@ ohne JS führen sie auf die Seite.
 - Noch offen: Content-Block-CTypes in der Indexer-Konfiguration (Feld «Content element types») ergänzen, sobald es sie
   gibt; Templates und Styling der Suche (heute ke_search-Standard).
 
+## Code-Qualität
+
+```bash
+ddev exec vendor/bin/phpstan analyse                    # PHPStan, Stufe 8 (phpstan.neon)
+ddev exec vendor/bin/php-cs-fixer fix --dry-run --diff  # TYPO3-Codestil (.php-cs-fixer.dist.php)
+ddev exec vendor/bin/typo3 fluid:analyze                # Fluid-Templates (*.fluid.html)
+
+# TypoScript/TSconfig: eigene Installation, weil typo3-typoscript-lint Symfony 8 (TYPO3 14) nicht unterstützt
+ddev composer --working-dir=Build/typoscript-lint install
+ddev exec Build/typoscript-lint/vendor/bin/typoscript-lint -c Build/typoscript-lint/TypoScriptLint.yml
+```
+
+Alle vier laufen ohne Befund. Geprüft wird nur das Sitepackage.
+
 ## Datenmigration
 
 Quelle ist die bestehende sonnentuch.ch (TYPO3 im Nicht-Composer-Modus, Extensions u. a. `siteconfig`, `powermail`).
@@ -135,6 +149,8 @@ Am 23.11.2026 durchgegangen.
 | 15 | Git | `composer.lock` im Repo; `CLAUDE.md` bleibt in `.gitignore` |
 | 16 | E-Mail-Schutz | JS-Verschlüsselung (`spamProtectEmailAddresses = 2`), Anzeige mit «(at)» |
 | 17 | Fluid-Templates | Endung `.fluid.html` (v14-Konvention, prüfbar mit `typo3 fluid:analyze`) – Abweichung von ZHAW |
+| 18 | Sprachdateien | TYPO3-Konvention: `locallang*.xlf` englisch, `de.locallang*.xlf` deutsch, 2 Leerzeichen eingerückt |
+| 19 | Code-Qualität | PHPStan Stufe 8 (Skill-Vorgabe wäre 10: verlangt Typprüfungen für jeden DB-Wert), PHP-CS-Fixer mit `typo3/coding-standards`, TypoScript-Lint mit 2 Leerzeichen (TYPO3-Standard) |
 
 ## Offene Punkte
 

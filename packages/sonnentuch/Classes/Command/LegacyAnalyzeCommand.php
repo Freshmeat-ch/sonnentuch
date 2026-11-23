@@ -116,15 +116,16 @@ final class LegacyAnalyzeCommand extends Command
      */
     private function columnNames(DbalConnection $connection, string $table): array
     {
-        return array_map(
+        return array_values(array_map(
             static fn($column): string => $column->getName(),
             $connection->createSchemaManager()->listTableColumns($table)
-        );
+        ));
     }
 
     /**
      * Default-language pages only; translations follow their default page in the mapping.
      *
+     * @param list<string> $columns
      * @return array<int, list<array<string, mixed>>> pid => pages
      */
     private function fetchPages(DbalConnection $connection, array $columns): array
@@ -153,6 +154,11 @@ final class LegacyAnalyzeCommand extends Command
         return array_column(array_map(static fn(array $row): array => [(int)$row['pid'], (int)$row['c']], $rows), 1, 0);
     }
 
+    /**
+     * @param list<string> $lines
+     * @param array<int, list<array<string, mixed>>> $pages
+     * @param array<int, int> $contentByPage
+     */
     private function appendTree(array &$lines, array $pages, array $contentByPage, int $pid, int $depth): void
     {
         foreach ($pages[$pid] ?? [] as $page) {
@@ -192,6 +198,9 @@ final class LegacyAnalyzeCommand extends Command
 
     /**
      * new_uid stays empty: the target page in the new tree is decided by hand, then used for content migration and redirects.
+     *
+     * @param array<int, list<array<string, mixed>>> $pages
+     * @param list<string> $columns
      */
     private function writeMappingTemplate(string $file, array $pages, array $columns): void
     {
