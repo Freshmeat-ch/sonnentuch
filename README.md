@@ -42,13 +42,13 @@ packages/sonnentuch/          Sitepackage: Key «sonnentuch», Paket «variabel/
   Configuration/Sets/         Site Set: TypoScript, Page-TSconfig, Settings-Definitionen
   Configuration/TCA/Overrides/pages.php   Navigationsfelder der Seiten (Tab «Navigation»)
   Resources/Private/Frontend/ CSS, JS, Fonts aus dem HTML-Template (Vite-Entry: js/main.js)
-  Resources/Private/Templates/ PAGEVIEW: Layouts/, Pages/<Backend-Layout>.html, Partials/; ContentElements/ für Plugins
+  Resources/Private/Templates/ PAGEVIEW: Layouts/, Pages/<Backend-Layout>.fluid.html, Partials/; ContentElements/ für Plugins
   Resources/Public/Images/    Logos, Piktogramme, Platzhalterfotos aus dem Template
 ```
 
 ### Seiten-Templates
 
-`PAGEVIEW` wählt das Template nach Backend-Layout: `Start` → `Pages/Start.html`, `Default` → `Pages/Default.html`.
+`PAGEVIEW` wählt das Template nach Backend-Layout: `Start` → `Pages/Start.fluid.html`, `Default` → `Pages/Default.fluid.html`.
 Die Startseite hat `Start`, alle Unterseiten erben `Default` (backend_layout_next_level).
 
 ### Navigation
@@ -86,7 +86,7 @@ ohne JS führen sie auf die Seite.
 - Index aufbauen: `ddev exec vendor/bin/typo3 ke_search:indexing`. Seiten ohne Inhaltselemente werden nicht indexiert –
   der Index ist leer, bis es Inhalte gibt.
 - Ohne `fluid_styled_content` fehlt `lib.contentElement`, über das ke_search seine Plugins rendert. Es ist im Sitepackage
-  definiert (`setup.typoscript`, Template `Templates/ContentElements/Generic.html`), wie im Content-Blocks-Guide
+  definiert (`setup.typoscript`, Template `Templates/ContentElements/Generic.fluid.html`), wie im Content-Blocks-Guide
   «Installation without Fluid Styled Content» beschrieben.
 - Noch offen: Content-Block-CTypes in der Indexer-Konfiguration (Feld «Content element types») ergänzen, sobald es sie
   gibt; Templates und Styling der Suche (heute ke_search-Standard).
@@ -134,6 +134,7 @@ Am 23.11.2026 durchgegangen.
 | 14 | Sprache | Nur Deutsch (`de_CH`, Basis `/`) |
 | 15 | Git | `composer.lock` im Repo; `CLAUDE.md` bleibt in `.gitignore` |
 | 16 | E-Mail-Schutz | JS-Verschlüsselung (`spamProtectEmailAddresses = 2`), Anzeige mit «(at)» |
+| 17 | Fluid-Templates | Endung `.fluid.html` (v14-Konvention, prüfbar mit `typo3 fluid:analyze`) – Abweichung von ZHAW |
 
 ## Offene Punkte
 
