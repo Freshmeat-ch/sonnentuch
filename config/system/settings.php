@@ -29,11 +29,11 @@ return [
         'backend' => [
             'backendFavicon' => '',
             'backendLogo' => '',
-            'loginBackgroundImage' => '',
+            'loginBackgroundImage' => 'EXT:sonnentuch/Resources/Public/Images/hero.jpg',
             'loginFootnote' => '',
-            'loginHighlightColor' => '',
-            'loginLogo' => '',
-            'loginLogoAlt' => '',
+            'loginHighlightColor' => '#ffd400',
+            'loginLogo' => 'EXT:sonnentuch/Resources/Public/Images/logo-positive.png',
+            'loginLogoAlt' => 'Sonnentuch',
         ],
         'ke_search' => [
             'additionalWordCharacters' => '',

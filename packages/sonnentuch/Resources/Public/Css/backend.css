@@ -1,0 +1,4 @@
+/* The "fresh" theme derives header, sidebar and accents from this core token; not a public API, check on TYPO3 updates. */
+[data-theme=fresh] {
+    --token-color-primary-base: #ffd400;
+}
