@@ -1,21 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-    <file source-language="en" target-language="de" datatype="plaintext" original="EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf">
-        <body>
-            <trans-unit id="backendLayout.default"><source>Standard</source><target>Standard</target></trans-unit>
-            <trans-unit id="backendLayout.start"><source>Home page</source><target>Startseite</target></trans-unit>
-            <trans-unit id="backendLayout.column.main"><source>Content</source><target>Inhalt</target></trans-unit>
-            <trans-unit id="pages.tab.navigation"><source>Navigation</source><target>Navigation</target></trans-unit>
-            <trans-unit id="pages.palette.navigation"><source>Megamenu</source><target>Megamenü</target></trans-unit>
-            <trans-unit id="pages.tx_sonnentuch_nav_icon"><source>Pictogram</source><target>Piktogramm</target></trans-unit>
-            <trans-unit id="pages.tx_sonnentuch_nav_icon.description"><source>Shown in front of product groups in the megamenu.</source><target>Erscheint vor Produktgruppen im Megamenü.</target></trans-unit>
-            <trans-unit id="pages.tx_sonnentuch_nav_highlight"><source>Highlight column</source><target>In grauer Spalte rechts</target></trans-unit>
-            <trans-unit id="pages.tx_sonnentuch_nav_highlight.description"><source>Shows the entry in the sand-coloured right column of the megamenu.</source><target>Zeigt den Eintrag im Megamenü in der hellgrauen Spalte rechts.</target></trans-unit>
-            <trans-unit id="pages.tx_sonnentuch_nav_link_label"><source>Teaser link label</source><target>Linktext Teaser</target></trans-unit>
-            <trans-unit id="pages.tx_sonnentuch_nav_link_label.description"><source>With an abstract, the entry becomes a teaser with this link.</source><target>Mit einer Kurzfassung wird der Eintrag im Megamenü zum Teaser mit diesem Link.</target></trans-unit>
-            <trans-unit id="pages.tx_sonnentuch_nav_overview_label"><source>Overview link label</source><target>Linktext Übersicht</target></trans-unit>
-            <trans-unit id="pages.tx_sonnentuch_nav_overview_label.description"><source>Main navigation only: link at the bottom of the megamenu, e.g. «All products at a glance».</source><target>Nur Hauptmenü: Link unten im Megamenü, z. B. «Alle Produkte im Überblick».</target></trans-unit>
-            <trans-unit id="pages.tx_sonnentuch_nav_hide_in_footer"><source>Hide in footer</source><target>Nicht im Footer zeigen</target></trans-unit>
-        </body>
-    </file>
+  <file source-language="en" datatype="plaintext" original="EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf">
+    <body>
+      <trans-unit id="backendLayout.default">
+        <source>Default</source>
+      </trans-unit>
+      <trans-unit id="backendLayout.start">
+        <source>Home page</source>
+      </trans-unit>
+      <trans-unit id="backendLayout.column.main">
+        <source>Content</source>
+      </trans-unit>
+      <trans-unit id="pages.tab.navigation">
+        <source>Navigation</source>
+      </trans-unit>
+      <trans-unit id="pages.palette.navigation">
+        <source>Megamenu</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_sonnentuch_nav_icon">
+        <source>Pictogram</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_sonnentuch_nav_icon.description">
+        <source>Shown in front of product groups in the megamenu.</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_sonnentuch_nav_highlight">
+        <source>Highlight column</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_sonnentuch_nav_highlight.description">
+        <source>Shows the entry in the sand-coloured right column of the megamenu.</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_sonnentuch_nav_link_label">
+        <source>Teaser link label</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_sonnentuch_nav_link_label.description">
+        <source>With an abstract, the entry becomes a teaser with this link.</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_sonnentuch_nav_overview_label">
+        <source>Overview link label</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_sonnentuch_nav_overview_label.description">
+        <source>Main navigation only: link at the bottom of the megamenu, e.g. «All products at a glance».</source>
+      </trans-unit>
+      <trans-unit id="pages.tx_sonnentuch_nav_hide_in_footer">
+        <source>Hide in footer</source>
+      </trans-unit>
+    </body>
+  </file>
 </xliff>
