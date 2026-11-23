@@ -1,0 +1,35 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Inline and blocking, so the attribute is set before the first paint: otherwise the hero would briefly
+    fade in on repeat visits. If storage is blocked, the script throws and the animation simply runs again.</f:comment>
+<f:asset.script identifier="heroSeen" priority="1" inline="1">
+    if (sessionStorage.getItem('hero-seen')) document.documentElement.setAttribute('data-hero-seen', '');
+    else sessionStorage.setItem('hero-seen', '1');
+</f:asset.script>
+
+<section class="hero hero-animated relative isolate overflow-hidden bg-white" aria-labelledby="hero-title-{data.uid}">
+    <f:image image="{data.image.0}" width="1600" class="hero-image" />
+
+    <div class="hero-sun" aria-hidden="true"></div>
+
+    <div class="hero-content flex flex-col items-start gap-5 lg:gap-7">
+        <h1 id="hero-title-{data.uid}">{data.header}</h1>
+        <f:if condition="{data.lead}">
+            <p class="text-lead">{data.lead -> f:format.nl2br()}</p>
+        </f:if>
+        <f:if condition="{data.primary_link} || {data.secondary_link}">
+            <div class="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+                <f:if condition="{data.primary_link}">
+                    <f:render partial="Button" arguments="{variant: 'primary', label: data.primary_label, href: '{f:uri.typolink(parameter: data.primary_link)}'}" />
+                </f:if>
+                <f:if condition="{data.secondary_link}">
+                    <f:render partial="Button" arguments="{variant: 'secondary', label: data.secondary_label, href: '{f:uri.typolink(parameter: data.secondary_link)}'}" />
+                </f:if>
+            </div>
+        </f:if>
+    </div>
+
+    <a class="hero-scroll absolute right-header-gutter bottom-12 hidden size-10 place-items-center rounded-full border border-slate lg:grid" href="#intro" aria-label="Weiter zum Inhalt">
+        <svg class="size-4.5" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.75 3.65v10.2M13.13 9.48l-4.38 4.37-4.37-4.37"/></svg>
+    </a>
+</section>
+</html>

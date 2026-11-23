@@ -53,8 +53,13 @@ page {
   }
 }
 
-# Plugins (ke_search) render through lib.contentElement, which is otherwise defined by fluid_styled_content.
-lib.contentElement = FLUIDTEMPLATE
-lib.contentElement {
-  templateRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/ContentElements/
+lib {
+  # Plugins (ke_search) render through lib.contentElement, which is otherwise defined by fluid_styled_content.
+  contentElement = FLUIDTEMPLATE
+  contentElement {
+    templateRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/ContentElements/
+  }
+
+  # Shared partials (Button, …) for Content Blocks; each block's own partials (path 20) take precedence.
+  contentBlock.partialRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/Partials/
 }

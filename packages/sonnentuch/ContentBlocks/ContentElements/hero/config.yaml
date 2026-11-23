@@ -1,0 +1,32 @@
+name: variabel/hero
+typeName: variabel_hero
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: header
+    useExistingField: true
+    required: true
+  - identifier: lead
+    type: Textarea
+    rows: 3
+  - identifier: image
+    useExistingField: true
+    minitems: 1
+    maxitems: 1
+  - identifier: buttons
+    type: Tab
+  - identifier: primary_button
+    type: Palette
+    fields:
+      - identifier: primary_label
+        type: Text
+      - identifier: primary_link
+        type: Link
+  - identifier: secondary_button
+    type: Palette
+    fields:
+      - identifier: secondary_label
+        type: Text
+      - identifier: secondary_link
+        type: Link
