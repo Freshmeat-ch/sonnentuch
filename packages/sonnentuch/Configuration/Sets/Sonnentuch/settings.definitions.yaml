@@ -74,7 +74,7 @@ settings:
     label: 'Instagram-Profil'
     category: sonnentuch.contact
     type: string
-    default: 'https://www.instagram.com/'
+    default: 'https://www.instagram.com/sonnentuch/'
   sonnentuch.contact.madeInSg:
     label: 'Link «Made in St.Gallen»'
     category: sonnentuch.contact
