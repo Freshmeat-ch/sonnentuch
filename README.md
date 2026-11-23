@@ -38,7 +38,8 @@ ddev launch /typo3
 config/sites/sonnentuch/      Site (Set «variabel/sonnentuch», Settings mit Seiten-IDs, 404)
 config/additionalConfiguration/Development/DDEVContext.php   DB, Mailpit, Verbindung «Legacy»
 packages/sonnentuch/          Sitepackage: Key «sonnentuch», Paket «variabel/sonnentuch», Namespace Variabel\Sonnentuch
-  ContentBlocks/              Inhaltselemente (noch leer)
+  ContentBlocks/              Inhaltselemente (noch leer); `ddev exec vendor/bin/typo3 make:content-block` nimmt Vendor
+                              und Extension aus `content-blocks.yaml`
   Configuration/Sets/         Site Set: TypoScript, Page-TSconfig, Settings-Definitionen
   Configuration/TCA/Overrides/pages.php   Navigationsfelder der Seiten (Tab «Navigation»)
   Resources/Private/Frontend/ CSS, JS, Fonts aus dem HTML-Template (Vite-Entry: js/main.js)
