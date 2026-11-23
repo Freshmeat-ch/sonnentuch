@@ -1,56 +1,56 @@
 {
-    "name": "sonnentuch/website",
-    "description": "Sonnentuch AG – TYPO3 Website",
-    "license": "proprietary",
-    "type": "project",
-    "config": {
-        "allow-plugins": {
-            "typo3/class-alias-loader": true,
-            "typo3/cms-composer-installers": true
-        },
-        "platform": {
-            "php": "8.4.0"
-        },
-        "sort-packages": true
-    },
-    "require": {
-        "tpwd/ke_search": "^7.5",
-        "typo3/cms-backend": "^14.3",
-        "typo3/cms-belog": "^14.3",
-        "typo3/cms-beuser": "^14.3",
-        "typo3/cms-core": "^14.3",
-        "typo3/cms-extbase": "^14.3",
-        "typo3/cms-filelist": "^14.3",
-        "typo3/cms-filemetadata": "^14.3",
-        "typo3/cms-fluid": "^14.3",
-        "typo3/cms-frontend": "^14.3",
-        "typo3/cms-info": "^14.3",
-        "typo3/cms-install": "^14.3",
-        "typo3/cms-lowlevel": "^14.3",
-        "typo3/cms-recycler": "^14.3",
-        "typo3/cms-redirects": "^14.3",
-        "typo3/cms-rte-ckeditor": "^14.3",
-        "typo3/cms-seo": "^14.3",
-        "typo3/cms-setup": "^14.3",
-        "typo3/cms-tstemplate": "^14.3",
-        "typo3/cms-viewpage": "^14.3",
-        "variabel/sonnentuch": "@dev"
-    },
-    "scripts": {
-        "post-update-cmd": [
-            "php ./vendor/bin/typo3 database:updateschema",
-            "php ./vendor/bin/typo3 install:fixfolderstructure"
-        ]
-    },
-    "repositories": {
-        "packages": {
-            "type": "path",
-            "url": "./packages/*"
-        }
-    },
-    "require-dev": {
-        "phpstan/phpstan": "^2.3",
-        "saschaegerer/phpstan-typo3": "^3.1",
-        "typo3/coding-standards": "^0.9.0"
-    }
+	"name": "sonnentuch/website",
+	"description": "Sonnentuch AG – TYPO3 Website",
+	"license": "proprietary",
+	"type": "project",
+	"config": {
+		"allow-plugins": {
+			"typo3/class-alias-loader": true,
+			"typo3/cms-composer-installers": true
+		},
+		"platform": {
+			"php": "8.4.0"
+		},
+		"sort-packages": true
+	},
+	"require": {
+		"tpwd/ke_search": "^7.5",
+		"typo3/cms-backend": "^14.3",
+		"typo3/cms-belog": "^14.3",
+		"typo3/cms-beuser": "^14.3",
+		"typo3/cms-core": "^14.3",
+		"typo3/cms-extbase": "^14.3",
+		"typo3/cms-filelist": "^14.3",
+		"typo3/cms-filemetadata": "^14.3",
+		"typo3/cms-fluid": "^14.3",
+		"typo3/cms-frontend": "^14.3",
+		"typo3/cms-info": "^14.3",
+		"typo3/cms-install": "^14.3",
+		"typo3/cms-lowlevel": "^14.3",
+		"typo3/cms-recycler": "^14.3",
+		"typo3/cms-redirects": "^14.3",
+		"typo3/cms-rte-ckeditor": "^14.3",
+		"typo3/cms-seo": "^14.3",
+		"typo3/cms-setup": "^14.3",
+		"typo3/cms-tstemplate": "^14.3",
+		"typo3/cms-viewpage": "^14.3",
+		"variabel/sonnentuch": "@dev"
+	},
+	"scripts": {
+		"post-update-cmd": [
+			"php ./vendor/bin/typo3 database:updateschema",
+			"php ./vendor/bin/typo3 install:fixfolderstructure"
+		]
+	},
+	"repositories": {
+		"packages": {
+			"type": "path",
+			"url": "./packages/*"
+		}
+	},
+	"require-dev": {
+		"phpstan/phpstan": "^2.3",
+		"saschaegerer/phpstan-typo3": "^3.1",
+		"typo3/coding-standards": "^0.9.0"
+	}
 }

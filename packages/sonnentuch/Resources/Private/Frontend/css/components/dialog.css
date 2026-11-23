@@ -1,96 +1,96 @@
 @layer components {
-  /* Open and close transitions for the overlays (not in Figma, agreed). Closing a <dialog> removes it from the
-     top layer at once; «display» and «overlay» with allow-discrete keep it there until the exit transition is done.
-     Without support (Firefox has no «overlay» yet) the dialog simply closes without animation. */
-  @media (prefers-reduced-motion: no-preference) {
-    dialog::backdrop {
-      opacity: 0;
-      transition:
-        opacity 0.15s ease-in,
-        display 0.15s allow-discrete,
-        overlay 0.15s allow-discrete;
+    /* Open and close transitions for the overlays (not in Figma, agreed). Closing a <dialog> removes it from the
+       top layer at once; «display» and «overlay» with allow-discrete keep it there until the exit transition is done.
+       Without support (Firefox has no «overlay» yet) the dialog simply closes without animation. */
+    @media (prefers-reduced-motion: no-preference) {
+        dialog::backdrop {
+            opacity: 0;
+            transition:
+                opacity 0.15s ease-in,
+                display 0.15s allow-discrete,
+                overlay 0.15s allow-discrete;
+        }
+
+        dialog[open]::backdrop {
+            opacity: 1;
+            transition-duration: 0.2s;
+            transition-timing-function: ease-out;
+        }
+
+        @starting-style {
+            dialog[open]::backdrop {
+                opacity: 0;
+            }
+        }
+
+        /* Fabric generator and its hint: fade in while rising 12px. */
+        .dialog-rise {
+            opacity: 0;
+            translate: 0 0.75rem;
+            transition:
+                opacity 0.15s ease-in,
+                translate 0.15s ease-in,
+                display 0.15s allow-discrete,
+                overlay 0.15s allow-discrete;
+        }
+
+        .dialog-rise[open] {
+            opacity: 1;
+            translate: 0;
+            transition-duration: 0.25s;
+            transition-timing-function: ease-out;
+        }
+
+        @starting-style {
+            .dialog-rise[open] {
+                opacity: 0;
+                translate: 0 0.75rem;
+            }
+        }
+
+        /* Search: the pill starts as a circle in the middle and rolls out to both sides like an awning,
+           then its content fades in. The field has focus from the start, so typing never waits for it. */
+        .search-dialog {
+            transition:
+                display 0.2s allow-discrete,
+                overlay 0.2s allow-discrete;
+        }
+
+        .search-pill {
+            clip-path: inset(0 calc(50% - var(--pill-height) / 2) round 9999px);
+            transition: clip-path 0.2s ease-in;
+        }
+
+        .search-dialog[open] .search-pill {
+            clip-path: inset(0 round 9999px);
+            transition: clip-path 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+            /* An animation, not a transition: the close button's transition-colors utility would override it.
+               On close the content needs no fade, the pill clips it while rolling in. */
+            > * {
+                animation: search-content-in 0.2s ease-out 0.25s backwards;
+            }
+        }
+
+        @starting-style {
+            .search-dialog[open] .search-pill {
+                clip-path: inset(0 calc(50% - var(--pill-height) / 2) round 9999px);
+            }
+        }
     }
 
-    dialog[open]::backdrop {
-      opacity: 1;
-      transition-duration: 0.2s;
-      transition-timing-function: ease-out;
-    }
-
-    @starting-style {
-      dialog[open]::backdrop {
-        opacity: 0;
-      }
-    }
-
-    /* Fabric generator and its hint: fade in while rising 12px. */
-    .dialog-rise {
-      opacity: 0;
-      translate: 0 0.75rem;
-      transition:
-        opacity 0.15s ease-in,
-        translate 0.15s ease-in,
-        display 0.15s allow-discrete,
-        overlay 0.15s allow-discrete;
-    }
-
-    .dialog-rise[open] {
-      opacity: 1;
-      translate: 0;
-      transition-duration: 0.25s;
-      transition-timing-function: ease-out;
-    }
-
-    @starting-style {
-      .dialog-rise[open] {
-        opacity: 0;
-        translate: 0 0.75rem;
-      }
-    }
-
-    /* Search: the pill starts as a circle in the middle and rolls out to both sides like an awning,
-       then its content fades in. The field has focus from the start, so typing never waits for it. */
-    .search-dialog {
-      transition:
-        display 0.2s allow-discrete,
-        overlay 0.2s allow-discrete;
+    @keyframes search-content-in {
+        from {
+            opacity: 0;
+        }
     }
 
     .search-pill {
-      clip-path: inset(0 calc(50% - var(--pill-height) / 2) round 9999px);
-      transition: clip-path 0.2s ease-in;
+        --pill-height: 4rem;
+        height: var(--pill-height);
+
+        @variant lg {
+            --pill-height: 5rem;
+        }
     }
-
-    .search-dialog[open] .search-pill {
-      clip-path: inset(0 round 9999px);
-      transition: clip-path 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-
-      /* An animation, not a transition: the close button's transition-colors utility would override it.
-         On close the content needs no fade, the pill clips it while rolling in. */
-      > * {
-        animation: search-content-in 0.2s ease-out 0.25s backwards;
-      }
-    }
-
-    @starting-style {
-      .search-dialog[open] .search-pill {
-        clip-path: inset(0 calc(50% - var(--pill-height) / 2) round 9999px);
-      }
-    }
-  }
-
-  @keyframes search-content-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  .search-pill {
-    --pill-height: 4rem;
-    height: var(--pill-height);
-
-    @variant lg {
-      --pill-height: 5rem;
-    }
-  }
 }

@@ -1,7 +1,9 @@
 # Sonnentuch – TYPO3
 
-Neue Website der Sonnentuch AG (sonnentuch.ch) auf TYPO3 14 LTS mit Content Blocks, Tailwind CSS v4 und Vite.
-Aufbau analog zum ZHAW-Projekt. Design und HTML-Template: `~/WebstormProjects/variabel/sonnentuch` (Figma `Kf3ldT73QrZxtaIqoZ4Poj`).
+Neue Website der Sonnentuch AG (sonnentuch.ch) auf TYPO3 14 LTS mit Content
+Blocks, Tailwind CSS v4 und Vite. Aufbau analog zum ZHAW-Projekt. Design und
+HTML-Template: `~/WebstormProjects/variabel/sonnentuch` (Figma
+`Kf3ldT73QrZxtaIqoZ4Poj`).
 
 ## Setup
 
@@ -16,9 +18,12 @@ ddev launch /typo3
 ```
 
 - Frontend: https://sonnentuch.ddev.site
-- Vite-Dev-Server: https://vite.sonnentuch.ddev.site (Add-on `s2b/ddev-vite-sidecar`; startet mit dem Projekt über
-  `.ddev/config.vite-daemon.yaml`; Hot Reload für CSS/JS, Full Reload bei `.html`)
-- Produktions-Build: `ddev npm run build` → `public/_assets/vite/` (wird verwendet, wenn `VITE_SERVER_URI` nicht gesetzt ist)
+- Vite-Dev-Server: https://vite.sonnentuch.ddev.site (Add-on
+  `s2b/ddev-vite-sidecar`; startet mit dem Projekt über
+  `.ddev/config.vite-daemon.yaml`; Hot Reload für CSS/JS, Full Reload bei
+  `.html`)
+- Produktions-Build: `ddev npm run build` → `public/_assets/vite/` (wird
+  verwendet, wenn `VITE_SERVER_URI` nicht gesetzt ist)
 - Backend-Login lokal: siehe Kommentar am Ende von `.env.example`
 
 | Was | Version |
@@ -49,13 +54,15 @@ packages/sonnentuch/          Sitepackage: Key «sonnentuch», Paket «variabel/
 
 ### Seiten-Templates
 
-`PAGEVIEW` wählt das Template nach Backend-Layout: `Start` → `Pages/Start.fluid.html`, `Default` → `Pages/Default.fluid.html`.
-Die Startseite hat `Start`, alle Unterseiten erben `Default` (backend_layout_next_level).
+`PAGEVIEW` wählt das Template nach Backend-Layout: `Start` →
+`Pages/Start.fluid.html`, `Default` → `Pages/Default.fluid.html`. Die Startseite
+hat `Start`, alle Unterseiten erben `Default` (backend_layout_next_level).
 
 ### Navigation
 
-Header, Megamenü, mobile Navigation und Footer lesen den Seitenbaum (MenuProcessor, 3 Ebenen). Was in
-`navigation.json` des Templates stand, sind jetzt Seiteneigenschaften (Tab «Navigation»):
+Header, Megamenü, mobile Navigation und Footer lesen den Seitenbaum
+(MenuProcessor, 3 Ebenen). Was in `navigation.json` des Templates stand, sind
+jetzt Seiteneigenschaften (Tab «Navigation»):
 
 | navigation.json | TYPO3 |
 |---|---|
@@ -68,29 +75,37 @@ Header, Megamenü, mobile Navigation und Footer lesen den Seitenbaum (MenuProces
 | `service`, `legal` | Unterseiten der Ordner «Servicenavigation» und «Rechtliches» |
 | `cta` | Site-Setting `sonnentuch.pages.dealerSearch` |
 
-Links auf die Stoffgenerator-Seite (auch Shortcuts darauf) bekommen `data-fabric-generator` und öffnen das Overlay;
-ohne JS führen sie auf die Seite.
+Links auf die Stoffgenerator-Seite (auch Shortcuts darauf) bekommen
+`data-fabric-generator` und öffnen das Overlay; ohne JS führen sie auf die
+Seite.
 
 ### Site-Settings
 
 `config/sites/sonnentuch/settings.yaml`, im Backend unter Sites → Settings:
 
-- `sonnentuch.pages.*` – Seiten-IDs: Servicenavigation, Rechtliches, Fachhändlersuche, Stoffgenerator, Suche
-- `sonnentuch.contact.*` – Footer: Firma, Strasse, PLZ/Ort, Telefon, E-Mail, Instagram-Profil, Link «Made in St.Gallen»
+- `sonnentuch.pages.*` – Seiten-IDs: Servicenavigation, Rechtliches,
+  Fachhändlersuche, Stoffgenerator, Suche
+- `sonnentuch.contact.*` – Footer: Firma, Strasse, PLZ/Ort, Telefon, E-Mail,
+  Instagram-Profil, Link «Made in St.Gallen»
 - `sonnentuch.typekitId` – Adobe Fonts Kit
 
 ### Suche (ke_search)
 
-- Seite «Suche» enthält Suchbox (`ke_search_pi1`) und Resultatliste (`ke_search_pi2`).
+- Seite «Suche» enthält Suchbox (`ke_search_pi1`) und Resultatliste
+  (`ke_search_pi2`).
 - Index und Indexer-Konfiguration «Seiten» liegen im Ordner «Suchindex».
-- Suchdialog im Header und Suchfeld der mobilen Navigation senden `tx_kesearch_pi1[sword]` an die Seite «Suche».
-- Index aufbauen: `ddev exec vendor/bin/typo3 ke_search:indexing`. Seiten ohne Inhaltselemente werden nicht indexiert –
-  der Index ist leer, bis es Inhalte gibt.
-- Ohne `fluid_styled_content` fehlt `lib.contentElement`, über das ke_search seine Plugins rendert. Es ist im Sitepackage
-  definiert (`setup.typoscript`, Template `Templates/ContentElements/Generic.fluid.html`), wie im Content-Blocks-Guide
-  «Installation without Fluid Styled Content» beschrieben.
-- Noch offen: Content-Block-CTypes in der Indexer-Konfiguration (Feld «Content element types») ergänzen, sobald es sie
-  gibt; Templates und Styling der Suche (heute ke_search-Standard).
+- Suchdialog im Header und Suchfeld der mobilen Navigation senden
+  `tx_kesearch_pi1[sword]` an die Seite «Suche».
+- Index aufbauen: `ddev exec vendor/bin/typo3 ke_search:indexing`. Seiten ohne
+  Inhaltselemente werden nicht indexiert – der Index ist leer, bis es Inhalte
+  gibt.
+- Ohne `fluid_styled_content` fehlt `lib.contentElement`, über das ke_search
+  seine Plugins rendert. Es ist im Sitepackage definiert (`setup.typoscript`,
+  Template `Templates/ContentElements/Generic.fluid.html`), wie im
+  Content-Blocks-Guide «Installation without Fluid Styled Content» beschrieben.
+- Noch offen: Content-Block-CTypes in der Indexer-Konfiguration (Feld «Content
+  element types») ergänzen, sobald es sie gibt; Templates und Styling der Suche
+  (heute ke_search-Standard).
 
 ## Code-Qualität
 
@@ -108,8 +123,9 @@ Alle vier laufen ohne Befund. Geprüft wird nur das Sitepackage.
 
 ## Datenmigration
 
-Quelle ist die bestehende sonnentuch.ch (TYPO3 im Nicht-Composer-Modus, Extensions u. a. `siteconfig`, `powermail`).
-Die alte Datenbank liegt lokal in einer eigenen Datenbank `legacy`, TYPO3 liest sie über die Verbindung `Legacy`.
+Quelle ist die bestehende sonnentuch.ch (TYPO3 im Nicht-Composer-Modus,
+Extensions u. a. `siteconfig`, `powermail`). Die alte Datenbank liegt lokal in
+einer eigenen Datenbank `legacy`, TYPO3 liest sie über die Verbindung `Legacy`.
 
 ```bash
 cp .env.example .env                       # SSH- und DB-Zugang des alten Servers eintragen
@@ -121,11 +137,14 @@ ddev exec vendor/bin/typo3 sonnentuch:legacy:analyze
 ```
 
 `sonnentuch:legacy:analyze` schreibt (nur lesend):
-- `var/legacy/inventory.md` – Seitenbaum, Inhaltselemente nach CType, Plugins, Extension-Tabellen, Dateien und Referenzen
-- `var/legacy/pages.csv` – Mapping-Vorlage alte Seite → neue Seite (`new_uid` von Hand ausfüllen)
+- `var/legacy/inventory.md` – Seitenbaum, Inhaltselemente nach CType, Plugins,
+  Extension-Tabellen, Dateien und Referenzen
+- `var/legacy/pages.csv` – Mapping-Vorlage alte Seite → neue Seite (`new_uid`
+  von Hand ausfüllen)
 
-Nächste Schritte (noch nicht gebaut, hängen vom Inventar ab): Inhalte pro CType in die Content Blocks übernehmen,
-`fileadmin` kopieren und FAL-Referenzen übertragen, Redirects alte URL → neue Seite aus `pages.csv` erzeugen.
+Nächste Schritte (noch nicht gebaut, hängen vom Inventar ab): Inhalte pro CType
+in die Content Blocks übernehmen, `fileadmin` kopieren und FAL-Referenzen
+übertragen, Redirects alte URL → neue Seite aus `pages.csv` erzeugen.
 
 ## Entscheide
 
@@ -152,10 +171,13 @@ Am 23.11.2026 durchgegangen.
 | 17 | Fluid-Templates | Endung `.fluid.html` (v14-Konvention, prüfbar mit `typo3 fluid:analyze`) – Abweichung von ZHAW |
 | 18 | Sprachdateien | TYPO3-Konvention: `locallang*.xlf` englisch, `de.locallang*.xlf` deutsch, 2 Leerzeichen eingerückt |
 | 19 | Code-Qualität | PHPStan Stufe 8 (Skill-Vorgabe wäre 10: verlangt Typprüfungen für jeden DB-Wert), PHP-CS-Fixer mit `typo3/coding-standards`, TypoScript-Lint mit 2 Leerzeichen (TYPO3-Standard) |
+| 20 | Editorconfig | Vorlage aus `typo3/coding-standards` unverändert; Dateien angepasst (JSON/NEON mit Tabs, CSS 4 Leerzeichen, JS 2) |
 
 ## Offene Punkte
 
-- Instagram-Profil-URL und Link «Made in St.Gallen» fehlen (Site-Settings, heute `https://www.instagram.com/` bzw. `#`).
+- Instagram-Profil-URL und Link «Made in St.Gallen» fehlen (Site-Settings, heute
+  `https://www.instagram.com/` bzw. `#`).
 - Stoffgenerator: iframe-URL fehlt, Overlay zeigt den Platzhalter.
-- Ungenutzte Bilder aus dem Template, z. B. `Resources/Public/Images/logo-negative.svg`.
+- Ungenutzte Bilder aus dem Template, z. B.
+  `Resources/Public/Images/logo-negative.svg`.
 - Datenmigration: Dump bzw. SSH-Zugang des alten Servers.

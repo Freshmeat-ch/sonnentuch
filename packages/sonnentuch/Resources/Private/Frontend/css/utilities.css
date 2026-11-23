@@ -1,14 +1,14 @@
 /* Content stays 1200px wide and centred above 1440px; the gutter is the padding. */
 @utility container-page {
-  width: 100%;
-  max-width: calc(var(--container-page) + 2 * var(--spacing-gutter));
-  margin-inline: auto;
-  padding-inline: var(--spacing-gutter);
+    width: 100%;
+    max-width: calc(var(--container-page) + 2 * var(--spacing-gutter));
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
 }
 
 /* Start padding that lines content up with container-page, for elements that run to the viewport edge
    (one half of a split section). Use on a direct flex child of a full-width row: the percentage then
    resolves against the row width, not the child's own width. */
 @utility ps-content {
-  padding-inline-start: max(var(--spacing-gutter), calc((100% - var(--container-page)) / 2));
+    padding-inline-start: max(var(--spacing-gutter), calc((100% - var(--container-page)) / 2));
 }

@@ -1,58 +1,58 @@
 @layer components {
-  /* Product gallery (Figma «Galerie»): white round arrows on the image, active thumbnail framed in yellow.
-     Hover is not in Figma (see TODO.md): arrows turn yellow, thumbnails get the frame.
-     Both strips are endless carousels moved by gallery.js; without JS the first image shows. */
-  .gallery-arrow {
-    @apply absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white text-primary;
-    @apply transition-colors hover:bg-yellow focus-visible:bg-yellow;
-    box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
-  }
-
-  /* pan-y: horizontal swipes go to gallery.js, vertical ones still scroll the page. */
-  .gallery-track {
-    @apply flex touch-pan-y select-none;
-
-    & > li {
-      @apply w-full shrink-0;
-    }
-  }
-
-  /* Four thumbnails per row; the strip runs on beyond the visible ones. */
-  .gallery-thumbs {
-    --gap: 0.5rem;
-    --slot: calc((100% - 3 * var(--gap)) / 4);
-    @apply relative overflow-hidden;
-
-    @variant sm {
-      --gap: 1rem;
+    /* Product gallery (Figma «Galerie»): white round arrows on the image, active thumbnail framed in yellow.
+       Hover is not in Figma (see TODO.md): arrows turn yellow, thumbnails get the frame.
+       Both strips are endless carousels moved by gallery.js; without JS the first image shows. */
+    .gallery-arrow {
+        @apply absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white text-primary;
+        @apply transition-colors hover:bg-yellow focus-visible:bg-yellow;
+        box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
     }
 
-    & > ul {
-      @apply flex touch-pan-y select-none;
-      gap: var(--gap);
+    /* pan-y: horizontal swipes go to gallery.js, vertical ones still scroll the page. */
+    .gallery-track {
+        @apply flex touch-pan-y select-none;
+
+        & > li {
+            @apply w-full shrink-0;
+        }
     }
 
-    & > ul > li {
-      flex: none;
-      width: var(--slot);
+    /* Four thumbnails per row; the strip runs on beyond the visible ones. */
+    .gallery-thumbs {
+        --gap: 0.5rem;
+        --slot: calc((100% - 3 * var(--gap)) / 4);
+        @apply relative overflow-hidden;
+
+        @variant sm {
+            --gap: 1rem;
+        }
+
+        & > ul {
+            @apply flex touch-pan-y select-none;
+            gap: var(--gap);
+        }
+
+        & > ul > li {
+            flex: none;
+            width: var(--slot);
+        }
     }
-  }
 
-  /* The frame on the first slot stays put while the strip slides beneath it
-     (Figma note «Der gelbe Rahmen bleibt links»). */
-  .gallery-frame {
-    @apply pointer-events-none absolute inset-y-0 left-0 border-4 border-yellow;
-    width: var(--slot);
-  }
-
-  /* The frame is an overlay: an inset shadow on the button would sit behind the image. */
-  .gallery-thumb {
-    @apply relative block aspect-4/3 w-full overflow-hidden bg-line;
-    @apply after:absolute after:inset-0 after:border-yellow after:transition-[border-width] hover:after:border-4;
-
-    /* The button takes the pointer: a dragged image would start native drag-and-drop instead of a swipe. */
-    img {
-      @apply pointer-events-none size-full object-cover;
+    /* The frame on the first slot stays put while the strip slides beneath it
+       (Figma note «Der gelbe Rahmen bleibt links»). */
+    .gallery-frame {
+        @apply pointer-events-none absolute inset-y-0 left-0 border-4 border-yellow;
+        width: var(--slot);
     }
-  }
+
+    /* The frame is an overlay: an inset shadow on the button would sit behind the image. */
+    .gallery-thumb {
+        @apply relative block aspect-4/3 w-full overflow-hidden bg-line;
+        @apply after:absolute after:inset-0 after:border-yellow after:transition-[border-width] hover:after:border-4;
+
+        /* The button takes the pointer: a dragged image would start native drag-and-drop instead of a swipe. */
+        img {
+            @apply pointer-events-none size-full object-cover;
+        }
+    }
 }

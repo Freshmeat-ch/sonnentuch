@@ -1,24 +1,24 @@
 @layer components {
-  /* Yellow dot in front of labels and links (Figma «Punkt», 12px). Figma lifts it by 1.5px, which puts it
-     1.2px too high with Vectora in the browser: the caps render 0.6px above the geometric centre, so the dot
-     is lifted by 0.6px via translate (sub-pixel precise, unlike margin); measured: ≤ 0.2px off. */
-  .dot {
-    @apply size-3 -translate-y-[0.6px] shrink-0 rounded-full bg-yellow;
-  }
-
-  /* Bullet list with small yellow dots (Figma «Punkt»: 6px dot, 12px to the text, 20px between items).
-     The dot sits on the x-height middle of the first line, slightly above the line box centre. */
-  .list-dot {
-    @apply flex flex-col gap-5;
-
-    & > li {
-      @apply relative pl-4.5;
-
-      &::before {
-        @apply absolute left-0 size-1.5 rounded-full bg-yellow;
-        content: "";
-        top: calc(0.5lh - 0.3em);
-      }
+    /* Yellow dot in front of labels and links (Figma «Punkt», 12px). Figma lifts it by 1.5px, which puts it
+       1.2px too high with Vectora in the browser: the caps render 0.6px above the geometric centre, so the dot
+       is lifted by 0.6px via translate (sub-pixel precise, unlike margin); measured: ≤ 0.2px off. */
+    .dot {
+        @apply size-3 -translate-y-[0.6px] shrink-0 rounded-full bg-yellow;
     }
-  }
+
+    /* Bullet list with small yellow dots (Figma «Punkt»: 6px dot, 12px to the text, 20px between items).
+       The dot sits on the x-height middle of the first line, slightly above the line box centre. */
+    .list-dot {
+        @apply flex flex-col gap-5;
+
+        & > li {
+            @apply relative pl-4.5;
+
+            &::before {
+                @apply absolute left-0 size-1.5 rounded-full bg-yellow;
+                content: "";
+                top: calc(0.5lh - 0.3em);
+            }
+        }
+    }
 }

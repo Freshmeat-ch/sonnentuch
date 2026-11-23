@@ -1,28 +1,28 @@
 {
-  "name": "variabel/sonnentuch",
-  "type": "typo3-cms-extension",
-  "description": "Sitepackage Sonnentuch AG",
-  "license": "proprietary",
-  "require": {
-    "typo3/cms-core": "^14.3",
-    "friendsoftypo3/content-blocks": "^2.4",
-    "helhum/typo3-console": "^9.0",
-    "praetorius/vite-asset-collector": "^2.0"
-  },
-  "authors": [
-    {
-      "name": "Cornel Widmer",
-      "role": "Developer"
-    }
-  ],
-  "autoload": {
-    "psr-4": {
-      "Variabel\\Sonnentuch\\": "Classes"
-    }
-  },
-  "extra": {
-    "typo3/cms": {
-      "extension-key": "sonnentuch"
-    }
-  }
+	"name": "variabel/sonnentuch",
+	"type": "typo3-cms-extension",
+	"description": "Sitepackage Sonnentuch AG",
+	"license": "proprietary",
+	"require": {
+		"typo3/cms-core": "^14.3",
+		"friendsoftypo3/content-blocks": "^2.4",
+		"helhum/typo3-console": "^9.0",
+		"praetorius/vite-asset-collector": "^2.0"
+	},
+	"authors": [
+		{
+			"name": "Cornel Widmer",
+			"role": "Developer"
+		}
+	],
+	"autoload": {
+		"psr-4": {
+			"Variabel\\Sonnentuch\\": "Classes"
+		}
+	},
+	"extra": {
+		"typo3/cms": {
+			"extension-key": "sonnentuch"
+		}
+	}
 }

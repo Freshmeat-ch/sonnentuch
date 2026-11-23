@@ -1,85 +1,85 @@
 /* Latin subset only; the font is used for digits. */
 @font-face {
-  font-family: "Rajdhani";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../fonts/rajdhani-400.woff2") format("woff2");
+    font-family: "Rajdhani";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/rajdhani-400.woff2") format("woff2");
 }
 
 @layer base {
-  body {
-    @apply bg-white font-sans text-body text-primary antialiased;
-  }
-
-  /* Element defaults, so headings from the TYPO3 rich text editor are styled without classes. */
-  h1 {
-    /* Figma: Roman on mobile, Light from tablet up. */
-    @apply text-h1 font-normal md:font-light;
-  }
-
-  h2 {
-    @apply text-h2;
-  }
-
-  h3 {
-    @apply text-h3;
-  }
-
-  h4 {
-    @apply text-h4;
-  }
-
-  /* Accordions use <details>; the chevron icon replaces the native marker. */
-  summary {
-    list-style: none;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  /* In-page jumps (jump navigation, hero scroll circle) glide instead of cutting. */
-  html {
-    @apply motion-safe:scroll-smooth;
-  }
-
-  /* Reduced motion switches every hover/state transition off in one place, including classes added later in Fluid.
-     !important beats inline styles; in the base layer it also beats important utilities (layer order reverses for !important).
-     JS animations (gallery, accordion) check the media query themselves. */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    ::before,
-    ::after {
-      transition-duration: 0s !important;
+    body {
+        @apply bg-white font-sans text-body text-primary antialiased;
     }
-  }
 
-  /* Overlays (fabric generator, search): the page shows through dimmed (Figma: opaque charcoal, changed on request). */
-  dialog::backdrop {
-    background: color-mix(in srgb, var(--color-charcoal) 70%, transparent);
-  }
+    /* Element defaults, so headings from the TYPO3 rich text editor are styled without classes. */
+    h1 {
+        /* Figma: Roman on mobile, Light from tablet up. */
+        @apply text-h1 font-normal md:font-light;
+    }
 
-  /* Set by mobile-nav.js while the mobile navigation is open: the page behind must not scroll.
-     Same for open modal dialogs (fabric generator, search). */
-  html[data-mobile-nav-open],
-  html:has(dialog[open]:modal) {
-    overflow: hidden;
-  }
+    h2 {
+        @apply text-h2;
+    }
 
-  /* Keeps the space of a classic scrollbar reserved, so the page does not shift sideways when the lock above hides it.
-     No effect with overlay scrollbars (macOS default, mobile). */
-  html {
-    scrollbar-gutter: stable;
-  }
+    h3 {
+        @apply text-h3;
+    }
 
-  /* Tailwind v4 resets buttons to the default cursor. */
-  button:not(:disabled) {
-    @apply cursor-pointer;
-  }
+    h4 {
+        @apply text-h4;
+    }
 
-  /* One visible focus style for all links and buttons, matching .btn. */
-  :is(a, button):focus-visible {
-    @apply rounded-xs outline-2 outline-offset-2 outline-charcoal;
-  }
+    /* Accordions use <details>; the chevron icon replaces the native marker. */
+    summary {
+        list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    /* In-page jumps (jump navigation, hero scroll circle) glide instead of cutting. */
+    html {
+        @apply motion-safe:scroll-smooth;
+    }
+
+    /* Reduced motion switches every hover/state transition off in one place, including classes added later in Fluid.
+       !important beats inline styles; in the base layer it also beats important utilities (layer order reverses for !important).
+       JS animations (gallery, accordion) check the media query themselves. */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            transition-duration: 0s !important;
+        }
+    }
+
+    /* Overlays (fabric generator, search): the page shows through dimmed (Figma: opaque charcoal, changed on request). */
+    dialog::backdrop {
+        background: color-mix(in srgb, var(--color-charcoal) 70%, transparent);
+    }
+
+    /* Set by mobile-nav.js while the mobile navigation is open: the page behind must not scroll.
+       Same for open modal dialogs (fabric generator, search). */
+    html[data-mobile-nav-open],
+    html:has(dialog[open]:modal) {
+        overflow: hidden;
+    }
+
+    /* Keeps the space of a classic scrollbar reserved, so the page does not shift sideways when the lock above hides it.
+       No effect with overlay scrollbars (macOS default, mobile). */
+    html {
+        scrollbar-gutter: stable;
+    }
+
+    /* Tailwind v4 resets buttons to the default cursor. */
+    button:not(:disabled) {
+        @apply cursor-pointer;
+    }
+
+    /* One visible focus style for all links and buttons, matching .btn. */
+    :is(a, button):focus-visible {
+        @apply rounded-xs outline-2 outline-offset-2 outline-charcoal;
+    }
 }

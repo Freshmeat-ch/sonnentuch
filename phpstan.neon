@@ -1,8 +1,8 @@
 includes:
-  - vendor/saschaegerer/phpstan-typo3/extension.neon
+	- vendor/saschaegerer/phpstan-typo3/extension.neon
 
 parameters:
-  level: 8
-  paths:
-    - packages/sonnentuch/Classes
-    - packages/sonnentuch/Configuration
+	level: 8
+	paths:
+		- packages/sonnentuch/Classes
+		- packages/sonnentuch/Configuration

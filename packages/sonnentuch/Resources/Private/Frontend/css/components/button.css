@@ -1,34 +1,34 @@
 @layer components {
-  /* Figma: 34px high, 24px side padding, 3px top padding to optically centre the caps.
-     With Vectora in the browser 3px puts the caps 0.8px low; 2px leaves 0.3px (measured). */
-  .btn {
-    @apply inline-flex h-8.5 items-center justify-center rounded-full px-6 pt-0.5 text-label leading-none whitespace-nowrap uppercase;
-    @apply transition-colors duration-200 ease-out;
-    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal;
-  }
+    /* Figma: 34px high, 24px side padding, 3px top padding to optically centre the caps.
+       With Vectora in the browser 3px puts the caps 0.8px low; 2px leaves 0.3px (measured). */
+    .btn {
+        @apply inline-flex h-8.5 items-center justify-center rounded-full px-6 pt-0.5 text-label leading-none whitespace-nowrap uppercase;
+        @apply transition-colors duration-200 ease-out;
+        @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal;
+    }
 
-  /* Hover colours are not defined in Figma (see TODO.md): filled buttons shift tone,
-     outlined buttons fill. Keyboard focus gets the same colours. */
-  .btn-primary {
-    @apply bg-slate text-inverse;
-    @apply hover:bg-charcoal focus-visible:bg-charcoal;
-  }
+    /* Hover colours are not defined in Figma (see TODO.md): filled buttons shift tone,
+       outlined buttons fill. Keyboard focus gets the same colours. */
+    .btn-primary {
+        @apply bg-slate text-inverse;
+        @apply hover:bg-charcoal focus-visible:bg-charcoal;
+    }
 
-  /* Inset shadow instead of border: Figma strokes are "inside" and must not change the size. */
-  .btn-secondary {
-    @apply text-primary;
-    @apply hover:bg-slate hover:text-inverse focus-visible:bg-slate focus-visible:text-inverse;
-    box-shadow: inset 0 0 0 1.5px var(--color-slate);
-  }
+    /* Inset shadow instead of border: Figma strokes are "inside" and must not change the size. */
+    .btn-secondary {
+        @apply text-primary;
+        @apply hover:bg-slate hover:text-inverse focus-visible:bg-slate focus-visible:text-inverse;
+        box-shadow: inset 0 0 0 1.5px var(--color-slate);
+    }
 
-  .btn-inverse {
-    @apply text-inverse focus-visible:outline-white;
-    @apply hover:bg-white hover:text-primary focus-visible:bg-white focus-visible:text-primary;
-    box-shadow: inset 0 0 0 1.5px var(--color-white);
-  }
+    .btn-inverse {
+        @apply text-inverse focus-visible:outline-white;
+        @apply hover:bg-white hover:text-primary focus-visible:bg-white focus-visible:text-primary;
+        box-shadow: inset 0 0 0 1.5px var(--color-white);
+    }
 
-  .btn-yellow {
-    @apply bg-yellow text-primary;
-    @apply hover:bg-charcoal hover:text-yellow focus-visible:bg-charcoal focus-visible:text-yellow;
-  }
+    .btn-yellow {
+        @apply bg-yellow text-primary;
+        @apply hover:bg-charcoal hover:text-yellow focus-visible:bg-charcoal focus-visible:text-yellow;
+    }
 }
