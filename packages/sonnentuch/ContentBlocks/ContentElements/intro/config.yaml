@@ -1,0 +1,38 @@
+name: variabel/intro
+typeName: variabel_intro
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: header
+    useExistingField: true
+    required: true
+  - identifier: lead
+    type: Textarea
+    rows: 3
+  - identifier: text
+    type: Textarea
+    rows: 5
+  - identifier: cta
+    type: Palette
+    fields:
+      - identifier: link_label
+        type: Text
+      - identifier: link_target
+        type: Link
+  - identifier: figures
+    type: Collection
+    labelField:
+      - value
+      - label
+    maxitems: 4
+    fields:
+      - identifier: value
+        type: Text
+        required: true
+      - identifier: label
+        type: Text
+        required: true
+      - identifier: text
+        type: Textarea
+        rows: 3

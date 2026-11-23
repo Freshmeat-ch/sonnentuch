@@ -1,0 +1,37 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Preview"/>
+
+<f:comment>Empty on purpose: suppresses the core header, the title is shown in the content.</f:comment>
+<f:section name="Header"></f:section>
+
+<f:section name="Content">
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
+        <p style="margin:0; font-weight:bold;">{data.header}</p>
+        <f:if condition="{data.lead}">
+            <p style="margin:8px 0 0; font-size:12px; color:#6b7280;">{data.lead -> f:format.crop(maxCharacters: 120, append: '…')}</p>
+        </f:if>
+        <f:if condition="{data.figures}">
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:12px; margin-top:16px;">
+                <f:for each="{data.figures}" as="figure">
+                    <div style="border:1px solid #e5e7eb; border-radius:12px; padding:12px;">
+                        <p style="margin:0; font-size:18px; font-weight:bold;">{figure.value}</p>
+                        <p style="margin:2px 0 0; font-size:11px; color:#6b7280;">{figure.label}</p>
+                    </div>
+                </f:for>
+            </div>
+        </f:if>
+    </be:link.editRecord>
+</f:section>
+
+<f:section name="Footer">
+    <f:if condition="{data.link_target}"><f:translate key="{cb:languagePath()}:palettes.cta.label"/>: {data.link_label} &nbsp;|&nbsp; </f:if>
+    <f:translate key="{cb:languagePath()}:figures.label"/>: {data.figures -> f:count()}
+</f:section>
+
+</html>

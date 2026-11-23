@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/intro">
+    <body>
+      <trans-unit id="title">
+        <source>Intro</source>
+        <target>Intro</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Page introduction with text, link and up to four key figures</source>
+        <target>Einleitung mit Text, Link und bis zu vier Kennzahlen</target>
+      </trans-unit>
+      <trans-unit id="lead.label">
+        <source>Lead text</source>
+        <target>Lead-Text</target>
+      </trans-unit>
+      <trans-unit id="text.label">
+        <source>Text</source>
+        <target>Text</target>
+      </trans-unit>
+      <trans-unit id="palettes.cta.label">
+        <source>Link</source>
+        <target>Link</target>
+      </trans-unit>
+      <trans-unit id="link_label.label">
+        <source>Label</source>
+        <target>Beschriftung</target>
+      </trans-unit>
+      <trans-unit id="link_target.label">
+        <source>Link</source>
+        <target>Link</target>
+      </trans-unit>
+      <trans-unit id="figures.label">
+        <source>Key figures</source>
+        <target>Kennzahlen</target>
+      </trans-unit>
+      <trans-unit id="figures.value.label">
+        <source>Value</source>
+        <target>Wert</target>
+      </trans-unit>
+      <trans-unit id="figures.label.label">
+        <source>Label</source>
+        <target>Bezeichnung</target>
+      </trans-unit>
+      <trans-unit id="figures.text.label">
+        <source>Text</source>
+        <target>Text</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

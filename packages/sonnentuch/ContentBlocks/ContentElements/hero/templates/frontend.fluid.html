@@ -28,8 +28,10 @@
         </f:if>
     </div>
 
-    <a class="hero-scroll absolute right-header-gutter bottom-12 hidden size-10 place-items-center rounded-full border border-slate lg:grid" href="#intro" aria-label="Weiter zum Inhalt">
+    <a class="hero-scroll absolute right-header-gutter bottom-12 hidden size-10 place-items-center rounded-full border border-slate lg:grid" href="#hero-end-{data.uid}" aria-label="Weiter zum Inhalt">
         <svg class="size-4.5" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.75 3.65v10.2M13.13 9.48l-4.38 4.37-4.37-4.37"/></svg>
     </a>
 </section>
+<f:comment>Target of the scroll circle: sits where the next element starts, whatever it is.</f:comment>
+<div id="hero-end-{data.uid}"></div>
 </html>
