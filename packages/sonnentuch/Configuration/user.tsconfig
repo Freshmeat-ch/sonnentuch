@@ -1,0 +1,5 @@
+# Edit buttons in the page module open the full editing form, not the TYPO3 14 context panel.
+setup {
+  override.contextualRecordEdit = 0
+  fields.contextualRecordEdit.disabled = 1
+}

@@ -173,11 +173,12 @@ Am 23.11.2026 durchgegangen.
 | 19 | Code-Qualität | PHPStan Stufe 8 (Skill-Vorgabe wäre 10: verlangt Typprüfungen für jeden DB-Wert), PHP-CS-Fixer mit `typo3/coding-standards`, TypoScript-Lint mit 2 Leerzeichen (TYPO3-Standard) |
 | 20 | Editorconfig | Vorlage aus `typo3/coding-standards` unverändert; Dateien angepasst (JSON/NEON mit Tabs, CSS 4 Leerzeichen, JS 2) |
 | 21 | Produkte von sonnentuch.ch | 24 Produktseiten aus dem alten Menü unter den Produktgruppen, nicht im Menü (wie Fara); Seitennamen in der URL wie auf der alten Seite. Kassettenmarkisen als fünfte Gruppe unter Terrasse & Balkon (noch ohne Piktogramm). Antriebe (Somfy, Somfy io-Homecontrol®, Elero) unter Smart Home |
+| 22 | Kontext-Panel im Seitenmodul | Für alle Benutzer aus (`Configuration/user.tsconfig`: `setup.override.contextualRecordEdit = 0`, Schalter in den Benutzereinstellungen ausgeblendet) |
 
 ## Offene Punkte
 
-- Instagram-Profil-URL und Link «Made in St.Gallen» fehlen (Site-Settings, heute
-  `https://www.instagram.com/` bzw. `#`).
+- Link «Made in St.Gallen» fehlt (Site-Setting `sonnentuch.contact.madeInSg`,
+  heute `#`).
 - Stoffgenerator: iframe-URL fehlt, Overlay zeigt den Platzhalter.
 - Produkte: Piktogramm für Kassettenmarkisen fehlt (Megamenü zeigt einen leeren
   Kreis). Noch nicht zugeordnet: Stoffe (Sonnacryl, Sonnplus), Beschriftungen,
