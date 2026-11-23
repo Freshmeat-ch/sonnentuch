@@ -1,0 +1,7 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Params: variant (primary, secondary, inverse, yellow), label, href (without: &lt;button&gt;), fabricGenerator (opens the overlay)</f:comment>
+<f:if condition="{href}">
+    <f:then><a class="btn btn-{variant}" href="{href}"{f:if(condition: fabricGenerator, then: ' data-fabric-generator')}>{label}</a></f:then>
+    <f:else><button class="btn btn-{variant}" type="button">{label}</button></f:else>
+</f:if>
+</html>

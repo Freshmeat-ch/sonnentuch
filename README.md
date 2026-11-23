@@ -1,0 +1,145 @@
+# Sonnentuch – TYPO3
+
+Neue Website der Sonnentuch AG (sonnentuch.ch) auf TYPO3 14 LTS mit Content Blocks, Tailwind CSS v4 und Vite.
+Aufbau analog zum ZHAW-Projekt. Design und HTML-Template: `~/WebstormProjects/variabel/sonnentuch` (Figma `Kf3ldT73QrZxtaIqoZ4Poj`).
+
+## Setup
+
+```bash
+ddev start
+ddev composer install
+ddev npm install
+ddev exec vendor/bin/typo3 setup ...                 # nur bei neuer DB
+ddev exec vendor/bin/typo3 sonnentuch:pagetree:create # Seitenbaum, Suche und Suchindex anlegen (nur auf leerer Root)
+ddev exec vendor/bin/typo3 ke_search:indexing         # Suchindex aufbauen
+ddev launch /typo3
+```
+
+- Frontend: https://sonnentuch.ddev.site
+- Vite-Dev-Server: https://vite.sonnentuch.ddev.site (Add-on `s2b/ddev-vite-sidecar`; startet mit dem Projekt über
+  `.ddev/config.vite-daemon.yaml`; Hot Reload für CSS/JS, Full Reload bei `.html`)
+- Produktions-Build: `ddev npm run build` → `public/_assets/vite/` (wird verwendet, wenn `VITE_SERVER_URI` nicht gesetzt ist)
+- Backend-Login lokal: siehe Kommentar am Ende von `.env.example`
+
+| Was | Version |
+|---|---|
+| PHP | 8.4 |
+| MariaDB | 10.11 |
+| TYPO3 | 14.3 |
+| friendsoftypo3/content-blocks | 2.4 |
+| praetorius/vite-asset-collector | 2.0 |
+| tpwd/ke_search | 7.5 |
+| helhum/typo3-console | 9.0 |
+| Tailwind / Vite | 4.3 / 8.3 |
+
+## Struktur
+
+```
+config/sites/sonnentuch/      Site (Set «variabel/sonnentuch», Settings mit Seiten-IDs, 404)
+config/additionalConfiguration/Development/DDEVContext.php   DB, Mailpit, Verbindung «Legacy»
+packages/sonnentuch/          Sitepackage: Key «sonnentuch», Paket «variabel/sonnentuch», Namespace Variabel\Sonnentuch
+  ContentBlocks/              Inhaltselemente (noch leer)
+  Configuration/Sets/         Site Set: TypoScript, Page-TSconfig, Settings-Definitionen
+  Configuration/TCA/Overrides/pages.php   Navigationsfelder der Seiten (Tab «Navigation»)
+  Resources/Private/Frontend/ CSS, JS, Fonts aus dem HTML-Template (Vite-Entry: js/main.js)
+  Resources/Private/Templates/ PAGEVIEW: Layouts/, Pages/<Backend-Layout>.html, Partials/; ContentElements/ für Plugins
+  Resources/Public/Images/    Logos, Piktogramme, Platzhalterfotos aus dem Template
+```
+
+### Seiten-Templates
+
+`PAGEVIEW` wählt das Template nach Backend-Layout: `Start` → `Pages/Start.html`, `Default` → `Pages/Default.html`.
+Die Startseite hat `Start`, alle Unterseiten erben `Default` (backend_layout_next_level).
+
+### Navigation
+
+Header, Megamenü, mobile Navigation und Footer lesen den Seitenbaum (MenuProcessor, 3 Ebenen). Was in
+`navigation.json` des Templates stand, sind jetzt Seiteneigenschaften (Tab «Navigation»):
+
+| navigation.json | TYPO3 |
+|---|---|
+| `icon` | Piktogramm (`tx_sonnentuch_nav_icon`) |
+| `highlight` | «In grauer Spalte rechts» (`tx_sonnentuch_nav_highlight`) |
+| `text` | Kurzfassung (`abstract`) – macht den Eintrag zum Teaser |
+| `linkLabel` | Linktext Teaser (`tx_sonnentuch_nav_link_label`) |
+| `overview` | Linktext Übersicht (`tx_sonnentuch_nav_overview_label`) |
+| `footer: false` | «Nicht im Footer zeigen» (`tx_sonnentuch_nav_hide_in_footer`) |
+| `service`, `legal` | Unterseiten der Ordner «Servicenavigation» und «Rechtliches» |
+| `cta` | Site-Setting `sonnentuch.pages.dealerSearch` |
+
+Links auf die Stoffgenerator-Seite (auch Shortcuts darauf) bekommen `data-fabric-generator` und öffnen das Overlay;
+ohne JS führen sie auf die Seite.
+
+### Site-Settings
+
+`config/sites/sonnentuch/settings.yaml`, im Backend unter Sites → Settings:
+
+- `sonnentuch.pages.*` – Seiten-IDs: Servicenavigation, Rechtliches, Fachhändlersuche, Stoffgenerator, Suche
+- `sonnentuch.contact.*` – Footer: Firma, Strasse, PLZ/Ort, Telefon, E-Mail, Instagram-Profil, Link «Made in St.Gallen»
+- `sonnentuch.typekitId` – Adobe Fonts Kit
+
+### Suche (ke_search)
+
+- Seite «Suche» enthält Suchbox (`ke_search_pi1`) und Resultatliste (`ke_search_pi2`).
+- Index und Indexer-Konfiguration «Seiten» liegen im Ordner «Suchindex».
+- Suchdialog im Header und Suchfeld der mobilen Navigation senden `tx_kesearch_pi1[sword]` an die Seite «Suche».
+- Index aufbauen: `ddev exec vendor/bin/typo3 ke_search:indexing`. Seiten ohne Inhaltselemente werden nicht indexiert –
+  der Index ist leer, bis es Inhalte gibt.
+- Ohne `fluid_styled_content` fehlt `lib.contentElement`, über das ke_search seine Plugins rendert. Es ist im Sitepackage
+  definiert (`setup.typoscript`, Template `Templates/ContentElements/Generic.html`), wie im Content-Blocks-Guide
+  «Installation without Fluid Styled Content» beschrieben.
+- Noch offen: Content-Block-CTypes in der Indexer-Konfiguration (Feld «Content element types») ergänzen, sobald es sie
+  gibt; Templates und Styling der Suche (heute ke_search-Standard).
+
+## Datenmigration
+
+Quelle ist die bestehende sonnentuch.ch (TYPO3 im Nicht-Composer-Modus, Extensions u. a. `siteconfig`, `powermail`).
+Die alte Datenbank liegt lokal in einer eigenen Datenbank `legacy`, TYPO3 liest sie über die Verbindung `Legacy`.
+
+```bash
+cp .env.example .env                       # SSH- und DB-Zugang des alten Servers eintragen
+ddev legacy-pull                           # Dump holen und in «legacy» importieren
+# oder mit vorhandenem Dump:
+ddev import-db --database=legacy --file=dump.sql.gz
+
+ddev exec vendor/bin/typo3 sonnentuch:legacy:analyze
+```
+
+`sonnentuch:legacy:analyze` schreibt (nur lesend):
+- `var/legacy/inventory.md` – Seitenbaum, Inhaltselemente nach CType, Plugins, Extension-Tabellen, Dateien und Referenzen
+- `var/legacy/pages.csv` – Mapping-Vorlage alte Seite → neue Seite (`new_uid` von Hand ausfüllen)
+
+Nächste Schritte (noch nicht gebaut, hängen vom Inventar ab): Inhalte pro CType in die Content Blocks übernehmen,
+`fileadmin` kopieren und FAL-Referenzen übertragen, Redirects alte URL → neue Seite aus `pages.csv` erzeugen.
+
+## Entscheide
+
+Am 23.11.2026 durchgegangen.
+
+| # | Thema | Entscheid |
+|---|---|---|
+| 1 | TYPO3 | 14.3 LTS (ZHAW: 13.4) – bewusste Abweichung von der ZHAW-Konvention, ebenso Content Blocks 2.x, Vite AssetCollector 2.x |
+| 2 | Rendering | `PAGEVIEW` statt `FLUIDTEMPLATE` + vhs (ZHAW) |
+| 3 | Datenbank | MariaDB 10.11 |
+| 4 | Sitepackage | Key `sonnentuch`, Paket `variabel/sonnentuch`, Namespace `Variabel\Sonnentuch`, Site Set `variabel/sonnentuch` |
+| 5 | Typekit | Als Site-Setting `sonnentuch.typekitId` |
+| 6 | Vite-Proxy | Add-on `s2b/ddev-vite-sidecar` regulär installiert; Autostart des Dev-Servers in `.ddev/config.vite-daemon.yaml` |
+| 7 | Startseite | Bleibt statisch bis zu den Content Blocks. Kacheln und «Produkte entdecken» verlinken nach Menüposition (`mainNavigation.0.children.0–4`); weitere Links auf `#` |
+| 8 | Footer | Kontakt und Social-Links als Site-Settings `sonnentuch.contact.*` |
+| 9 | Seitenbaum | Korbmarkisen/Rollos unter Sonderlösungen als Shortcuts; «Inspiration» ohne Klammern; Fachhändlerbereich, Suche, 404 und Ordner «Suchindex» unter der Startseite, nicht im Menü |
+| 10 | Navigation | Fünf Seitenfelder im Tab «Navigation» plus `abstract` |
+| 11 | Stoffgenerator | Eigene Seite als Fallback-URL; `fabric-generator.js` reagiert auf `a[data-fabric-generator]` |
+| 12 | Suche | ke_search, eingebaut |
+| 13 | Migration | Vorbereitung bleibt (DB `legacy`, `legacy-pull`, `sonnentuch:legacy:analyze`) |
+| 14 | Sprache | Nur Deutsch (`de_CH`, Basis `/`) |
+| 15 | Git | `composer.lock` im Repo; `CLAUDE.md` bleibt in `.gitignore` |
+
+## Offene Punkte
+
+- **E-Mail-Schutz:** TYPO3 14 kennt `spamProtectEmailAddresses = ascii` nicht mehr (wird als 0 gelesen = aus). Die
+  Einstellung ist entfernt, E-Mail-Adressen stehen im Klartext im HTML. Entscheid offen: so lassen oder Zahl
+  (JS-Verschlüsselung, Anzeige mit «(at)»).
+- Instagram-Profil-URL und Link «Made in St.Gallen» fehlen (Site-Settings, heute `https://www.instagram.com/` bzw. `#`).
+- Stoffgenerator: iframe-URL fehlt, Overlay zeigt den Platzhalter.
+- Ungenutzte Bilder aus dem Template, z. B. `Resources/Public/Images/logo-negative.svg`.
+- Datenmigration: Dump bzw. SSH-Zugang des alten Servers.

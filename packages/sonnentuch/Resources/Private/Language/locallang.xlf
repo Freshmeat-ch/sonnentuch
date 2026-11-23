@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="de" datatype="plaintext" original="EXT:sonnentuch/Resources/Private/Language/locallang.xlf">
+        <body>
+            <trans-unit id="nav.service"><source>Servicenavigation</source></trans-unit>
+            <trans-unit id="nav.main"><source>Hauptnavigation</source></trans-unit>
+            <trans-unit id="nav.mainMobile"><source>Hauptnavigation mobil</source></trans-unit>
+            <trans-unit id="nav.footer"><source>Footer</source></trans-unit>
+            <trans-unit id="nav.menu"><source>Menü</source></trans-unit>
+            <trans-unit id="cta.dealerSearch"><source>Fachhändler finden</source></trans-unit>
+            <trans-unit id="search.open"><source>Suche öffnen</source></trans-unit>
+            <trans-unit id="search.close"><source>Suche schliessen</source></trans-unit>
+            <trans-unit id="search.label"><source>Suche</source></trans-unit>
+            <trans-unit id="search.term"><source>Suchbegriff</source></trans-unit>
+            <trans-unit id="search.placeholder"><source>Produkt oder Thema suchen …</source></trans-unit>
+            <trans-unit id="logo.alt"><source>Sonnentuch AG</source></trans-unit>
+        </body>
+    </file>
+</xliff>

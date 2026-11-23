@@ -1,0 +1,31 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Tiles depend on «Produkte» being the first main navigation entry; images are placeholders.</f:comment>
+<section class="bg-sand py-section" aria-labelledby="categories-title" data-slider>
+    <div class="container-page flex items-end justify-between gap-4">
+        <h2 id="categories-title">Für jede Situation<br>der richtige Schatten.</h2>
+        <div class="flex shrink-0 gap-2.25 lg:gap-3">
+            <button class="slider-arrow slider-arrow-prev" type="button" aria-label="Vorherige Kategorien" aria-controls="categories-track" data-slider-prev>
+                <svg class="size-5.25 -scale-x-100 lg:size-7" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h16M15.5 7.5L22 14l-6.5 6.5"/></svg>
+            </button>
+            <button class="slider-arrow slider-arrow-next" type="button" aria-label="Nächste Kategorien" aria-controls="categories-track" data-slider-next>
+                <svg class="size-5.25 lg:size-7" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h16M15.5 7.5L22 14l-6.5 6.5"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <ul id="categories-track" class="slider-track mt-8 flex gap-4 lg:mt-12 lg:gap-6" data-slider-track>
+        <li class="w-72 shrink-0 snap-start lg:w-100"><f:render partial="Start/CategoryTile" arguments="{title: 'Terrasse & Balkon', image: 'terrasse-balkon', href: mainNavigation.0.children.0.link}" /></li>
+        <li class="w-72 shrink-0 snap-start lg:w-100"><f:render partial="Start/CategoryTile" arguments="{title: 'Fenster & Fassade', image: 'fenster-fassade', href: mainNavigation.0.children.1.link}" /></li>
+        <li class="w-72 shrink-0 snap-start lg:w-100"><f:render partial="Start/CategoryTile" arguments="{title: 'Sonderlösungen', image: 'sonderloesungen', href: mainNavigation.0.children.2.link}" /></li>
+        <li class="w-72 shrink-0 snap-start lg:w-100"><f:render partial="Start/CategoryTile" arguments="{title: 'Tuchersatz', image: 'tuchersatz', href: mainNavigation.0.children.3.link}" /></li>
+        <li class="w-72 shrink-0 snap-start lg:w-100"><f:render partial="Start/CategoryTile" arguments="{title: 'Smart Home', image: 'smart-home', href: mainNavigation.0.children.4.link}" /></li>
+    </ul>
+
+    <f:comment>Progress: the dark part is one tile wide and moves with the scroll position.</f:comment>
+    <div class="container-page mt-8 lg:mt-14" aria-hidden="true">
+        <div class="h-px overflow-hidden bg-line lg:h-0.75">
+            <div class="h-full w-1/5 bg-slate" data-slider-progress></div>
+        </div>
+    </div>
+</section>
+</html>

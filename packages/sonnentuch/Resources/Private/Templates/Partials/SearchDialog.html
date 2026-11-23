@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Search overlay, opened by the magnifier in the desktop header (search.js). Below xl the mobile navigation has its own field.
+    Native &lt;dialog&gt;: focus trap, Esc and the inert page come from the browser; autofocus puts the cursor in the field.
+</f:comment>
+<dialog id="suche" class="search-dialog m-auto w-[min(56rem,calc(100%-3rem))] overflow-visible bg-transparent" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.label')}">
+    <form class="search-pill flex items-center gap-4 rounded-full bg-white pr-2.5 pl-7 lg:gap-5 lg:pl-9" role="search" action="{searchLink}">
+        <f:render partial="Icon/Search" arguments="{class: 'size-6 shrink-0 lg:size-7'}" />
+        <label class="sr-only" for="suche-q"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.term" /></label>
+        <input id="suche-q" class="w-full min-w-0 bg-transparent text-lead outline-none placeholder:text-stone" type="search" name="tx_kesearch_pi1[sword]" placeholder="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.placeholder')}" autofocus>
+        <button class="grid size-11 shrink-0 place-items-center rounded-full transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" type="button" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.close')}" data-search-close>
+            <f:render partial="Icon/Close" />
+        </button>
+    </form>
+</dialog>
+</html>

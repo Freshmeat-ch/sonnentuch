@@ -1,0 +1,5 @@
+# Empty database for the old sonnentuch.ch, so the TYPO3 connection "Legacy" always exists.
+# Fill it with: ddev import-db --database=legacy --file=<dump.sql.gz>
+hooks:
+  post-start:
+    - exec: mysql -uroot -proot -hdb -e "CREATE DATABASE IF NOT EXISTS legacy; GRANT ALL ON legacy.* TO 'db'@'%';"

@@ -1,0 +1,25 @@
+# MAC OS
+**/.DS_Store
+
+# PhpStorm IDE
+.idea
+
+# Claude Code: local settings stay private
+.claude/
+CLAUDE.md
+
+# Misc
+/vendor
+/var
+/node_modules
+/.vite/
+
+
+# TYPO3
+/public/*
+!/public/.htaccess
+!/public/robots.txt
+
+
+# Environment secrets
+.env

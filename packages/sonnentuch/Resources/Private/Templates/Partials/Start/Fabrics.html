@@ -1,0 +1,43 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<section class="overflow-hidden bg-slate py-section text-inverse" aria-labelledby="fabrics-title">
+    <f:comment>Gap 60 instead of Figma 100: the figure column is as wide as its captions, and the title needs its 756px
+        to stay on two lines at 1440px.</f:comment>
+    <div class="container-page flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-15">
+        <div class="flex max-w-189 flex-col gap-6">
+            <h2 id="fabrics-title" class="text-h1 font-normal md:font-light">Über 200 Dessins.<br>Ein Tuch für jede Fassade.</h2>
+            <p class="text-lead">Unsere eigene Sonnentuch-Kollektion vereint Sonnacryl, Sonnacryl Extra und Sonnplus – jedes Tuch wird in Gossau auf Mass konfektioniert.</p>
+        </div>
+
+        <div class="shrink-0">
+            <div class="flex gap-6 lg:gap-10">
+                <div class="flex flex-col gap-1">
+                    <p class="font-figures text-figure text-yellow">135</p>
+                    <p class="text-caption">Unistoffe</p>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <p class="font-figures text-figure text-yellow">22</p>
+                    <p class="text-caption">Blockstreifen</p>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <p class="font-figures text-figure text-yellow">41</p>
+                    <p class="text-caption">Fantasiedessins</p>
+                </div>
+            </div>
+            <p class="mt-3 text-caption">Allein in der Kollektion Sonnacryl</p>
+        </div>
+    </div>
+
+    <f:comment>Wider than the content and centred, so it is cut on both sides when narrower.
+        The SVG has 14px room on every side for the shadows; the negative margin keeps the Figma spacing.</f:comment>
+    <div class="mt-10 flex justify-center lg:mt-18" aria-hidden="true">
+        <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/fabric-fan.svg')}" alt="" width="1348" height="468" loading="lazy" class="-my-1.75 w-168.5 max-w-none shrink-0 lg:-my-3.5 lg:w-337">
+    </div>
+
+    <div class="mt-10 flex justify-center px-gutter lg:mt-18">
+        <div class="flex flex-col items-center gap-4 lg:flex-row lg:gap-7">
+            <f:render partial="Button" arguments="{variant: 'yellow', label: 'Zum Stoffgenerator', href: fabricGeneratorLink, fabricGenerator: 1}" />
+            <a class="link-pill link-pill-inverse text-caption focus-visible:outline-white" href="#">Stoffkollektion entdecken</a>
+        </div>
+    </div>
+</section>
+</html>

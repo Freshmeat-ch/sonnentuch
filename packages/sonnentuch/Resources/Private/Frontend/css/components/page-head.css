@@ -1,0 +1,61 @@
+@layer components {
+  /* Page head of sub pages (Figma «Fenster & Fassade – Übersicht», Intro): text on sand, photo inside the
+     same circle as the home page sun. Figma 1440: 660 high, circle Ø 1413 at x 726, centred vertically,
+     white ring 1.4% of the diameter outside the circle, shadow 36/36/60/8.
+     Stacked (not in Figma): photo below the text, its top edge arched like the sun on the home page.
+     The ring is a box-shadow spread: outer shadows never paint inside the circle, so the photo stays clear. */
+  .page-head {
+    @apply relative isolate flex flex-col overflow-hidden bg-sand;
+
+    @variant lg {
+      @apply flex-row items-center;
+      height: min(45.833vw, 41.25rem);
+    }
+  }
+
+  .page-head-image {
+    --radius: 125.5vw;
+    position: relative;
+    height: min(75vw, 28rem);
+
+    img {
+      clip-path: circle(var(--radius) at 50% var(--radius));
+    }
+
+    @variant lg {
+      --radius: 49.05vw;
+      position: absolute;
+      inset-block: 0;
+      left: 50.4vw;
+      right: 0;
+      height: auto;
+
+      img {
+        clip-path: circle(var(--radius) at var(--radius) 50%);
+      }
+    }
+  }
+
+  .page-head-ring {
+    --ring: calc(var(--radius) * 0.028);
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: calc(var(--radius) * 2);
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 9999px;
+    box-shadow:
+      0 0 0 var(--ring) var(--color-white),
+      0 36px 60px calc(8px + var(--ring)) rgb(0 0 0);
+
+    @variant lg {
+      top: 50%;
+      left: 0;
+      translate: 0 -50%;
+      box-shadow:
+        0 0 0 var(--ring) var(--color-white),
+        36px 36px 60px calc(8px + var(--ring)) rgb(0 0 0);
+    }
+  }
+}

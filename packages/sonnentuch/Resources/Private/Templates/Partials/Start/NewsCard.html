@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    News teaser. The whole card is clickable: the title link stretches over the card via ::after,
+    so there is one link per card and screen readers announce the title as link text.
+    Params: image (file name in Images/news), imageHeight, date, title, text, href
+</f:comment>
+<article class="group relative flex flex-col gap-4 bg-sand px-6 pt-6 pb-8 outline-offset-2 outline-charcoal has-[a:focus-visible]:outline-2">
+    <div class="overflow-hidden">
+        <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/news/{image}.jpg')}" alt="" width="800" height="{imageHeight}" loading="lazy"
+             class="h-50 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-has-[a:focus-visible]:scale-110 lg:h-65">
+    </div>
+    <p class="text-eyebrow text-secondary uppercase">{date}</p>
+    <h3><a class="after:absolute after:inset-0 focus-visible:outline-none" href="{href}">{title}</a></h3>
+    <p class="text-secondary">{text}</p>
+    <f:comment>mt-auto pushes «Weiterlesen» to the bottom so it lines up across the side-by-side cards.</f:comment>
+    <span class="mt-auto lg:pt-4" aria-hidden="true">
+        <span class="link-pill flex w-fit items-center gap-2.5 text-label uppercase group-hover:bg-yellow-light group-has-[a:focus-visible]:bg-yellow-light">
+            <span class="dot"></span>
+            Weiterlesen
+        </span>
+    </span>
+</article>
+</html>

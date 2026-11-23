@@ -1,0 +1,91 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Mobile navigation below xl, opened by the menu button in the header.
+    Accordions are native &lt;details&gt;; the shared "name" keeps one section per level open.
+    tabindex/outline-none: the panel only receives focus as a starting point, it is not interactive itself.
+</f:comment>
+<div id="mobile-nav" class="fixed inset-x-0 top-18 bottom-0 flex flex-col overflow-y-auto bg-white outline-none xl:hidden" tabindex="-1" hidden>
+    <nav class="px-6 pt-4 pb-2" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:nav.mainMobile')}">
+        <form class="pt-4 pb-2" role="search" action="{searchLink}">
+            <label class="flex h-10 items-center gap-3 rounded-full border border-line px-4.5">
+                <f:render partial="Icon/Search" arguments="{class: 'size-5 shrink-0'}" />
+                <span class="sr-only"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.label" /></span>
+                <input class="w-full min-w-0 bg-transparent text-body-s outline-none placeholder:text-stone" type="search" name="tx_kesearch_pi1[sword]" placeholder="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.placeholder')}">
+            </label>
+        </form>
+
+        <ul class="flex flex-col gap-1.5">
+            <f:for each="{mainNavigation}" as="item" iteration="iterator">
+                <li>
+                    <f:comment>The section of the current page starts open.</f:comment>
+                    <details class="group/l1" name="mobile-nav"{f:if(condition: item.active, then: ' open')}>
+                        <summary class="flex h-9 cursor-pointer items-center justify-between rounded-full bg-sand px-3 pt-0.75 text-label uppercase group-open/l1:bg-yellow">
+                            {item.title}
+                            <f:render partial="Icon/Chevron" arguments="{class: 'size-4 group-open/l1:rotate-180'}" />
+                        </summary>
+                        <ul class="pt-1 pb-2">
+                            <f:for each="{item.children}" as="group">
+                                <f:comment>The divider belongs to the title row, so an open group's items sit below the line.</f:comment>
+                                <li>
+                                    <f:if condition="{group.children}">
+                                        <f:then>
+                                            <details class="group/l2" name="mobile-nav-{iterator.index}"{f:if(condition: group.active, then: ' open')}>
+                                                <summary class="block cursor-pointer border-b border-line{f:if(condition: group.active, then: ' py-1.5')}">
+                                                    <span class="flex items-center justify-between px-3 pt-2.25 pb-1.5{f:if(condition: group.active, then: ' rounded-full bg-yellow-light')}">
+                                                        {group.title}
+                                                        <f:render partial="Icon/Chevron" arguments="{class: 'size-4 group-open/l2:rotate-180'}" />
+                                                    </span>
+                                                </summary>
+                                                <ul class="flex flex-col gap-1.5 pt-1.5 pb-3">
+                                                    <f:for each="{group.children}" as="child">
+                                                        <li>
+                                                            <f:if condition="{child.data.tx_sonnentuch_nav_icon}">
+                                                                <f:then>
+                                                                    <a class="group ml-3 flex items-center gap-3 rounded-full pr-4 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light aria-[current=true]:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>
+                                                                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-sand transition-colors group-hover:bg-yellow group-focus-visible:bg-yellow group-aria-[current=true]:bg-yellow">
+                                                                            <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/pictograms/{child.data.tx_sonnentuch_nav_icon}.svg')}" alt="" width="29" height="29" class="w-6">
+                                                                        </span>
+                                                                        {child.title}
+                                                                    </a>
+                                                                </f:then>
+                                                                <f:else>
+                                                                    <a class="flex items-center gap-2.5 rounded-full py-1 pl-3 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>
+                                                                        {child.title} <f:render partial="Icon/Arrow" />
+                                                                    </a>
+                                                                </f:else>
+                                                            </f:if>
+                                                        </li>
+                                                    </f:for>
+                                                </ul>
+                                            </details>
+                                        </f:then>
+                                        <f:else>
+                                            <a class="block border-b border-line px-3 pt-2.25 pb-1.5" {f:render(partial: 'Navigation/Link', arguments: {item: group, fabricGeneratorLink: fabricGeneratorLink})}>{group.title}</a>
+                                        </f:else>
+                                    </f:if>
+                                </li>
+                            </f:for>
+                        </ul>
+                    </details>
+                </li>
+            </f:for>
+        </ul>
+
+        <ul class="mt-1.5">
+            <f:for each="{serviceNavigation}" as="item">
+                <li class="border-b border-line">
+                    <a class="block px-3 pt-2.75 pb-2 text-label uppercase" {f:render(partial: 'Navigation/Link', arguments: {item: item, fabricGeneratorLink: fabricGeneratorLink})}>{item.title}</a>
+                </li>
+            </f:for>
+        </ul>
+    </nav>
+
+    <f:comment>Grows to fill the remaining height, like the sand area in Figma.</f:comment>
+    <div class="flex flex-1 flex-col items-start gap-4 bg-sand px-6 pt-7 pb-10">
+        <f:if condition="{mainNavigation.0.data.tx_sonnentuch_nav_overview_label}">
+            <a class="link-pill text-label uppercase" href="{mainNavigation.0.link}">{mainNavigation.0.data.tx_sonnentuch_nav_overview_label}</a>
+        </f:if>
+        <f:render partial="Button" arguments="{variant: 'yellow', label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch\')}', href: dealerSearchLink}" />
+    </div>
+</div>
+</html>

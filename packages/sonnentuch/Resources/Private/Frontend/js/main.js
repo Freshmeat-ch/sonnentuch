@@ -1,0 +1,23 @@
+// Imported here so Vite bundles it as dist/assets/main.css.
+import '../css/main.css';
+import { initAccordions } from './accordion.js';
+import { initFabricGenerator } from './fabric-generator.js';
+import { initGalleries } from './gallery.js';
+import { initJumpNav } from './jump-nav.js';
+import { initMegamenu } from './megamenu.js';
+import { initMobileNav } from './mobile-nav.js';
+import { initSearch } from './search.js';
+import { initSliders } from './slider.js';
+
+initAccordions();
+initFabricGenerator();
+initGalleries();
+initJumpNav();
+initMegamenu();
+initMobileNav();
+initSearch();
+initSliders();
+
+// Design test: ?megamenu=sonne shows the sunrise hover in the megamenu.
+const megamenuVariant = new URLSearchParams(location.search).get('megamenu');
+if (megamenuVariant) document.documentElement.dataset.megamenu = megamenuVariant;

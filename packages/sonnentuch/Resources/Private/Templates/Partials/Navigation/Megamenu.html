@@ -1,0 +1,34 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Megamenu panel for one main navigation entry. Three plain columns, then all subpages with
+    «In grauer Spalte rechts» (tx_sonnentuch_nav_highlight) stacked in a sand column.
+    Params: item, index, dealerSearchLink, fabricGeneratorLink
+</f:comment>
+<div id="megamenu-{index}" class="absolute inset-x-0 top-full bg-white shadow-header" hidden>
+    <div class="mx-auto flex max-w-header justify-between gap-6 px-header-gutter py-10">
+        <f:for each="{item.children}" as="block">
+            <f:if condition="!{block.data.tx_sonnentuch_nav_highlight}">
+                <div class="max-w-73 min-w-0 flex-1 pt-6">
+                    <f:render partial="Navigation/MegamenuBlock" arguments="{block: block, fabricGeneratorLink: fabricGeneratorLink}" />
+                </div>
+            </f:if>
+        </f:for>
+        <div class="flex w-85 shrink-0 flex-col gap-4">
+            <f:for each="{item.children}" as="block">
+                <f:if condition="{block.data.tx_sonnentuch_nav_highlight}">
+                    <div class="bg-sand p-6">
+                        <f:render partial="Navigation/MegamenuBlock" arguments="{block: block, fabricGeneratorLink: fabricGeneratorLink}" />
+                    </div>
+                </f:if>
+            </f:for>
+        </div>
+    </div>
+
+    <div class="bg-sand">
+        <div class="mx-auto flex max-w-header items-center justify-between gap-10 px-header-gutter py-5.5">
+            <f:render partial="LinkDot" arguments="{label: '{f:if(condition: item.data.tx_sonnentuch_nav_overview_label, then: item.data.tx_sonnentuch_nav_overview_label, else: item.title)}', href: item.link}" />
+            <f:render partial="Button" arguments="{variant: 'yellow', label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch\')}', href: dealerSearchLink}" />
+        </div>
+    </div>
+</div>
+</html>

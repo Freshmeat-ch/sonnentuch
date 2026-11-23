@@ -1,0 +1,62 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Desktop navigation from xl (1280px), compact until the design width (1440px). Below xl: menu button.
+    Sticky with a negative top equal to the service bar height: the service bar scrolls away, the main bar stays.
+</f:comment>
+<header class="sticky top-0 z-40 bg-white shadow-header xl:-top-9.75">
+    <nav class="hidden bg-slate xl:block" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:nav.service')}">
+        <ul class="mx-auto flex h-9.75 max-w-header justify-end gap-7 px-header-gutter pt-3 text-label-s text-inverse uppercase">
+            <f:for each="{serviceNavigation}" as="item">
+                <li><a class="link-pill link-pill-inverse focus-visible:outline-white" {f:render(partial: 'Navigation/Link', arguments: {item: item, fabricGeneratorLink: fabricGeneratorLink})}>{item.title}</a></li>
+            </f:for>
+        </ul>
+    </nav>
+
+    <div class="mx-auto flex h-18 max-w-header items-center gap-6 px-header-gutter xl:h-24 design:gap-8">
+        <f:comment>The logo image includes its reflection, so it is aligned by its top edge (Figma: 14px / 24px).
+            The link fills the bar height and clips: otherwise the image's white background covers the header shadow.</f:comment>
+        <f:link.page class="mr-auto self-stretch overflow-hidden pt-3.5 xl:pt-7 design:pt-6" pageUid="{site.rootPageId}">
+            <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/logo-positive.png')}" alt="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:logo.alt')}" width="358" height="74" class="w-69.5 xl:w-72 design:w-89">
+        </f:link.page>
+
+        <nav class="hidden xl:block" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:nav.main')}">
+            <ul class="flex gap-6 design:gap-8">
+                <f:for each="{mainNavigation}" as="item" iteration="iterator">
+                    <li>
+                        <f:comment>Padding is always there (compensated by negative margin) so the open-state pill does not shift the layout.
+                            The section of the current page gets the same yellow pill.</f:comment>
+                        <button class="group -mx-3.5 flex h-8.5 items-center gap-1.25 rounded-full px-3.5 text-label uppercase transition-colors aria-expanded:bg-yellow aria-[current=true]:bg-yellow" type="button" aria-expanded="false" aria-controls="megamenu-{iterator.index}" aria-current="{f:if(condition: item.active, then: 'true', else: 'false')}" data-megamenu-toggle>
+                            {item.title}
+                            <f:render partial="Icon/Chevron" arguments="{class: 'size-3 group-aria-expanded:rotate-180'}" />
+                        </button>
+                    </li>
+                </f:for>
+            </ul>
+        </nav>
+
+        <button class="hidden xl:block" type="button" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.open')}" aria-haspopup="dialog" aria-controls="suche" data-search-open>
+            <f:render partial="Icon/Search" arguments="{class: 'size-6'}" />
+        </button>
+
+        <div class="hidden xl:block">
+            <f:render partial="Button" arguments="{variant: 'yellow', label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch\')}', href: dealerSearchLink}" />
+        </div>
+
+        <button class="group grid size-11 place-items-center rounded-full bg-slate xl:hidden" type="button" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:nav.menu')}" aria-expanded="false" aria-controls="mobile-nav" data-mobile-nav-toggle>
+            <span class="flex w-4.5 flex-col gap-1.5 group-aria-expanded:hidden" aria-hidden="true">
+                <span class="h-0.5 bg-white"></span>
+                <span class="h-0.5 bg-white"></span>
+                <span class="h-0.5 bg-white"></span>
+            </span>
+            <svg class="hidden size-4.5 text-white group-aria-expanded:block" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg>
+        </button>
+    </div>
+
+    <f:for each="{mainNavigation}" as="item" iteration="iterator">
+        <f:render partial="Navigation/Megamenu" arguments="{item: item, index: iterator.index, dealerSearchLink: dealerSearchLink, fabricGeneratorLink: fabricGeneratorLink}" />
+    </f:for>
+
+    <f:render partial="Navigation/MobileNav" arguments="{_all}" />
+    <f:render partial="SearchDialog" arguments="{_all}" />
+</header>
+</html>

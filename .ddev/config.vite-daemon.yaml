@@ -1,0 +1,5 @@
+# Starts the Vite dev server with the project (as in ZHAW). Kept outside config.vite.yaml so the add-on can update that file.
+web_extra_daemons:
+  - name: vite
+    command: npx vite dev --host --port 5173 --strictPort
+    directory: /var/www/html

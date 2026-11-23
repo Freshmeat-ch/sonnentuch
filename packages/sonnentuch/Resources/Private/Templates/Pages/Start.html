@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Page" />
+
+<f:comment>
+    Static copy of startseite.html from the HTML template. Each section becomes a content element (Content Blocks)
+    later; until then texts and images live in the partials under Partials/Start/.
+</f:comment>
+<f:section name="Main">
+    <f:comment>Inline and blocking, so the attribute is set before the first paint: otherwise the hero would briefly
+        fade in on repeat visits. If storage is blocked, the script throws and the animation simply runs again.</f:comment>
+    <f:asset.script identifier="heroSeen" priority="1" inline="1">
+        if (sessionStorage.getItem('hero-seen')) document.documentElement.setAttribute('data-hero-seen', '');
+        else sessionStorage.setItem('hero-seen', '1');
+    </f:asset.script>
+
+    <f:render partial="Start/Hero" arguments="{_all}" />
+    <f:render partial="Start/Intro" arguments="{_all}" />
+    <f:render partial="Start/Categories" arguments="{_all}" />
+    <f:render partial="Start/DealerSearch" arguments="{_all}" />
+    <f:render partial="Start/Fabrics" arguments="{_all}" />
+    <f:render partial="Start/News" arguments="{_all}" />
+    <f:render partial="Start/Company" arguments="{_all}" />
+
+    <f:render.contentArea contentArea="{content.main}" />
+</f:section>
+
+</html>

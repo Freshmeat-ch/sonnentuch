@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Eyebrow with the yellow dot. Params: label, tag (default p; h2 where it is the title), id</f:comment>
+<f:variable name="tag" value="{f:if(condition: tag, then: tag, else: 'p')}" />
+<f:format.raw><{tag}</f:format.raw>{f:if(condition: id, then: ' id="{id}"')} class="flex items-center gap-3 text-eyebrow uppercase">
+    <span class="dot" aria-hidden="true"></span>
+    {label}
+<f:format.raw></{tag}></f:format.raw>
+</html>

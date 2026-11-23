@@ -1,0 +1,86 @@
+// Scroll-snap slider: the track scrolls natively (touch, trackpad, keyboard focus);
+// this module adds the arrow buttons, the progress bar and dragging with the mouse.
+
+// Below this distance a mouse press counts as a click on the tile, above it as a drag.
+const DRAG_THRESHOLD = 5;
+
+function enableMouseDrag(track, step) {
+  let pointerId = null;
+  let startX = 0;
+  let startScroll = 0;
+  let dragged = false;
+
+  track.addEventListener('pointerdown', (event) => {
+    // Touch and pen scroll natively; only the mouse needs help.
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    pointerId = event.pointerId;
+    startX = event.clientX;
+    startScroll = track.scrollLeft;
+    dragged = false;
+  });
+
+  track.addEventListener('pointermove', (event) => {
+    if (event.pointerId !== pointerId) return;
+    const distance = event.clientX - startX;
+    if (!dragged && Math.abs(distance) > DRAG_THRESHOLD) {
+      dragged = true;
+      track.setPointerCapture(pointerId);
+      // Turns off snapping and smooth scrolling in CSS, otherwise the track fights the mouse.
+      track.toggleAttribute('data-dragging', true);
+    }
+    if (dragged) track.scrollLeft = startScroll - distance;
+  });
+
+  const end = (event) => {
+    if (event.pointerId !== pointerId) return;
+    pointerId = null;
+    if (!dragged) return;
+    track.toggleAttribute('data-dragging', false);
+    // Snapping is back on; scroll to the nearest tile explicitly, browsers do not re-snap reliably.
+    const max = track.scrollWidth - track.clientWidth;
+    track.scrollTo({ left: Math.min(max, Math.round(track.scrollLeft / step()) * step()) });
+  };
+  track.addEventListener('pointerup', end);
+  track.addEventListener('pointercancel', end);
+
+  // A drag must not open the tile the mouse was released on.
+  track.addEventListener('click', (event) => {
+    if (!dragged) return;
+    event.preventDefault();
+    event.stopPropagation();
+    dragged = false;
+  }, true);
+
+  // Prevents the browser from dragging the image or link as a ghost picture.
+  track.addEventListener('dragstart', (event) => event.preventDefault());
+}
+
+export function initSliders() {
+  for (const root of document.querySelectorAll('[data-slider]')) {
+    const track = root.querySelector('[data-slider-track]');
+    const prev = root.querySelector('[data-slider-prev]');
+    const next = root.querySelector('[data-slider-next]');
+    const progress = root.querySelector('[data-slider-progress]');
+    const items = track.children;
+
+    // One step = distance between two tiles, so gap and tile width come from the CSS.
+    const step = () => items[1].offsetLeft - items[0].offsetLeft;
+
+    prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
+    next.addEventListener('click', () => track.scrollBy({ left: step() }));
+    enableMouseDrag(track, step);
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const ratio = max > 0 ? track.scrollLeft / max : 0;
+      // The bar is 1/n wide; translate in its own widths so it ends flush at 100%.
+      progress.style.translate = `${ratio * (items.length - 1) * 100}% 0`;
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max - 1;
+    };
+
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+}

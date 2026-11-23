@@ -1,0 +1,20 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<section class="hero hero-animated relative isolate overflow-hidden bg-white" aria-labelledby="hero-title">
+    <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/hero.jpg')}" alt="Ausgefahrene Gelenkarmmarkise über einer Holzterrasse" width="1600" height="1200" class="hero-image">
+
+    <div class="hero-sun" aria-hidden="true"></div>
+
+    <div class="hero-content flex flex-col items-start gap-5 lg:gap-7">
+        <h1 id="hero-title">Schatten, der zu Ihrem Leben passt.</h1>
+        <p class="text-lead">Massgefertigte Markisen, Senkrechtstoren und Wintergartenbeschattungen – entwickelt und genäht in Gossau SG.</p>
+        <div class="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+            <f:render partial="Button" arguments="{variant: 'primary', label: 'Produkte entdecken', href: mainNavigation.0.link}" />
+            <f:render partial="Button" arguments="{variant: 'secondary', label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch\')}', href: dealerSearchLink}" />
+        </div>
+    </div>
+
+    <a class="hero-scroll absolute right-header-gutter bottom-12 hidden size-10 place-items-center rounded-full border border-slate lg:grid" href="#intro" aria-label="Weiter zum Inhalt">
+        <svg class="size-4.5" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.75 3.65v10.2M13.13 9.48l-4.38 4.37-4.37-4.37"/></svg>
+    </a>
+</section>
+</html>

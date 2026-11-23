@@ -1,0 +1,82 @@
+categories:
+  sonnentuch:
+    label: 'Sonnentuch'
+  sonnentuch.pages:
+    label: 'Seiten'
+    parent: sonnentuch
+  sonnentuch.contact:
+    label: 'Kontakt und Social Media (Footer)'
+    parent: sonnentuch
+
+settings:
+  sonnentuch.pages.serviceNavigation:
+    label: 'Ordner Servicenavigation'
+    description: 'Unterseiten erscheinen in der dunklen Leiste über dem Header und in der mobilen Navigation.'
+    category: sonnentuch.pages
+    type: int
+    default: 0
+  sonnentuch.pages.legalNavigation:
+    label: 'Ordner Rechtliches'
+    description: 'Unterseiten erscheinen in der gelben Leiste im Footer.'
+    category: sonnentuch.pages
+    type: int
+    default: 0
+  sonnentuch.pages.dealerSearch:
+    label: 'Seite Fachhändlersuche'
+    description: 'Ziel des Buttons «Fachhändler finden».'
+    category: sonnentuch.pages
+    type: int
+    default: 0
+  sonnentuch.pages.fabricGenerator:
+    label: 'Seite Stoffgenerator'
+    description: 'Links auf diese Seite öffnen das Stoffgenerator-Overlay.'
+    category: sonnentuch.pages
+    type: int
+    default: 0
+  sonnentuch.pages.search:
+    label: 'Seite Suchresultate'
+    description: 'Ziel der Suchformulare, enthält die ke_search-Plugins.'
+    category: sonnentuch.pages
+    type: int
+    default: 0
+  sonnentuch.typekitId:
+    label: 'Adobe Fonts Kit'
+    category: sonnentuch
+    type: string
+    default: 'ues7pls'
+  sonnentuch.contact.company:
+    label: 'Firma'
+    category: sonnentuch.contact
+    type: string
+    default: 'Sonnentuch AG · Sonnenschutz-Systeme'
+  sonnentuch.contact.street:
+    label: 'Strasse'
+    category: sonnentuch.contact
+    type: string
+    default: 'Bedastrasse 13'
+  sonnentuch.contact.city:
+    label: 'PLZ und Ort'
+    category: sonnentuch.contact
+    type: string
+    default: 'CH-9200 Gossau'
+  sonnentuch.contact.phone:
+    label: 'Telefon'
+    description: 'So wie angezeigt; für den Link werden die Leerzeichen entfernt.'
+    category: sonnentuch.contact
+    type: string
+    default: '+41 71 388 70 50'
+  sonnentuch.contact.email:
+    label: 'E-Mail'
+    category: sonnentuch.contact
+    type: string
+    default: 'info@sonnentuch.ch'
+  sonnentuch.contact.instagram:
+    label: 'Instagram-Profil'
+    category: sonnentuch.contact
+    type: string
+    default: 'https://www.instagram.com/'
+  sonnentuch.contact.madeInSg:
+    label: 'Link «Made in St.Gallen»'
+    category: sonnentuch.contact
+    type: string
+    default: '#'

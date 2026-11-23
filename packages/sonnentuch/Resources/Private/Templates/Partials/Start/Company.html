@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Split section: text aligned with the page content, photo running to the right viewport edge (Figma 640/1440 = 4/9).</f:comment>
+<section class="flex flex-col bg-sand lg:min-h-150 lg:flex-row" aria-labelledby="company-title">
+    <div class="h-85 lg:order-2 lg:h-auto lg:w-4/9 lg:shrink-0">
+        <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/company.jpg')}" alt="Haus mit ausgefahrenen Sonnentuch-Markisen über Terrasse und Balkon" width="1600" height="900" loading="lazy" class="size-full object-cover">
+    </div>
+
+    <div class="ps-content flex flex-col justify-center pe-gutter pt-10 pb-14 lg:order-1 lg:flex-1 lg:py-25 lg:pe-25">
+        <div class="flex max-w-145 flex-col items-start gap-6">
+            <h2 id="company-title">Made in St.Gallen –<br>seit 50 Jahren.</h2>
+            <p class="text-secondary">Hinter jeder Sonnentuch-Markise stehen Menschen: unser Team in Gossau entwickelt, konfektioniert und prüft jede Anlage. Lernen Sie uns, unsere Fertigung und unsere Geschichte kennen.</p>
+            <div class="flex flex-wrap gap-3">
+                <f:render partial="Button" arguments="{variant: 'secondary', label: 'Team & Firma', href: '#'}" />
+                <f:render partial="Button" arguments="{variant: 'secondary', label: 'Chronik', href: '#'}" />
+            </div>
+        </div>
+    </div>
+</section>
+</html>

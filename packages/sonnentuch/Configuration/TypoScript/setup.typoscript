@@ -1,0 +1,57 @@
+config {
+    disablePrefixComment = 1
+}
+
+page = PAGE
+page {
+    meta {
+        viewport = width=device-width, initial-scale=1
+        description.field = description
+    }
+
+    headerData {
+        10 = TEXT
+        10.value (
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/{$sonnentuch.typekitId}.css">
+        )
+    }
+
+    shortcutIcon = EXT:sonnentuch/Resources/Public/Images/signet.svg
+
+    # Template = page layout: pagets__Start → Pages/Start.html, otherwise Pages/Default.html
+    10 = PAGEVIEW
+    10 {
+        paths.10 = EXT:sonnentuch/Resources/Private/Templates/
+
+        dataProcessing {
+            10 = menu
+            10 {
+                levels = 3
+                expandAll = 1
+                includeSpacer = 0
+                as = mainNavigation
+            }
+
+            20 = menu
+            20 {
+                special = directory
+                special.value = {$sonnentuch.pages.serviceNavigation}
+                as = serviceNavigation
+            }
+
+            30 = menu
+            30 {
+                special = directory
+                special.value = {$sonnentuch.pages.legalNavigation}
+                as = legalNavigation
+            }
+
+            40 = page-content
+        }
+    }
+}
+
+# Plugins (ke_search) render through lib.contentElement, which is otherwise defined by fluid_styled_content.
+lib.contentElement = FLUIDTEMPLATE
+lib.contentElement.templateRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/ContentElements/

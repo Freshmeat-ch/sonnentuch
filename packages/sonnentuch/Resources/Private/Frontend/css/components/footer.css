@@ -1,0 +1,6 @@
+@layer components {
+  /* Plain CSS url() so Vite bundles the image; the texture is a centre strip of the Figma fabric photo. */
+  .footer-bar {
+    background: var(--color-yellow) url("../../images/footer-texture.jpg") center / cover;
+  }
+}

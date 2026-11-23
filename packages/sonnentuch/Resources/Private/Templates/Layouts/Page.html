@@ -1,0 +1,17 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<vite:asset entry="EXT:sonnentuch/Resources/Private/Frontend/js/main.js" />
+
+<f:variable name="dealerSearchLink" value="{f:if(condition: settings.sonnentuch.pages.dealerSearch, then: '{f:uri.page(pageUid: settings.sonnentuch.pages.dealerSearch)}', else: '#')}" />
+<f:variable name="fabricGeneratorLink" value="{f:if(condition: settings.sonnentuch.pages.fabricGenerator, then: '{f:uri.page(pageUid: settings.sonnentuch.pages.fabricGenerator)}', else: '#stoffgenerator')}" />
+<f:variable name="searchLink" value="{f:if(condition: settings.sonnentuch.pages.search, then: '{f:uri.page(pageUid: settings.sonnentuch.pages.search)}', else: '#')}" />
+
+<f:render partial="Header" arguments="{_all}" />
+
+<main id="inhalt">
+    <f:render section="Main" arguments="{_all}" />
+</main>
+
+<f:render partial="Footer" arguments="{_all}" />
+
+</html>

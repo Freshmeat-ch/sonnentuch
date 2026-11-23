@@ -1,0 +1,15 @@
+mod.web_layout.BackendLayouts {
+    Start {
+        title = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:backendLayout.start
+        icon = EXT:sonnentuch/Resources/Public/Icons/Extension.svg
+        config.backend_layout {
+            colCount = 1
+            rowCount = 1
+            rows.1.columns.1 {
+                name = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:backendLayout.column.main
+                colPos = 0
+                identifier = main
+            }
+        }
+    }
+}

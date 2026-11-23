@@ -1,0 +1,65 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    One megamenu block: teaser (page has an abstract), pictogram group (first subpage has a pictogram) or link list.
+    Params: block, fabricGeneratorLink
+</f:comment>
+<p class="mb-2.5 border-b border-line pb-2.5 text-label uppercase">{block.title}</p>
+
+<f:if condition="{block.data.abstract}">
+    <f:then>
+        <p class="mb-2.5 text-body-s text-secondary">{block.data.abstract}</p>
+        <f:comment>Negative margins: the padding is only room for the hover pill and must not change the layout.</f:comment>
+        <a class="-mx-3 -my-1 flex w-fit items-center gap-2.5 rounded-full px-3 py-1 text-label-s text-secondary uppercase transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: block, fabricGeneratorLink: fabricGeneratorLink})}>
+            {f:if(condition: block.data.tx_sonnentuch_nav_link_label, then: block.data.tx_sonnentuch_nav_link_label, else: block.title)} <f:render partial="Icon/Arrow" />
+        </a>
+    </f:then>
+    <f:else if="{block.children.0.data.tx_sonnentuch_nav_icon}">
+        <ul class="flex flex-col gap-0.5">
+            <f:for each="{block.children}" as="child">
+                <li>
+                    <f:comment>The product group of the current page looks like hover (not in Figma).
+                        Variant «sonne» (design test): no pill, the yellow disc rises from below like a sun.</f:comment>
+                    <a class="group flex items-center gap-3.5 rounded-full py-1 pr-4 text-secondary transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light aria-[current=true]:bg-yellow-light sonne:bg-transparent!" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>
+                        <span class="relative shrink-0">
+                            <svg class="absolute -inset-2 hidden scale-75 text-yellow opacity-0 transition-[opacity,scale] duration-300 group-hover:scale-100 group-hover:opacity-100 group-hover:delay-300 group-focus-visible:scale-100 group-focus-visible:opacity-100 group-focus-visible:delay-300 motion-safe:animate-[spin_20s_linear_infinite] sonne:block" viewBox="0 0 60 60" aria-hidden="true">
+                                <g stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                                    <line x1="30" y1="1" x2="30" y2="5"/>
+                                    <line x1="30" y1="1" x2="30" y2="5" transform="rotate(30 30 30)"/>
+                                    <line x1="30" y1="1" x2="30" y2="5" transform="rotate(60 30 30)"/>
+                                    <line x1="30" y1="1" x2="30" y2="5" transform="rotate(90 30 30)"/>
+                                    <line x1="30" y1="1" x2="30" y2="5" transform="rotate(120 30 30)"/>
+                                    <line x1="30" y1="1" x2="30" y2="5" transform="rotate(150 30 30)"/>
+                                    <line x1="30" y1="1" x2="30" y2="5" transform="rotate(180 30 30)"/>
+                                    <line x1="30" y1="1" x2="30" y2="5" transform="rotate(210 30 30)"/>
+                                    <line x1="30" y1="1" x2="30" y2="5" transform="rotate(240 30 30)"/>
+                                    <line x1="30" y1="1" x2="30" y2="5" transform="rotate(270 30 30)"/>
+                                    <line x1="30" y1="1" x2="30" y2="5" transform="rotate(300 30 30)"/>
+                                    <line x1="30" y1="1" x2="30" y2="5" transform="rotate(330 30 30)"/>
+                                </g>
+                            </svg>
+                            <span class="relative grid size-11 place-items-center overflow-hidden rounded-full bg-sand transition-colors group-hover:bg-yellow group-focus-visible:bg-yellow group-aria-[current=true]:bg-yellow sonne:bg-sand!">
+                                <span class="absolute inset-0 hidden translate-y-full rounded-full bg-yellow transition-transform duration-500 ease-out group-hover:translate-y-0 group-focus-visible:translate-y-0 group-aria-[current=true]:translate-y-0 sonne:block"></span>
+                                <f:if condition="{child.data.tx_sonnentuch_nav_icon}">
+                                    <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/pictograms/{child.data.tx_sonnentuch_nav_icon}.svg')}" alt="" width="29" height="29" class="relative w-7.25">
+                                </f:if>
+                            </span>
+                        </span>
+                        {child.title}
+                    </a>
+                </li>
+            </f:for>
+        </ul>
+    </f:else>
+    <f:else>
+        <ul class="flex flex-col gap-1.5">
+            <f:for each="{block.children}" as="child">
+                <li>
+                    <a class="-mx-3 inline-flex items-center gap-2.5 rounded-full px-3 py-1 text-secondary transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>
+                        {child.title} <f:render partial="Icon/Arrow" />
+                    </a>
+                </li>
+            </f:for>
+        </ul>
+    </f:else>
+</f:if>
+</html>

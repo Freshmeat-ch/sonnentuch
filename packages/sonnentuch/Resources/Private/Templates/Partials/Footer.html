@@ -1,0 +1,54 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<footer>
+    <div class="bg-white py-section">
+        <f:comment>Side by side only from xl: below, the three link columns would be too narrow.</f:comment>
+        <div class="container-page flex flex-col gap-9 xl:flex-row xl:gap-20">
+            <div class="flex flex-col items-start gap-7 xl:shrink-0">
+                <f:comment>Images are sized by width: with a fixed height, max-width:100% would squash them in narrow columns.
+                    The logo image includes its reflection; the negative margin lets it overlap the gap like in Figma.</f:comment>
+                <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/logo-positive.png')}" alt="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:logo.alt')}" width="358" height="74" class="-mb-5 w-67 md:-mb-7.75 md:w-103">
+                <address class="not-italic">
+                    {settings.sonnentuch.contact.company}<br>
+                    {settings.sonnentuch.contact.street} · {settings.sonnentuch.contact.city}<br>
+                    Tel. <a class="link-pill" href="tel:{settings.sonnentuch.contact.phone -> f:replace(search: ' ', replace: '')}">{settings.sonnentuch.contact.phone}</a> · <f:link.email class="link-pill" email="{settings.sonnentuch.contact.email}" />
+                </address>
+                <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/footer-badge.png')}" alt="Sonnenschutz-Kompetenz seit 1976" width="254" height="120" class="w-51 md:w-63.5" loading="lazy">
+                <div class="flex gap-2">
+                    <a class="grid size-9 place-items-center rounded-md bg-gray" href="{settings.sonnentuch.contact.instagram}" aria-label="Sonnentuch auf Instagram">
+                        <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/icon-instagram.svg')}" alt="" width="20" height="20" class="size-5">
+                    </a>
+                    <a href="{settings.sonnentuch.contact.madeInSg}" aria-label="Made in St.Gallen Initiative">
+                        <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/made-in-sg.svg')}" alt="" width="529" height="150" class="w-31.75">
+                    </a>
+                </div>
+            </div>
+
+            <nav class="grid flex-1 gap-9 hyphens-auto md:grid-cols-3 md:gap-10" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:nav.footer')}">
+                <f:for each="{mainNavigation}" as="item">
+                    <f:if condition="!{item.data.tx_sonnentuch_nav_hide_in_footer}">
+                        <div>
+                            <p class="mb-3 font-bold">{item.title}</p>
+                            <ul class="space-y-3">
+                                <f:for each="{item.children}" as="child">
+                                    <li><a class="link-pill" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>{child.title}</a></li>
+                                </f:for>
+                            </ul>
+                        </div>
+                    </f:if>
+                </f:for>
+            </nav>
+        </div>
+    </div>
+
+    <div class="footer-bar py-5">
+        <div class="container-page flex flex-wrap gap-x-8 gap-y-4 text-label-s uppercase">
+            <p class="order-last w-full md:order-first md:w-auto">© {f:format.date(date: 'now', format: 'Y')} Sonnentuch AG</p>
+            <f:for each="{legalNavigation}" as="item">
+                <a class="link-pill" {f:render(partial: 'Navigation/Link', arguments: {item: item, fabricGeneratorLink: fabricGeneratorLink})}>{item.title}</a>
+            </f:for>
+        </div>
+    </div>
+</footer>
+
+<f:render partial="FabricGenerator" />
+</html>

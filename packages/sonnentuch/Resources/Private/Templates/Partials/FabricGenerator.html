@@ -1,0 +1,47 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Fabric generator overlay. Every link to the Stoffgenerator page opens it (fabric-generator.js); on small screens a hint comes first.
+    Native &lt;dialog&gt;: focus trap, Esc and the inert page come from the browser; the close buttons work without JS.
+</f:comment>
+<dialog id="stoffgenerator" class="dialog-rise m-0 size-full max-h-none max-w-none bg-white lg:m-auto lg:h-[min(48.75rem,calc(100%-7.5rem))] lg:w-[min(80rem,calc(100%-10rem))] lg:rounded-lg" aria-labelledby="stoffgenerator-title">
+    <div class="flex h-full flex-col">
+        <div class="flex items-center justify-between gap-4 border-b border-line py-5 pr-4 pl-6 lg:pr-6 lg:pl-8">
+            <f:render partial="Eyebrow" arguments="{label: 'Stoffgenerator', tag: 'h2', id: 'stoffgenerator-title'}" />
+            <form method="dialog">
+                <button class="grid size-11 place-items-center rounded-full transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" aria-label="Stoffgenerator schliessen">
+                    <f:render partial="Icon/Close" />
+                </button>
+            </form>
+        </div>
+        <f:comment>Placeholder: the existing generator is embedded here unchanged (iframe, URL still open).</f:comment>
+        <div class="grid flex-1 place-items-center bg-line p-6 text-center">
+            <div class="flex flex-col gap-3">
+                <p class="text-h4">Bestehender Stoffgenerator</p>
+                <p class="text-body-s text-secondary">wird unverändert eingebunden</p>
+            </div>
+        </div>
+    </div>
+</dialog>
+
+<dialog id="stoffgenerator-hinweis" class="dialog-rise m-auto w-[calc(100%-3rem)] max-w-85.5 rounded-lg bg-white" aria-labelledby="stoffgenerator-hinweis-title">
+    <f:comment>Padding on the inner box: clicks on the dialog element itself count as «outside» (fabric-generator.js).</f:comment>
+    <div class="flex flex-col gap-4 p-7">
+        <div class="flex items-start justify-between">
+            <span class="grid size-12 place-items-center rounded-full bg-yellow" aria-hidden="true">
+                <svg class="h-5.25 w-6" viewBox="0 0 24 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="22" height="15" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            </span>
+            <form method="dialog">
+                <button class="-m-2.5 grid size-11 place-items-center rounded-full transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" aria-label="Hinweis schliessen">
+                    <f:render partial="Icon/Close" />
+                </button>
+            </form>
+        </div>
+        <h2 id="stoffgenerator-hinweis-title" class="text-h3">Am besten am Computer</h2>
+        <p class="text-body-s text-secondary">Der Stoffgenerator ist für grössere Bildschirme optimiert. Auf dem Smartphone funktioniert er auch, die Bedienung ist aber etwas umständlicher.</p>
+        <button class="btn btn-yellow w-full" type="button" data-fabric-generator-open>Trotzdem öffnen</button>
+        <form method="dialog" class="text-center">
+            <button class="text-label-s uppercase underline-offset-4 hover:underline focus-visible:underline">Abbrechen</button>
+        </form>
+    </div>
+</dialog>
+</html>

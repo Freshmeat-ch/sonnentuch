@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+
+## Description: Pull the database of the old sonnentuch.ch and import it into the local database "legacy" (data migration source)
+## Usage: legacy-pull [--no-import]
+## Example: "ddev legacy-pull" or "ddev legacy-pull --no-import"
+
+set -euo pipefail
+
+PROJECT_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
+ENV_FILE="${PROJECT_ROOT}/.env"
+
+if [[ ! -f "$ENV_FILE" ]]; then
+  echo "Error: .env file not found at $ENV_FILE"
+  echo "Copy .env.example to .env and fill in the values."
+  exit 1
+fi
+
+set -a
+# shellcheck source=/dev/null
+source "$ENV_FILE"
+set +a
+
+: "${DB_SSH_HOST:?DB_SSH_HOST is not set in .env}"
+: "${DB_SSH_USER:?DB_SSH_USER is not set in .env}"
+: "${DB_SSH_PORT:=22}"
+: "${DB_REMOTE_NAME:?DB_REMOTE_NAME is not set in .env}"
+: "${DB_REMOTE_USER:?DB_REMOTE_USER is not set in .env}"
+: "${DB_REMOTE_PASS:?DB_REMOTE_PASS is not set in .env}"
+: "${DB_REMOTE_HOST:=127.0.0.1}"
+: "${DB_SSH_KEY:=}"
+
+SSH_KEY_ARGS=()
+if [[ -n "$DB_SSH_KEY" ]]; then
+  SSH_KEY_ARGS=(-i "$DB_SSH_KEY")
+fi
+
+AUTO_IMPORT=true
+for arg in "$@"; do
+  case "$arg" in
+    --no-import) AUTO_IMPORT=false ;;
+    *) echo "Unknown argument: $arg"; exit 1 ;;
+  esac
+done
+
+echo "This will overwrite the local database \"legacy\" with data from:"
+echo "  ${DB_SSH_USER}@${DB_SSH_HOST} → ${DB_REMOTE_NAME}"
+read -r -p "Continue? [y/N] " CONFIRM
+if [[ ! "$CONFIRM" =~ ^[yY]$ ]]; then
+  echo "Aborted."
+  exit 0
+fi
+
+DUMP_DIR="${PROJECT_ROOT}/.ddev/.downloads"
+mkdir -p "$DUMP_DIR"
+DUMP_FILE="${DUMP_DIR}/legacy.sql.gz"
+
+echo "Connecting to ${DB_SSH_USER}@${DB_SSH_HOST}:${DB_SSH_PORT} ..."
+echo "Dumping remote database '${DB_REMOTE_NAME}' ..."
+
+ssh -p "$DB_SSH_PORT" \
+    "${SSH_KEY_ARGS[@]+"${SSH_KEY_ARGS[@]}"}" \
+    -o BatchMode=yes \
+    -o ConnectTimeout=10 \
+    -o StrictHostKeyChecking=accept-new \
+    "${DB_SSH_USER}@${DB_SSH_HOST}" \
+    "MYSQL_PWD='${DB_REMOTE_PASS}' mysqldump \
+      --user='${DB_REMOTE_USER}' \
+      --host='${DB_REMOTE_HOST}' \
+      --single-transaction \
+      --quick \
+      --skip-lock-tables \
+      --default-character-set=utf8mb4 \
+      '${DB_REMOTE_NAME}' | gzip" \
+  > "$DUMP_FILE"
+
+DUMP_SIZE=$(stat -f%z "$DUMP_FILE" 2>/dev/null || stat -c%s "$DUMP_FILE")
+if [[ "$DUMP_SIZE" -lt 1000 ]]; then
+  echo "Error: dump file is suspiciously small (${DUMP_SIZE} bytes). Aborting."
+  rm -f "$DUMP_FILE"
+  exit 1
+fi
+
+echo "Dump saved: $DUMP_FILE ($(du -sh "$DUMP_FILE" | cut -f1))"
+
+if [[ "$AUTO_IMPORT" == "true" ]]; then
+  echo "Importing into local DDEV database \"legacy\" ..."
+  ddev import-db --database=legacy --file="$DUMP_FILE"
+  echo "Done."
+else
+  echo "Skipping import. Run: ddev import-db --database=legacy --file=\"$DUMP_FILE\""
+fi
