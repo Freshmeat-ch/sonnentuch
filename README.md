@@ -133,12 +133,10 @@ Am 23.11.2026 durchgegangen.
 | 13 | Migration | Vorbereitung bleibt (DB `legacy`, `legacy-pull`, `sonnentuch:legacy:analyze`) |
 | 14 | Sprache | Nur Deutsch (`de_CH`, Basis `/`) |
 | 15 | Git | `composer.lock` im Repo; `CLAUDE.md` bleibt in `.gitignore` |
+| 16 | E-Mail-Schutz | JS-Verschlüsselung (`spamProtectEmailAddresses = 2`), Anzeige mit «(at)» |
 
 ## Offene Punkte
 
-- **E-Mail-Schutz:** TYPO3 14 kennt `spamProtectEmailAddresses = ascii` nicht mehr (wird als 0 gelesen = aus). Die
-  Einstellung ist entfernt, E-Mail-Adressen stehen im Klartext im HTML. Entscheid offen: so lassen oder Zahl
-  (JS-Verschlüsselung, Anzeige mit «(at)»).
 - Instagram-Profil-URL und Link «Made in St.Gallen» fehlen (Site-Settings, heute `https://www.instagram.com/` bzw. `#`).
 - Stoffgenerator: iframe-URL fehlt, Overlay zeigt den Platzhalter.
 - Ungenutzte Bilder aus dem Template, z. B. `Resources/Public/Images/logo-negative.svg`.
