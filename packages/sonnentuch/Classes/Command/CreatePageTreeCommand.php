@@ -29,7 +29,7 @@ final class CreatePageTreeCommand extends Command
     private const SITE_IDENTIFIER = 'sonnentuch';
 
     /**
-     * Keys: key (to reference the page), title, doktype, nav_hide, icon, highlight, abstract, linkLabel, overview,
+     * Keys: key (to reference the page), title, doktype, nav_hide, icon, secondary, abstract, linkLabel, overview,
      * hideInFooter, shortcut (key of the target page), url (external link), children.
      */
     private const TREE = [
@@ -78,8 +78,8 @@ final class CreatePageTreeCommand extends Command
                 ['key' => 'sicht-windwand', 'title' => 'Sicht- und Windwand', 'icon' => 'sonn-roll'],
                 ['title' => 'Rollos', 'icon' => 'rollos', 'shortcut' => 'rollos'],
             ]],
-            ['key' => 'tuchersatz', 'title' => 'Tuchersatz', 'highlight' => true, 'abstract' => 'Neues Tuch für Ihre bestehende Markise – massgefertigt in Gossau SG.', 'linkLabel' => 'Zum Tuchersatz'],
-            ['key' => 'smart-home', 'title' => 'Smart Home', 'highlight' => true, 'abstract' => 'Markisen bequem per App, Sensor oder Sprachsteuerung bedienen.', 'linkLabel' => 'Smart Home entdecken', 'children' => [
+            ['key' => 'tuchersatz', 'title' => 'Tuchersatz', 'secondary' => true, 'abstract' => 'Neues Tuch für Ihre bestehende Markise – massgefertigt in Gossau SG.', 'linkLabel' => 'Zum Tuchersatz'],
+            ['key' => 'smart-home', 'title' => 'Smart Home', 'secondary' => true, 'abstract' => 'Markisen bequem per App, Sensor oder Sprachsteuerung bedienen.', 'linkLabel' => 'Smart Home entdecken', 'children' => [
                 ['title' => 'Somfy', 'nav_hide' => true],
                 ['title' => 'Somfy io-Homecontrol®', 'nav_hide' => true],
                 ['title' => 'Elero', 'nav_hide' => true],
@@ -89,7 +89,7 @@ final class CreatePageTreeCommand extends Command
             ['key' => 'fachhaendlersuche', 'title' => 'Fachhändlersuche', 'abstract' => 'Finden Sie einen Sonnentuch-Fachhändler in Ihrer Nähe.', 'linkLabel' => 'Fachhändler suchen'],
             ['key' => 'stoffgenerator', 'title' => 'Stoffgenerator', 'abstract' => 'Stoffe und Dessins entdecken und direkt an Ihrer Wunschmarkise visualisieren.', 'linkLabel' => 'Zum Stoffgenerator'],
             ['key' => 'produkteratgeber', 'title' => 'Produkteratgeber', 'abstract' => 'In wenigen Schritten zur passenden Markise – inkl. Typenvergleich nach Breite und Ausladung.', 'linkLabel' => 'Zum Produkteratgeber'],
-            ['key' => 'infocenter', 'title' => 'Infocenter', 'highlight' => true, 'children' => [
+            ['key' => 'infocenter', 'title' => 'Infocenter', 'secondary' => true, 'children' => [
                 ['key' => 'pflegehinweise', 'title' => 'Gebrauchs- & Pflegehinweise'],
                 ['key' => 'downloads', 'title' => 'Downloads'],
                 ['key' => 'hilfsmittel', 'title' => 'Hilfsmittel'],
@@ -99,13 +99,13 @@ final class CreatePageTreeCommand extends Command
             ['key' => 'referenzen', 'title' => 'Referenzen', 'abstract' => 'Ausgeführte Projekte mit Sonnentuch-Produkten – als Inspiration für Ihr Zuhause.', 'linkLabel' => 'Referenzen ansehen'],
             ['key' => 'kundenstimmen', 'title' => 'Kundenstimmen', 'abstract' => 'Was unsere Kundinnen und Kunden über ihre neue Markise sagen.', 'linkLabel' => 'Kundenstimmen lesen'],
             ['title' => 'Stoffgenerator', 'shortcut' => 'stoffgenerator', 'abstract' => 'Stoffe und Dessins entdecken und direkt an Ihrer Wunschmarkise visualisieren.', 'linkLabel' => 'Zum Stoffgenerator'],
-            ['title' => 'Instagram', 'highlight' => true, 'url' => 'https://www.instagram.com/sonnentuch/', 'abstract' => 'Neue Projekte, Stoffe und Ideen aus Gossau – folgen Sie uns auf Instagram.', 'linkLabel' => 'Auf Instagram folgen'],
+            ['title' => 'Instagram', 'secondary' => true, 'url' => 'https://www.instagram.com/sonnentuch/', 'abstract' => 'Neue Projekte, Stoffe und Ideen aus Gossau – folgen Sie uns auf Instagram.', 'linkLabel' => 'Auf Instagram folgen'],
         ]],
         ['key' => 'ueber-uns', 'title' => 'Über uns', 'overview' => 'Mehr über die Sonnentuch AG', 'children' => [
             ['key' => 'team', 'title' => 'Unser Team', 'abstract' => 'Die Menschen hinter Sonnentuch – von der Beratung bis zur Näherei.', 'linkLabel' => 'Team kennenlernen'],
             ['key' => 'stellen', 'title' => 'Wir suchen', 'abstract' => 'Offene Stellen bei der Sonnentuch AG in Gossau SG.', 'linkLabel' => 'Zu den Stellen'],
             ['key' => 'partner', 'title' => 'Fachhändler werden', 'abstract' => 'Werden Sie Partner und profitieren Sie von Schweizer Qualität.', 'linkLabel' => 'Partner werden'],
-            ['key' => 'sonnentuch-ag', 'title' => 'Sonnentuch AG', 'highlight' => true, 'children' => [
+            ['key' => 'sonnentuch-ag', 'title' => 'Sonnentuch AG', 'secondary' => true, 'children' => [
                 ['key' => 'qualitaet', 'title' => 'Überzeugung & Qualität'],
                 ['key' => 'chronik', 'title' => 'Chronik'],
                 ['key' => 'news', 'title' => 'News'],
@@ -274,7 +274,7 @@ final class CreatePageTreeCommand extends Command
                 'url' => $definition['url'] ?? '',
                 'abstract' => $definition['abstract'] ?? '',
                 'tx_sonnentuch_nav_icon' => $definition['icon'] ?? '',
-                'tx_sonnentuch_nav_highlight' => (int)($definition['highlight'] ?? false),
+                'tx_sonnentuch_nav_secondary' => (int)($definition['secondary'] ?? false),
                 'tx_sonnentuch_nav_link_label' => $definition['linkLabel'] ?? '',
                 'tx_sonnentuch_nav_overview_label' => $definition['overview'] ?? '',
                 'tx_sonnentuch_nav_hide_in_footer' => (int)($definition['hideInFooter'] ?? false),

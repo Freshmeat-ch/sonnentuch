@@ -23,11 +23,11 @@
       <trans-unit id="pages.tx_sonnentuch_nav_icon.description">
         <source>Shown in front of product groups in the megamenu.</source>
       </trans-unit>
-      <trans-unit id="pages.tx_sonnentuch_nav_highlight">
-        <source>Highlight column</source>
+      <trans-unit id="pages.tx_sonnentuch_nav_secondary">
+        <source>Secondary column</source>
       </trans-unit>
-      <trans-unit id="pages.tx_sonnentuch_nav_highlight.description">
-        <source>Shows the entry in the sand-coloured right column of the megamenu.</source>
+      <trans-unit id="pages.tx_sonnentuch_nav_secondary.description">
+        <source>Shows the entry in the secondary right column of the megamenu.</source>
       </trans-unit>
       <trans-unit id="pages.tx_sonnentuch_nav_link_label">
         <source>Teaser link label</source>

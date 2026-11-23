@@ -67,7 +67,7 @@ jetzt Seiteneigenschaften (Tab «Navigation»):
 | navigation.json | TYPO3 |
 |---|---|
 | `icon` | Piktogramm (`tx_sonnentuch_nav_icon`) |
-| `highlight` | «In grauer Spalte rechts» (`tx_sonnentuch_nav_highlight`) |
+| `highlight` | «In Nebenspalte rechts» (`tx_sonnentuch_nav_secondary`) |
 | `text` | Kurzfassung (`abstract`) – macht den Eintrag zum Teaser |
 | `linkLabel` | Linktext Teaser (`tx_sonnentuch_nav_link_label`) |
 | `overview` | Linktext Übersicht (`tx_sonnentuch_nav_overview_label`) |

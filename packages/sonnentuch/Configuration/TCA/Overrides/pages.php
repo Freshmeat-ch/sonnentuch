@@ -38,9 +38,9 @@ ExtensionManagementUtility::addTCAcolumns('pages', [
             'default' => '',
         ],
     ],
-    'tx_sonnentuch_nav_highlight' => [
-        'label' => $ll . 'pages.tx_sonnentuch_nav_highlight',
-        'description' => $ll . 'pages.tx_sonnentuch_nav_highlight.description',
+    'tx_sonnentuch_nav_secondary' => [
+        'label' => $ll . 'pages.tx_sonnentuch_nav_secondary',
+        'description' => $ll . 'pages.tx_sonnentuch_nav_secondary.description',
         'config' => [
             'type' => 'check',
             'renderType' => 'checkboxToggle',
@@ -75,7 +75,7 @@ ExtensionManagementUtility::addTCAcolumns('pages', [
 
 $GLOBALS['TCA']['pages']['palettes']['tx_sonnentuch_navigation'] = [
     'label' => $ll . 'pages.palette.navigation',
-    'showitem' => 'tx_sonnentuch_nav_icon, tx_sonnentuch_nav_highlight, --linebreak--, abstract, --linebreak--, tx_sonnentuch_nav_link_label, tx_sonnentuch_nav_overview_label, --linebreak--, tx_sonnentuch_nav_hide_in_footer',
+    'showitem' => 'tx_sonnentuch_nav_icon, tx_sonnentuch_nav_secondary, --linebreak--, abstract, --linebreak--, tx_sonnentuch_nav_link_label, tx_sonnentuch_nav_overview_label, --linebreak--, tx_sonnentuch_nav_hide_in_footer',
 ];
 
 ExtensionManagementUtility::addToAllTCAtypes(

@@ -30,13 +30,13 @@
         <source>Shown in front of product groups in the megamenu.</source>
         <target>Erscheint vor Produktgruppen im Megamenü.</target>
       </trans-unit>
-      <trans-unit id="pages.tx_sonnentuch_nav_highlight">
-        <source>Highlight column</source>
-        <target>In grauer Spalte rechts</target>
+      <trans-unit id="pages.tx_sonnentuch_nav_secondary">
+        <source>Secondary column</source>
+        <target>In Nebenspalte rechts</target>
       </trans-unit>
-      <trans-unit id="pages.tx_sonnentuch_nav_highlight.description">
-        <source>Shows the entry in the sand-coloured right column of the megamenu.</source>
-        <target>Zeigt den Eintrag im Megamenü in der hellgrauen Spalte rechts.</target>
+      <trans-unit id="pages.tx_sonnentuch_nav_secondary.description">
+        <source>Shows the entry in the secondary right column of the megamenu.</source>
+        <target>Zeigt den Eintrag im Megamenü in der Nebenspalte rechts.</target>
       </trans-unit>
       <trans-unit id="pages.tx_sonnentuch_nav_link_label">
         <source>Teaser link label</source>
