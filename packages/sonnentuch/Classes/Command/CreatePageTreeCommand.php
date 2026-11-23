@@ -271,7 +271,7 @@ final class CreatePageTreeCommand extends Command
                 'doktype' => $doktype,
                 'hidden' => 0,
                 'nav_hide' => (int)($definition['nav_hide'] ?? false),
-                'url' => $definition['url'] ?? '',
+                'link' => $definition['url'] ?? '',
                 'abstract' => $definition['abstract'] ?? '',
                 'tx_sonnentuch_nav_icon' => $definition['icon'] ?? '',
                 'tx_sonnentuch_nav_secondary' => (int)($definition['secondary'] ?? false),
