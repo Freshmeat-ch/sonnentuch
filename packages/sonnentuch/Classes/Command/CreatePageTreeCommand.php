@@ -35,16 +35,41 @@ final class CreatePageTreeCommand extends Command
     private const TREE = [
         ['key' => 'produkte', 'title' => 'Produkte', 'overview' => 'Alle Produkte im Überblick', 'children' => [
             ['key' => 'terrasse-balkon', 'title' => 'Terrasse & Balkon', 'children' => [
-                ['key' => 'gelenkarmmarkisen', 'title' => 'Gelenkarmmarkisen', 'icon' => 'gelenkarmmarkisen'],
-                ['key' => 'terrassenmarkisen', 'title' => 'Terrassen- & Wintergartenmarkisen', 'icon' => 'terrassen-wintergartenmarkisen'],
+                ['key' => 'gelenkarmmarkisen', 'title' => 'Gelenkarmmarkisen', 'icon' => 'gelenkarmmarkisen', 'children' => [
+                    ['title' => 'Normara', 'nav_hide' => true],
+                    ['title' => 'Wandara', 'nav_hide' => true],
+                    ['title' => 'Comfort', 'nav_hide' => true],
+                    ['title' => 'Comfort Duo (Sitzplatz)', 'nav_hide' => true],
+                    ['title' => 'Varietta', 'nav_hide' => true],
+                ]],
+                ['key' => 'kassettenmarkisen', 'title' => 'Kassettenmarkisen', 'children' => [
+                    ['title' => 'Calmina 250', 'nav_hide' => true],
+                    ['title' => 'Rocca 300', 'nav_hide' => true],
+                    ['title' => 'Rocca 400', 'nav_hide' => true],
+                    ['title' => 'Excellino', 'nav_hide' => true],
+                    ['title' => 'Releva', 'nav_hide' => true],
+                ]],
+                ['key' => 'terrassenmarkisen', 'title' => 'Terrassen- & Wintergartenmarkisen', 'icon' => 'terrassen-wintergartenmarkisen', 'children' => [
+                    ['title' => 'Sonnara 2000', 'nav_hide' => true],
+                    ['title' => 'Sonnara 2600', 'nav_hide' => true],
+                ]],
                 ['key' => 'seitenbeschattungen', 'title' => 'Seitenbeschattungen', 'icon' => 'seitenbeschattungen'],
                 ['key' => 'sonnenschirme', 'title' => 'Sonnenschirme', 'icon' => 'sonnenschirme'],
             ]],
             ['key' => 'fenster-fassade', 'title' => 'Fenster & Fassade', 'children' => [
                 ['key' => 'fassadenmarkisen', 'title' => 'Fassadenmarkisen', 'icon' => 'fassadenmarkisen', 'children' => [
                     ['key' => 'fara', 'title' => 'Fara', 'nav_hide' => true],
+                    ['title' => 'Lero', 'nav_hide' => true],
+                    ['title' => 'Lero Zip 130 II', 'nav_hide' => true],
+                    ['title' => 'Lerotec', 'nav_hide' => true],
+                    ['title' => 'Typ S', 'nav_hide' => true],
+                    ['title' => 'Typ F', 'nav_hide' => true],
                 ]],
-                ['key' => 'rollos', 'title' => 'Rollos', 'icon' => 'rollos'],
+                ['key' => 'rollos', 'title' => 'Rollos', 'icon' => 'rollos', 'children' => [
+                    ['title' => 'Alu-Springrollo', 'nav_hide' => true],
+                    ['title' => 'Getrieberoller', 'nav_hide' => true],
+                    ['title' => 'Motorroller', 'nav_hide' => true],
+                ]],
                 ['key' => 'korbmarkisen', 'title' => 'Korbmarkisen', 'icon' => 'korbmarkisen'],
             ]],
             ['key' => 'sonderloesungen', 'title' => 'Sonderlösungen', 'children' => [
@@ -54,7 +79,11 @@ final class CreatePageTreeCommand extends Command
                 ['title' => 'Rollos', 'icon' => 'rollos', 'shortcut' => 'rollos'],
             ]],
             ['key' => 'tuchersatz', 'title' => 'Tuchersatz', 'highlight' => true, 'abstract' => 'Neues Tuch für Ihre bestehende Markise – massgefertigt in Gossau SG.', 'linkLabel' => 'Zum Tuchersatz'],
-            ['key' => 'smart-home', 'title' => 'Smart Home', 'highlight' => true, 'abstract' => 'Markisen bequem per App, Sensor oder Sprachsteuerung bedienen.', 'linkLabel' => 'Smart Home entdecken'],
+            ['key' => 'smart-home', 'title' => 'Smart Home', 'highlight' => true, 'abstract' => 'Markisen bequem per App, Sensor oder Sprachsteuerung bedienen.', 'linkLabel' => 'Smart Home entdecken', 'children' => [
+                ['title' => 'Somfy', 'nav_hide' => true],
+                ['title' => 'Somfy io-Homecontrol®', 'nav_hide' => true],
+                ['title' => 'Elero', 'nav_hide' => true],
+            ]],
         ]],
         ['key' => 'service', 'title' => 'Service', 'overview' => 'Alle Services im Überblick', 'children' => [
             ['key' => 'fachhaendlersuche', 'title' => 'Fachhändlersuche', 'abstract' => 'Finden Sie einen Sonnentuch-Fachhändler in Ihrer Nähe.', 'linkLabel' => 'Fachhändler suchen'],
@@ -70,7 +99,7 @@ final class CreatePageTreeCommand extends Command
             ['key' => 'referenzen', 'title' => 'Referenzen', 'abstract' => 'Ausgeführte Projekte mit Sonnentuch-Produkten – als Inspiration für Ihr Zuhause.', 'linkLabel' => 'Referenzen ansehen'],
             ['key' => 'kundenstimmen', 'title' => 'Kundenstimmen', 'abstract' => 'Was unsere Kundinnen und Kunden über ihre neue Markise sagen.', 'linkLabel' => 'Kundenstimmen lesen'],
             ['title' => 'Stoffgenerator', 'shortcut' => 'stoffgenerator', 'abstract' => 'Stoffe und Dessins entdecken und direkt an Ihrer Wunschmarkise visualisieren.', 'linkLabel' => 'Zum Stoffgenerator'],
-            ['title' => 'Instagram', 'highlight' => true, 'url' => 'https://www.instagram.com/', 'abstract' => 'Neue Projekte, Stoffe und Ideen aus Gossau – folgen Sie uns auf Instagram.', 'linkLabel' => 'Auf Instagram folgen'],
+            ['title' => 'Instagram', 'highlight' => true, 'url' => 'https://www.instagram.com/sonnentuch/', 'abstract' => 'Neue Projekte, Stoffe und Ideen aus Gossau – folgen Sie uns auf Instagram.', 'linkLabel' => 'Auf Instagram folgen'],
         ]],
         ['key' => 'ueber-uns', 'title' => 'Über uns', 'overview' => 'Mehr über die Sonnentuch AG', 'children' => [
             ['key' => 'team', 'title' => 'Unser Team', 'abstract' => 'Die Menschen hinter Sonnentuch – von der Beratung bis zur Näherei.', 'linkLabel' => 'Team kennenlernen'],
