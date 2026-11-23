@@ -79,4 +79,4 @@ settings:
     label: 'Link «Made in St.Gallen»'
     category: sonnentuch.contact
     type: string
-    default: '#'
+    default: 'https://madeinsg.ch/'
