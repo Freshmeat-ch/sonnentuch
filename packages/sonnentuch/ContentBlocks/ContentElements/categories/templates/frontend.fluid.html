@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<section class="bg-sand py-section" aria-labelledby="categories-title-{data.uid}" data-slider>
+    <div class="container-page flex items-end justify-between gap-4">
+        <h2 id="categories-title-{data.uid}">{data.title -> f:format.nl2br()}</h2>
+        <div class="flex shrink-0 gap-2.25 lg:gap-3">
+            <button class="slider-arrow slider-arrow-prev" type="button" aria-label="Vorherige Kategorien" aria-controls="categories-track-{data.uid}" data-slider-prev>
+                <svg class="size-5.25 -scale-x-100 lg:size-7" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h16M15.5 7.5L22 14l-6.5 6.5"/></svg>
+            </button>
+            <button class="slider-arrow slider-arrow-next" type="button" aria-label="Nächste Kategorien" aria-controls="categories-track-{data.uid}" data-slider-next>
+                <svg class="size-5.25 lg:size-7" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h16M15.5 7.5L22 14l-6.5 6.5"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <ul id="categories-track-{data.uid}" class="slider-track mt-8 flex gap-4 lg:mt-12 lg:gap-6" data-slider-track>
+        <f:for each="{data.pages}" as="page">
+            <li class="w-72 shrink-0 snap-start lg:w-100"><f:render partial="CategoryTile" arguments="{page: page}" /></li>
+        </f:for>
+    </ul>
+
+    <f:comment>Progress: the dark part is one tile wide and moves with the scroll position.</f:comment>
+    <div class="container-page mt-8 lg:mt-14" aria-hidden="true">
+        <div class="h-px overflow-hidden bg-line lg:h-0.75">
+            <div class="h-full bg-slate" style="width: calc(100% / {data.pages -> f:count()})" data-slider-progress></div>
+        </div>
+    </div>
+</section>
+</html>

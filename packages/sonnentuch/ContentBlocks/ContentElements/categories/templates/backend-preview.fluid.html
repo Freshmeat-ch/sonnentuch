@@ -1,0 +1,34 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Preview"/>
+
+<f:comment>Empty on purpose: suppresses the core header, the title is shown in the content.</f:comment>
+<f:section name="Header"></f:section>
+
+<f:section name="Content">
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
+        <p style="margin:0; font-weight:bold;">{data.title -> f:format.nl2br()}</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:12px; margin-top:16px;">
+            <f:for each="{data.pages}" as="page">
+                <div style="border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; font-size:12px;">
+                    <f:if condition="{page.media}">
+                        <f:then><f:image image="{page.media.0}" width="200c" height="280c" style="display:block; width:100%; height:auto;"/></f:then>
+                        <f:else><div style="aspect-ratio:5/7; background:#f3f4f6; display:flex; align-items:center; justify-content:center; color:#9ca3af;"><f:translate key="{cb:languagePath()}:preview.no_image"/></div></f:else>
+                    </f:if>
+                    <p style="margin:0; padding:8px 10px; font-weight:bold;">{page.title}</p>
+                </div>
+            </f:for>
+        </div>
+    </be:link.editRecord>
+</f:section>
+
+<f:section name="Footer">
+    <f:translate key="{cb:languagePath()}:pages.label"/>: {data.pages -> f:count()}
+</f:section>
+
+</html>

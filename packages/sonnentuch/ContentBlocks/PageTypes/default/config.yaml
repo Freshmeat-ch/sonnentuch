@@ -1,0 +1,9 @@
+name: variabel/default
+typeName: 1
+fields:
+  - identifier: page_image
+    type: Tab
+  - identifier: media
+    useExistingField: true
+    maxitems: 1
+    allowed: common-image-types

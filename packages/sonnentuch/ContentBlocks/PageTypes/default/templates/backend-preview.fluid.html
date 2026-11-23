@@ -1,0 +1,13 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:if condition="{data.media}">
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="media">
+        <f:image image="{data.media.0}" width="200c" height="200c" style="display:block; margin-bottom:1rem; border-radius:12px; object-fit:cover;"/>
+    </be:link.editRecord>
+</f:if>
+
+</html>

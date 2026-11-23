@@ -1,20 +1,22 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
-    Product category tile. Width comes from the caller. Params: title, image (file name in Images/categories), href
+    Product category tile for one page: page title, page image (from the page properties). Width comes from the caller. Params: page
     Hover/focus: image zooms 10%, gradient darkens, text moves up 17px, dot grows from 12 to 18px (via scale, so its centre stays put).
 </f:comment>
-<a class="group relative block aspect-5/7 overflow-hidden bg-stone" href="{f:if(condition: href, then: href, else: '#')}">
-    <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/categories/{image}.jpg')}" alt="" width="800" height="1120" loading="lazy"
-         class="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-focus-visible:scale-110">
+<f:link.page pageUid="{page.uid}" class="group relative block aspect-5/7 overflow-hidden bg-stone">
+    <f:if condition="{page.media}">
+        <f:image image="{page.media.0}" alt="" width="800c" height="1120c" loading="lazy"
+                 class="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-focus-visible:scale-110" />
+    </f:if>
     <span class="absolute inset-0 bg-linear-to-b from-transparent from-35% to-charcoal/85" aria-hidden="true"></span>
     <span class="absolute inset-0 bg-linear-to-b from-transparent from-20% to-charcoal/92 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"></span>
 
     <span class="absolute inset-x-6 bottom-7 flex flex-col items-start gap-2.5 transition-transform duration-500 ease-out group-hover:-translate-y-4.25 group-focus-visible:-translate-y-4.25">
-        <span class="text-h3 text-inverse">{title}</span>
+        <span class="text-h3 text-inverse">{page.title}</span>
         <span class="inline-flex items-center gap-2.5 text-label text-inverse uppercase">
             <span class="dot transition-transform duration-500 group-hover:scale-150 group-focus-visible:scale-150" aria-hidden="true"></span>
             Entdecken
         </span>
     </span>
-</a>
+</f:link.page>
 </html>

@@ -1,0 +1,16 @@
+name: variabel/categories
+typeName: variabel_categories
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  # Own field instead of the single-line core header: the title breaks at a fixed place (Figma).
+  - identifier: title
+    type: Textarea
+    rows: 2
+    required: true
+  # The slider steps by the distance between two tiles, so it needs at least two.
+  - identifier: pages
+    type: Relation
+    allowed: pages
+    minitems: 2
