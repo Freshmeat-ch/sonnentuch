@@ -8,7 +8,7 @@
       <trans-unit id="description">
         <source>Page intro with heading, image and up to two buttons</source>
       </trans-unit>
-      <trans-unit id="lead.label">
+      <trans-unit id="bodytext.label">
         <source>Lead text</source>
       </trans-unit>
       <trans-unit id="tabs.buttons">

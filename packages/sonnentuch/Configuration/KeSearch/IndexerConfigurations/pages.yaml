@@ -11,13 +11,14 @@ contenttypes:
   - variabel_intro
   - variabel_categories
   - variabel_dealersearch
+  - variabel_fabrics
 content_fields:
-  - variabel_hero_lead
-  - variabel_intro_lead
+  - bodytext
   - variabel_intro_text
   - variabel_categories_title
   - variabel_dealersearch_title
-  - variabel_dealersearch_lead
+  - variabel_fabrics_title
+  - variabel_fabrics_figures_note
 additional_tables:
   variabel_intro:
     table: variabel_intro_figures
@@ -26,3 +27,9 @@ additional_tables:
       - value
       - label
       - text
+  variabel_fabrics:
+    table: variabel_fabrics_figures
+    referenceFieldName: foreign_table_parent_uid
+    fields:
+      - value
+      - label

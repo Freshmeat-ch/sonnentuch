@@ -15,8 +15,8 @@
             <f:image image="{data.image.0}" width="200c" height="200c" style="border-radius:50%; object-fit:cover;"/>
             <div>
                 <p style="margin:0; font-weight:bold;">{data.title -> f:format.nl2br()}</p>
-                <f:if condition="{data.lead}">
-                    <p style="margin:8px 0 0; font-size:12px; color:#6b7280;">{data.lead -> f:format.crop(maxCharacters: 120, append: '…')}</p>
+                <f:if condition="{data.bodytext}">
+                    <p style="margin:8px 0 0; font-size:12px; color:#6b7280;">{data.bodytext -> f:format.crop(maxCharacters: 120, append: '…')}</p>
                 </f:if>
             </div>
         </div>

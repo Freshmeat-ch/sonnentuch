@@ -10,7 +10,7 @@
         <source>Page introduction with text, link and up to four key figures</source>
         <target>Einleitung mit Text, Link und bis zu vier Kennzahlen</target>
       </trans-unit>
-      <trans-unit id="lead.label">
+      <trans-unit id="bodytext.label">
         <source>Lead text</source>
         <target>Lead-Text</target>
       </trans-unit>

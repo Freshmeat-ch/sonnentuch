@@ -13,8 +13,8 @@
 
     <div class="hero-content flex flex-col items-start gap-5 lg:gap-7">
         <h1 id="hero-title-{data.uid}">{data.header}</h1>
-        <f:if condition="{data.lead}">
-            <p class="text-lead">{data.lead -> f:format.nl2br()}</p>
+        <f:if condition="{data.bodytext}">
+            <p class="text-lead">{data.bodytext -> f:format.nl2br()}</p>
         </f:if>
         <f:if condition="{data.primary_link.url} || {data.secondary_link.url}">
             <div class="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:gap-4">

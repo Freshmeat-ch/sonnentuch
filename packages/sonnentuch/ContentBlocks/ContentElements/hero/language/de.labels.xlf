@@ -10,7 +10,7 @@
         <source>Page intro with heading, image and up to two buttons</source>
         <target>Seiteneinstieg mit Titel, Bild und bis zu zwei Buttons</target>
       </trans-unit>
-      <trans-unit id="lead.label">
+      <trans-unit id="bodytext.label">
         <source>Lead text</source>
         <target>Lead-Text</target>
       </trans-unit>

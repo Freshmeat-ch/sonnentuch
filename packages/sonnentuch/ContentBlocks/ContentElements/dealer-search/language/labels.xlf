@@ -11,7 +11,7 @@
       <trans-unit id="title.label">
         <source>Title</source>
       </trans-unit>
-      <trans-unit id="lead.label">
+      <trans-unit id="bodytext.label">
         <source>Lead text</source>
       </trans-unit>
     </body>

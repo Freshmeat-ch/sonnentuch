@@ -7,8 +7,8 @@ fields:
   - identifier: header
     useExistingField: true
     required: true
-  - identifier: lead
-    type: Textarea
+  - identifier: bodytext
+    useExistingField: true
     rows: 3
   - identifier: text
     type: Textarea

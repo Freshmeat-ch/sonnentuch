@@ -11,6 +11,5 @@ fields:
     required: true
   # The slider steps by the distance between two tiles, so it needs at least two.
   - identifier: pages
-    type: Relation
-    allowed: pages
+    useExistingField: true
     minitems: 2
