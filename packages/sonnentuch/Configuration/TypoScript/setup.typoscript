@@ -52,6 +52,14 @@ page {
 
       # Resolves the page record as {data}, so templates get the Content Blocks fields of the page type (news date, image).
       50 = content-blocks
+
+      60 = menu
+      60 {
+        special = rootline
+        # News pages may be hidden in the navigation, but belong in the breadcrumb.
+        includeNotInMenu = 1
+        as = breadcrumb
+      }
     }
   }
 }

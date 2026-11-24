@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Breadcrumb (Figma «Breadcrumb») from the rootline menu {breadcrumb}; the last item is the current page.
+    Hover underlines like the list links in Figma «Notiz Klickbarkeit». The slashes are drawn by CSS with empty alt text, so screen readers skip them.
+</f:comment>
+<nav class="container-page pt-7 pb-2" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:nav.breadcrumb')}">
+    <ol class="flex flex-wrap gap-x-3 gap-y-1 text-label-s text-secondary uppercase [&>li]:flex [&>li]:gap-3 [&>li:not(:first-child)]:before:content-['/'_/_''] [&_a]:underline-offset-4 [&_a:focus-visible]:underline [&_a:hover]:underline">
+        <f:for each="{breadcrumb}" as="item" iteration="iteration">
+            <f:if condition="{iteration.isLast}">
+                <f:then><li aria-current="page">{item.title}</li></f:then>
+                <f:else><li><a href="{item.link}">{item.title}</a></li></f:else>
+            </f:if>
+        </f:for>
+    </ol>
+</nav>
+</html>

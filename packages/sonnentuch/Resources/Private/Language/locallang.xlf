@@ -11,6 +11,9 @@
       <trans-unit id="nav.mainMobile">
         <source>Main navigation (mobile)</source>
       </trans-unit>
+      <trans-unit id="nav.breadcrumb">
+        <source>Breadcrumb</source>
+      </trans-unit>
       <trans-unit id="nav.footer">
         <source>Footer</source>
       </trans-unit>

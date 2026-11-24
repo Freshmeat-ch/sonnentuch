@@ -14,6 +14,10 @@
         <source>Main navigation (mobile)</source>
         <target>Hauptnavigation mobil</target>
       </trans-unit>
+      <trans-unit id="nav.breadcrumb">
+        <source>Breadcrumb</source>
+        <target>Brotkrümelnavigation</target>
+      </trans-unit>
       <trans-unit id="nav.footer">
         <source>Footer</source>
         <target>Footer</target>
