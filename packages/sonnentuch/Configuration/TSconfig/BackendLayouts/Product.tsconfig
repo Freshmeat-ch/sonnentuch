@@ -1,0 +1,24 @@
+mod.web_layout.BackendLayouts {
+  Product {
+    title = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:backendLayout.product
+    icon = EXT:sonnentuch/Resources/Public/Icons/Extension.svg
+    config.backend_layout {
+      colCount = 1
+      rowCount = 2
+      rows {
+        1.columns.1 {
+          name = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:backendLayout.column.main
+          colPos = 0
+          identifier = main
+        }
+
+        # Rendered after «Weitere …», e.g. for the advice band (Figma: last section before the footer).
+        2.columns.1 {
+          name = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:backendLayout.column.end
+          colPos = 1
+          identifier = end
+        }
+      }
+    }
+  }
+}

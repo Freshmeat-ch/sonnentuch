@@ -1,0 +1,40 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Product images. gallery.js turns both strips into endless carousels: arrows, thumbnails, swiping and trackpad
+    move them one image at a time, never back across all images (Figma note «Bilderslider»).
+    A single image needs no carousel and shows on its own. Params: images
+</f:comment>
+<f:variable name="count" value="{images -> f:count()}" />
+<f:if condition="{count} > 1">
+    <f:then>
+        <div class="flex min-w-0 flex-col gap-2 sm:gap-4 xl:flex-1" data-gallery>
+            <div class="relative aspect-4/3 overflow-hidden bg-line">
+                <ul class="gallery-track h-full" data-gallery-track>
+                    <f:for each="{images}" as="image" iteration="iteration">
+                        <li><f:image image="{image}" width="1360c" height="1020c" loading="{f:if(condition: iteration.isFirst, then: 'eager', else: 'lazy')}" class="pointer-events-none size-full object-cover" /></li>
+                    </f:for>
+                </ul>
+                <button class="gallery-arrow left-3 sm:left-5" type="button" data-gallery-prev aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:gallery.previous')}">
+                    <svg class="h-3 w-1.5" viewBox="0 0 6 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5.5 0.5L0.5 6l5 5.5"/></svg>
+                </button>
+                <button class="gallery-arrow right-3 sm:right-5" type="button" data-gallery-next aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:gallery.next')}">
+                    <svg class="h-3 w-1.5" viewBox="0 0 6 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0.5 0.5L5.5 6l-5 5.5"/></svg>
+                </button>
+            </div>
+            <div class="gallery-thumbs">
+                <ul data-gallery-thumbs>
+                    <f:for each="{images}" as="image" iteration="iteration">
+                        <li><button class="gallery-thumb" type="button" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:gallery.show', arguments: {0: iteration.cycle, 1: count})}"><f:image image="{image}" width="1360c" height="1020c" alt="" loading="lazy" /></button></li>
+                    </f:for>
+                </ul>
+                <span class="gallery-frame" aria-hidden="true"></span>
+            </div>
+        </div>
+    </f:then>
+    <f:else>
+        <div class="aspect-4/3 overflow-hidden bg-line xl:flex-1">
+            <f:image image="{images.0}" width="1360c" height="1020c" class="size-full object-cover" />
+        </div>
+    </f:else>
+</f:if>
+</html>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/product">
+    <body>
+      <trans-unit id="title">
+        <source>Product</source>
+      </trans-unit>
+      <trans-unit id="tabs.product">
+        <source>Product</source>
+      </trans-unit>
+      <trans-unit id="product_type.label">
+        <source>Product type</source>
+      </trans-unit>
+      <trans-unit id="product_type.description">
+        <source>Shown above the title, e.g. «Fassadenmarkise».</source>
+      </trans-unit>
+      <trans-unit id="abstract.label">
+        <source>Lead text</source>
+      </trans-unit>
+      <trans-unit id="abstract.description">
+        <source>Shown below the title and on the product cards.</source>
+      </trans-unit>
+      <trans-unit id="advantages.label">
+        <source>Advantages</source>
+      </trans-unit>
+      <trans-unit id="advantages.description">
+        <source>Shown with a yellow check.</source>
+      </trans-unit>
+      <trans-unit id="advantages.text.label">
+        <source>Advantage</source>
+      </trans-unit>
+      <trans-unit id="media.label">
+        <source>Images</source>
+      </trans-unit>
+      <trans-unit id="media.description">
+        <source>The first image is also used for the product cards.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

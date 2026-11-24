@@ -27,6 +27,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 final class CreatePageTreeCommand extends Command
 {
     private const SITE_IDENTIFIER = 'sonnentuch';
+    private const PRODUCT_DOKTYPE = 1795537544;
 
     /**
      * Keys: key (to reference the page), title, doktype, nav_hide, icon, secondary, abstract, linkLabel, overview,
@@ -36,39 +37,39 @@ final class CreatePageTreeCommand extends Command
         ['key' => 'produkte', 'title' => 'Produkte', 'overview' => 'Alle Produkte im Überblick', 'children' => [
             ['key' => 'terrasse-balkon', 'title' => 'Terrasse & Balkon', 'children' => [
                 ['key' => 'gelenkarmmarkisen', 'title' => 'Gelenkarmmarkisen', 'icon' => 'gelenkarmmarkisen', 'children' => [
-                    ['title' => 'Normara', 'nav_hide' => true],
-                    ['title' => 'Wandara', 'nav_hide' => true],
-                    ['title' => 'Comfort', 'nav_hide' => true],
-                    ['title' => 'Comfort Duo (Sitzplatz)', 'nav_hide' => true],
-                    ['title' => 'Varietta', 'nav_hide' => true],
+                    ['title' => 'Normara', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Wandara', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Comfort', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Comfort Duo (Sitzplatz)', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Varietta', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
                 ['key' => 'kassettenmarkisen', 'title' => 'Kassettenmarkisen', 'children' => [
-                    ['title' => 'Calmina 250', 'nav_hide' => true],
-                    ['title' => 'Rocca 300', 'nav_hide' => true],
-                    ['title' => 'Rocca 400', 'nav_hide' => true],
-                    ['title' => 'Excellino', 'nav_hide' => true],
-                    ['title' => 'Releva', 'nav_hide' => true],
+                    ['title' => 'Calmina 250', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Rocca 300', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Rocca 400', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Excellino', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Releva', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
                 ['key' => 'terrassenmarkisen', 'title' => 'Terrassen- & Wintergartenmarkisen', 'icon' => 'terrassen-wintergartenmarkisen', 'children' => [
-                    ['title' => 'Sonnara 2000', 'nav_hide' => true],
-                    ['title' => 'Sonnara 2600', 'nav_hide' => true],
+                    ['title' => 'Sonnara 2000', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Sonnara 2600', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
                 ['key' => 'seitenbeschattungen', 'title' => 'Seitenbeschattungen', 'icon' => 'seitenbeschattungen'],
                 ['key' => 'sonnenschirme', 'title' => 'Sonnenschirme', 'icon' => 'sonnenschirme'],
             ]],
             ['key' => 'fenster-fassade', 'title' => 'Fenster & Fassade', 'children' => [
                 ['key' => 'fassadenmarkisen', 'title' => 'Fassadenmarkisen', 'icon' => 'fassadenmarkisen', 'children' => [
-                    ['key' => 'fara', 'title' => 'Fara', 'nav_hide' => true],
-                    ['title' => 'Lero', 'nav_hide' => true],
-                    ['title' => 'Lero Zip 130 II', 'nav_hide' => true],
-                    ['title' => 'Lerotec', 'nav_hide' => true],
-                    ['title' => 'Typ S', 'nav_hide' => true],
-                    ['title' => 'Typ F', 'nav_hide' => true],
+                    ['key' => 'fara', 'title' => 'Fara', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Lero', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Lero Zip 130 II', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Lerotec', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Typ S', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Typ F', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
                 ['key' => 'rollos', 'title' => 'Rollos', 'icon' => 'rollos', 'children' => [
-                    ['title' => 'Alu-Springrollo', 'nav_hide' => true],
-                    ['title' => 'Getrieberoller', 'nav_hide' => true],
-                    ['title' => 'Motorroller', 'nav_hide' => true],
+                    ['title' => 'Alu-Springrollo', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Getrieberoller', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                    ['title' => 'Motorroller', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
                 ['key' => 'korbmarkisen', 'title' => 'Korbmarkisen', 'icon' => 'korbmarkisen'],
             ]],

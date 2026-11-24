@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    More products of the same group (Figma «Weitere Fassadenmarkisen»): the other product pages under the parent page,
+    which names the heading and the link. Params: products (menu items), breadcrumb
+</f:comment>
+<f:if condition="{products}">
+    <f:variable name="parentIndex" value="{breadcrumb -> f:count()}" />
+    <f:for each="{breadcrumb}" as="item" iteration="iteration">
+        <f:if condition="{iteration.cycle} == {parentIndex - 1}">
+            <f:variable name="parent" value="{item}" />
+        </f:if>
+    </f:for>
+    <section class="bg-sand py-section" aria-labelledby="related-products-title">
+        <div class="container-page">
+            <div class="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <h2 id="related-products-title"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:product.related" arguments="{0: parent.title}" /></h2>
+                <f:render partial="LinkDot" arguments="{label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:product.all\', arguments: {0: parent.title})}', href: parent.link}" />
+            </div>
+            <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+                <f:for each="{products}" as="product">
+                    <li class="flex"><f:render partial="Product/Card" arguments="{product: product}" /></li>
+                </f:for>
+            </ul>
+        </div>
+    </section>
+</f:if>
+</html>

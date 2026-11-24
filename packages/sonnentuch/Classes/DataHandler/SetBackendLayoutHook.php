@@ -8,12 +8,14 @@ use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 
 /**
- * News pages always use the news backend layout, whose template renders the news fields.
+ * News and product pages always use their own backend layout, whose template renders the fields of the page type.
  */
 final class SetBackendLayoutHook
 {
-    private const NEWS_DOKTYPE = 1795525600;
-    private const NEWS_LAYOUT = 'pagets__News';
+    private const LAYOUT_MAP = [
+        1795525600 => 'pagets__News',
+        1795537544 => 'pagets__Product',
+    ];
 
     public function processDatamap_preProcessFieldArray(
         array &$incomingFieldArray,
@@ -26,10 +28,10 @@ final class SetBackendLayoutHook
         }
         $current = is_numeric($id) ? BackendUtility::getRecord('pages', (int)$id, 'doktype, backend_layout') : null;
         $doktype = (int)($incomingFieldArray['doktype'] ?? $current['doktype'] ?? 1);
-        if ($doktype === self::NEWS_DOKTYPE) {
-            $incomingFieldArray['backend_layout'] = self::NEWS_LAYOUT;
-        } elseif (($incomingFieldArray['backend_layout'] ?? $current['backend_layout'] ?? '') === self::NEWS_LAYOUT) {
-            // Without the news fields the news template has no image to render.
+        if (isset(self::LAYOUT_MAP[$doktype])) {
+            $incomingFieldArray['backend_layout'] = self::LAYOUT_MAP[$doktype];
+        } elseif (in_array($incomingFieldArray['backend_layout'] ?? $current['backend_layout'] ?? '', self::LAYOUT_MAP, true)) {
+            // Without the fields of the page type these templates have nothing to render.
             $incomingFieldArray['backend_layout'] = '';
         }
     }

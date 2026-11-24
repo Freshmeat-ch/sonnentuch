@@ -1,0 +1,22 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="product_type,abstract,advantages,media">
+    <div style="display:grid; grid-template-columns: fit-content(400px) 1fr; grid-gap:16px; margin-bottom:1rem;">
+        <f:if condition="{data.media}">
+            <f:image image="{data.media.0}" width="200c" height="150c" style="border-radius:12px; object-fit:cover;"/>
+        </f:if>
+        <div>
+            <p style="margin:0; font-size:12px; font-weight:bold; text-transform:uppercase;">{data.product_type}</p>
+            <p style="margin:8px 0 0;">{data.abstract}</p>
+            <f:for each="{data.advantages}" as="advantage">
+                <p style="margin:4px 0 0; font-size:12px; color:#6b7280;">✓ {advantage.text}</p>
+            </f:for>
+        </div>
+    </div>
+</be:link.editRecord>
+
+</html>

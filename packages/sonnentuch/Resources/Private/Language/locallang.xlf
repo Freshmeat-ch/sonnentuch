@@ -56,6 +56,27 @@
       <trans-unit id="lightbox.next">
         <source>Next image</source>
       </trans-unit>
+      <trans-unit id="gallery.previous">
+        <source>Previous image</source>
+      </trans-unit>
+      <trans-unit id="gallery.next">
+        <source>Next image</source>
+      </trans-unit>
+      <trans-unit id="gallery.show">
+        <source>Show image %1$s of %2$s</source>
+      </trans-unit>
+      <trans-unit id="product.dealerNote">
+        <source>Sonnentuch supplies specialist dealers only. Your dealer advises you, takes measurements and installs.</source>
+      </trans-unit>
+      <trans-unit id="product.related">
+        <source>More %s</source>
+      </trans-unit>
+      <trans-unit id="product.all">
+        <source>All %s</source>
+      </trans-unit>
+      <trans-unit id="product.more">
+        <source>Discover more</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

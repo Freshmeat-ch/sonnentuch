@@ -74,6 +74,34 @@
         <source>Next image</source>
         <target>Nächstes Bild</target>
       </trans-unit>
+      <trans-unit id="gallery.previous">
+        <source>Previous image</source>
+        <target>Vorheriges Bild</target>
+      </trans-unit>
+      <trans-unit id="gallery.next">
+        <source>Next image</source>
+        <target>Nächstes Bild</target>
+      </trans-unit>
+      <trans-unit id="gallery.show">
+        <source>Show image %1$s of %2$s</source>
+        <target>Bild %1$s von %2$s anzeigen</target>
+      </trans-unit>
+      <trans-unit id="product.dealerNote">
+        <source>Sonnentuch supplies specialist dealers only. Your dealer advises you, takes measurements and installs.</source>
+        <target>Sonnentuch beliefert ausschliesslich den Fachhandel. Ihr Fachhändler berät Sie, misst aus und montiert.</target>
+      </trans-unit>
+      <trans-unit id="product.related">
+        <source>More %s</source>
+        <target>Weitere %s</target>
+      </trans-unit>
+      <trans-unit id="product.all">
+        <source>All %s</source>
+        <target>Alle %s</target>
+      </trans-unit>
+      <trans-unit id="product.more">
+        <source>Discover more</source>
+        <target>Mehr entdecken</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

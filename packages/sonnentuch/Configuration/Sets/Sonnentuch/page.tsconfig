@@ -28,11 +28,14 @@ TCEFORM {
     }
   }
 
-  # Set by SetBackendLayoutHook for news pages.
-  pages.backend_layout.types.1795525600.disabled = 1
+  # Set by SetBackendLayoutHook for news and product pages.
+  pages.backend_layout.types {
+    1795525600.disabled = 1
+    1795537544.disabled = 1
+  }
 }
 
-# The news template renders the page title as h1, the hero would add a second one.
-[page["doktype"] == 1795525600]
+# The news and product templates render the page title as h1, the hero would add a second one.
+[page["doktype"] in [1795525600, 1795537544]]
   TCEFORM.tt_content.CType.removeItems := addToList(variabel_hero)
 [END]

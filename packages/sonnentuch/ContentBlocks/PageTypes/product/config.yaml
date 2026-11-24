@@ -1,0 +1,24 @@
+name: variabel/product
+typeName: 1795537544
+fields:
+  - identifier: product
+    type: Tab
+  - identifier: product_type
+    type: Text
+    required: true
+  - identifier: abstract
+    useExistingField: true
+    required: true
+  - identifier: advantages
+    type: Collection
+    labelField: text
+    maxitems: 5
+    fields:
+      - identifier: text
+        type: Text
+        required: true
+  - identifier: media
+    useExistingField: true
+    minitems: 1
+    maxitems: 12
+    allowed: common-image-types

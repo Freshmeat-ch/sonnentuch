@@ -11,8 +11,14 @@
       <trans-unit id="backendLayout.news">
         <source>News</source>
       </trans-unit>
+      <trans-unit id="backendLayout.product">
+        <source>Product</source>
+      </trans-unit>
       <trans-unit id="backendLayout.column.main">
         <source>Content</source>
+      </trans-unit>
+      <trans-unit id="backendLayout.column.end">
+        <source>End of page (after «More …»)</source>
       </trans-unit>
       <trans-unit id="pages.tab.navigation">
         <source>Navigation</source>

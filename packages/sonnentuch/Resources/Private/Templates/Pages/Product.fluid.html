@@ -1,0 +1,37 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Page" />
+
+<f:section name="Main">
+    <f:render partial="Breadcrumb" arguments="{breadcrumb: breadcrumb}" />
+
+    <f:comment>Product hero (Figma «Produkt-Hero»): gallery and product info. Side by side from xl, below the gallery
+        would get too narrow next to the 448px info column.</f:comment>
+    <section class="container-page flex flex-col gap-10 pt-6 pb-section xl:flex-row xl:items-start xl:gap-18" aria-labelledby="product-title">
+        <f:render partial="Product/Gallery" arguments="{images: data.media}" />
+
+        <div class="flex flex-col gap-6 xl:w-112 xl:shrink-0">
+            <f:render partial="Eyebrow" arguments="{label: data.product_type}" />
+            <h1 id="product-title">{data.title}</h1>
+            <p class="text-lead">{data.abstract}</p>
+            <f:if condition="{data.advantages}">
+                <ul class="flex flex-col gap-3.5 pt-2">
+                    <f:for each="{data.advantages}" as="advantage">
+                        <li class="flex gap-3.5"><f:render partial="Icon/Check" /> {advantage.text}</li>
+                    </f:for>
+                </ul>
+            </f:if>
+            <hr class="border-line">
+            <div><f:render partial="Button" arguments="{variant: 'yellow', label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch\')}', href: dealerSearchLink}" /></div>
+            <p class="text-caption text-secondary"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:product.dealerNote" /></p>
+        </div>
+    </section>
+
+    <f:render.contentArea contentArea="{content.main}" />
+
+    <f:render partial="Product/Related" arguments="{products: relatedProducts, breadcrumb: breadcrumb}" />
+
+    <f:render.contentArea contentArea="{content.end}" />
+</f:section>
+
+</html>

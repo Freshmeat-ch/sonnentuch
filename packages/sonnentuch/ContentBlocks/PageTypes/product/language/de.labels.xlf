@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/product">
+    <body>
+      <trans-unit id="title">
+        <source>Product</source>
+        <target>Produkt</target>
+      </trans-unit>
+      <trans-unit id="tabs.product">
+        <source>Product</source>
+        <target>Produkt</target>
+      </trans-unit>
+      <trans-unit id="product_type.label">
+        <source>Product type</source>
+        <target>Produktart</target>
+      </trans-unit>
+      <trans-unit id="product_type.description">
+        <source>Shown above the title, e.g. «Fassadenmarkise».</source>
+        <target>Erscheint über dem Titel, z. B. «Fassadenmarkise».</target>
+      </trans-unit>
+      <trans-unit id="abstract.label">
+        <source>Lead text</source>
+        <target>Lead-Text</target>
+      </trans-unit>
+      <trans-unit id="abstract.description">
+        <source>Shown below the title and on the product cards.</source>
+        <target>Erscheint unter dem Titel und auf den Produktkarten.</target>
+      </trans-unit>
+      <trans-unit id="advantages.label">
+        <source>Advantages</source>
+        <target>Vorteile</target>
+      </trans-unit>
+      <trans-unit id="advantages.description">
+        <source>Shown with a yellow check.</source>
+        <target>Erscheinen mit gelbem Häkchen.</target>
+      </trans-unit>
+      <trans-unit id="advantages.text.label">
+        <source>Advantage</source>
+        <target>Vorteil</target>
+      </trans-unit>
+      <trans-unit id="media.label">
+        <source>Images</source>
+        <target>Bilder</target>
+      </trans-unit>
+      <trans-unit id="media.description">
+        <source>The first image is also used for the product cards.</source>
+        <target>Das erste Bild erscheint auch auf den Produktkarten.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
