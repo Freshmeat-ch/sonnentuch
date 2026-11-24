@@ -177,7 +177,7 @@ final class CreatePageTreeCommand extends Command
         $this->process($shortcutData);
 
         $pageId = fn(string $key): int => $ids[$this->newIds[$key]];
-        $this->createSearch($rootPageId, $pageId('suche'), $pageId('suchindex'));
+        $this->createSearch($pageId('suche'), $pageId('suchindex'));
 
         $this->siteWriter->writeSettings(self::SITE_IDENTIFIER, [
             'sonnentuch' => [
@@ -207,7 +207,7 @@ final class CreatePageTreeCommand extends Command
      * The result list reads its settings from the search box element; that reference is a FlexForm value,
      * which DataHandler does not resolve from a NEW id, so the result list is created in a second run.
      */
-    private function createSearch(int $rootPageId, int $searchPageId, int $indexFolderId): void
+    private function createSearch(int $searchPageId, int $indexFolderId): void
     {
         $ids = $this->process([
             'tt_content' => [
@@ -217,15 +217,6 @@ final class CreatePageTreeCommand extends Command
                     'header' => 'Suche',
                     'pages' => $indexFolderId,
                     'pi_flexform' => ['data' => ['MAIN' => ['lDEF' => ['resultPage' => ['vDEF' => $searchPageId]]]]],
-                ],
-            ],
-            'tx_kesearch_indexerconfig' => [
-                'NEWindexer' => [
-                    'pid' => $indexFolderId,
-                    'title' => 'Seiten',
-                    'type' => 'page',
-                    'storagepid' => $indexFolderId,
-                    'startingpoints_recursive' => $rootPageId,
                 ],
             ],
         ]);

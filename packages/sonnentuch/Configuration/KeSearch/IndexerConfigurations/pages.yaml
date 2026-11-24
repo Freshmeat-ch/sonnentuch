@@ -1,0 +1,28 @@
+# Page uids are those of the tree created by sonnentuch:pagetree:create (root 1, folder «Suchindex» 77).
+identifier: sonnentuch_pages
+title: 'Seiten'
+type: page
+storagepid: 77
+startingpoints_recursive:
+  - 1
+# Editors only get the Content Blocks of this site, the core content elements are hidden.
+contenttypes:
+  - variabel_hero
+  - variabel_intro
+  - variabel_categories
+  - variabel_dealersearch
+content_fields:
+  - variabel_hero_lead
+  - variabel_intro_lead
+  - variabel_intro_text
+  - variabel_categories_title
+  - variabel_dealersearch_title
+  - variabel_dealersearch_lead
+additional_tables:
+  variabel_intro:
+    table: variabel_intro_figures
+    referenceFieldName: foreign_table_parent_uid
+    fields:
+      - value
+      - label
+      - text
