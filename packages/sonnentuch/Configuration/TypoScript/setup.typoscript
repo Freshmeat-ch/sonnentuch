@@ -63,3 +63,6 @@ lib {
   # Shared partials (Button, …) for Content Blocks; each block's own partials (path 20) take precedence.
   contentBlock.partialRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/Partials/
 }
+
+# The button target is a site setting, not a field: editors don't pick it per element.
+tt_content.variabel_dealersearch.settings.dealerSearchPage = {$sonnentuch.pages.dealerSearch}

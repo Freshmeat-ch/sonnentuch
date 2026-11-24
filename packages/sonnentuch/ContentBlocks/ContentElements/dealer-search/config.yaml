@@ -1,0 +1,18 @@
+name: variabel/dealer-search
+typeName: variabel_dealersearch
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  # Own field instead of the single-line core header: the title breaks at a fixed place (Figma).
+  - identifier: title
+    type: Textarea
+    rows: 2
+    required: true
+  - identifier: lead
+    type: Textarea
+    rows: 3
+  - identifier: image
+    useExistingField: true
+    minitems: 1
+    maxitems: 1

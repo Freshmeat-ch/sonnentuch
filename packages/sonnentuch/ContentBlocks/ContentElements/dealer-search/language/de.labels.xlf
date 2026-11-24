@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/dealer-search">
+    <body>
+      <trans-unit id="title">
+        <source>Dealer search</source>
+        <target>Händlersuche</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Teaser with round image and a button to the dealer search</source>
+        <target>Teaser mit rundem Bild und Button zur Fachhändlersuche</target>
+      </trans-unit>
+      <trans-unit id="title.label">
+        <source>Title</source>
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="lead.label">
+        <source>Lead text</source>
+        <target>Lead-Text</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
