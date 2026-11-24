@@ -1,6 +1,6 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>Side by side from lg, 50/50; on small screens the image follows the text.</f:comment>
-<div class="container-page grid gap-10 py-section lg:grid-cols-2 lg:items-center xl:gap-18">
+<div class="container-page grid gap-10 py-section lg:grid-cols-2 lg:items-start xl:gap-18">
     <div>
         <f:render partial="ContentHeader" arguments="{data: data, class: 'mb-8 lg:mb-12'}" />
         <div class="rte">{data.bodytext -> f:format.html()}</div>
