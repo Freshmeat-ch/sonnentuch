@@ -1,0 +1,17 @@
+name: variabel/news
+typeName: 1795525600
+fields:
+  - identifier: news
+    type: Tab
+  - identifier: date
+    type: DateTime
+    format: date
+    required: true
+  - identifier: abstract
+    useExistingField: true
+    required: true
+  - identifier: media
+    useExistingField: true
+    minitems: 1
+    maxitems: 1
+    allowed: common-image-types

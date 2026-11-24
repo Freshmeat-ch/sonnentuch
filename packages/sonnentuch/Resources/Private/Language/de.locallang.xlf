@@ -26,6 +26,10 @@
         <source>Find a dealer</source>
         <target>Fachhändler finden</target>
       </trans-unit>
+      <trans-unit id="news.all">
+        <source>All news</source>
+        <target>Alle News</target>
+      </trans-unit>
       <trans-unit id="search.open">
         <source>Open search</source>
         <target>Suche öffnen</target>

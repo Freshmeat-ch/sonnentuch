@@ -1,4 +1,14 @@
 @import 'EXT:sonnentuch/Configuration/TSconfig/BackendLayouts/*.tsconfig'
 
-# Editors only get the Content Blocks and plugins of this site, not the core content elements.
-TCEFORM.tt_content.CType.removeItems := addToList(header, text, textpic, image, textmedia, bullets, table, uploads, menu_abstract, menu_categorized_content, menu_categorized_pages, menu_pages, menu_subpages, menu_recently_updated, menu_related_pages, menu_section, menu_section_pages, menu_sitemap, menu_sitemap_pages, shortcut, div, html)
+TCEFORM {
+  # Editors only get the Content Blocks and plugins of this site, not the core content elements.
+  tt_content.CType.removeItems := addToList(header, text, textpic, image, textmedia, bullets, table, uploads, menu_abstract, menu_categorized_content, menu_categorized_pages, menu_pages, menu_subpages, menu_recently_updated, menu_related_pages, menu_section, menu_section_pages, menu_sitemap, menu_sitemap_pages, shortcut, div, html)
+
+  # Set by SetBackendLayoutHook for news pages.
+  pages.backend_layout.types.1795525600.disabled = 1
+}
+
+# The news template renders the page title as h1, the hero would add a second one.
+[page["doktype"] == 1795525600]
+  TCEFORM.tt_content.CType.removeItems := addToList(variabel_hero)
+[END]

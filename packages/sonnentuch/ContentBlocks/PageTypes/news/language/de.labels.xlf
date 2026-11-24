@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/news">
+    <body>
+      <trans-unit id="title">
+        <source>News</source>
+        <target>News</target>
+      </trans-unit>
+      <trans-unit id="tabs.news">
+        <source>News</source>
+        <target>News</target>
+      </trans-unit>
+      <trans-unit id="date.label">
+        <source>Date</source>
+        <target>Datum</target>
+      </trans-unit>
+      <trans-unit id="abstract.label">
+        <source>Teaser text</source>
+        <target>Teaser-Text</target>
+      </trans-unit>
+      <trans-unit id="abstract.description">
+        <source>Shown on the news cards and below the title of the news page.</source>
+        <target>Erscheint auf den News-Karten und unter dem Titel der News-Seite.</target>
+      </trans-unit>
+      <trans-unit id="media.label">
+        <source>Image</source>
+        <target>Bild</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

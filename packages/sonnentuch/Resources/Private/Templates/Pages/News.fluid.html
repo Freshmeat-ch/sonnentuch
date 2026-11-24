@@ -1,0 +1,23 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<f:layout name="Page" />
+
+<f:section name="Main">
+    <article aria-labelledby="news-title">
+        <header class="container-page pt-section">
+            <f:render partial="LinkDot" arguments="{label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:news.all\')}', href: '{f:uri.page(pageUid: data.pid)}'}" />
+
+            <div class="mt-8 flex max-w-200 flex-col gap-5 lg:mt-12 lg:gap-7">
+                <p class="text-eyebrow text-secondary uppercase"><time datetime="{f:format.date(date: data.date, format: 'Y-m-d')}"><f:format.date pattern="d. MMMM y">{data.date}</f:format.date></time></p>
+                <h1 id="news-title">{data.title}</h1>
+                <p class="text-lead">{data.abstract}</p>
+            </div>
+
+            <f:image image="{data.media.0}" width="1600c" height="900c" class="mt-8 aspect-video w-full object-cover lg:mt-12" />
+        </header>
+
+        <f:render.contentArea contentArea="{content.main}" />
+    </article>
+</f:section>
+
+</html>

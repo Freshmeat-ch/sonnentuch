@@ -5,6 +5,10 @@ type: page
 storagepid: 77
 startingpoints_recursive:
   - 1
+# News pages have their own page type.
+index_page_doctypes:
+  - 1
+  - 1795525600
 # Editors only get the Content Blocks of this site, the core content elements are hidden.
 contenttypes:
   - variabel_hero
@@ -12,6 +16,7 @@ contenttypes:
   - variabel_categories
   - variabel_dealersearch
   - variabel_fabrics
+  - variabel_newsteaser
 content_fields:
   - bodytext
   - variabel_intro_text

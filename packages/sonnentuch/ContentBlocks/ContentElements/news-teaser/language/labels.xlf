@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/news-teaser">
+    <body>
+      <trans-unit id="title">
+        <source>News</source>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>The three latest news with a link to all news</source>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+      </trans-unit>
+      <trans-unit id="preview.source">
+        <source>Shows the three latest news of the page set in the site settings (Sonnentuch › Pages › News).</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

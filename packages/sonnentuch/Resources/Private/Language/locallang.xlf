@@ -20,6 +20,9 @@
       <trans-unit id="cta.dealerSearch">
         <source>Find a dealer</source>
       </trans-unit>
+      <trans-unit id="news.all">
+        <source>All news</source>
+      </trans-unit>
       <trans-unit id="search.open">
         <source>Open search</source>
       </trans-unit>

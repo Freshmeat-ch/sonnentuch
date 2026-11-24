@@ -8,6 +8,9 @@
       <trans-unit id="backendLayout.start">
         <source>Home page</source>
       </trans-unit>
+      <trans-unit id="backendLayout.news">
+        <source>News</source>
+      </trans-unit>
       <trans-unit id="backendLayout.column.main">
         <source>Content</source>
       </trans-unit>

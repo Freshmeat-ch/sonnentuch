@@ -1,0 +1,20 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{news}">
+    <section class="py-section" aria-labelledby="news-title-{data.uid}">
+        <div class="container-page">
+            <div class="flex flex-col items-start gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <h2 id="news-title-{data.uid}">{data.header}</h2>
+                <f:if condition="{settings.newsPage}">
+                    <f:render partial="LinkDot" arguments="{label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:news.all\')}', href: '{f:uri.page(pageUid: settings.newsPage)}'}" />
+                </f:if>
+            </div>
+
+            <div class="mt-8 grid gap-5 lg:mt-12 lg:grid-cols-3 lg:gap-8">
+                <f:for each="{news}" as="item">
+                    <f:render partial="Card" arguments="{item: item}" />
+                </f:for>
+            </div>
+        </div>
+    </section>
+</f:if>
+</html>

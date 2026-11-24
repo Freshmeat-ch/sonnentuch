@@ -49,6 +49,9 @@ page {
       }
 
       40 = page-content
+
+      # Resolves the page record as {data}, so templates get the Content Blocks fields of the page type (news date, image).
+      50 = content-blocks
     }
   }
 }
@@ -70,4 +73,24 @@ tt_content {
 
   # Links to this page open the fabric generator overlay.
   variabel_fabrics.settings.fabricGeneratorPage = {$sonnentuch.pages.fabricGenerator}
+
+  variabel_newsteaser {
+    settings.newsPage = {$sonnentuch.pages.news}
+
+    dataProcessing.20 = menu
+    dataProcessing.20 {
+      special = directory
+      special.value = {$sonnentuch.pages.news}
+      # News are not meant for the navigation, editors may hide them there.
+      includeNotInMenu = 1
+      alternativeSortingField = variabel_news_date DESC
+      maxItems = 3
+      as = news
+
+      dataProcessing.10 = files
+      dataProcessing.10 {
+        references.fieldName = media
+      }
+    }
+  }
 }

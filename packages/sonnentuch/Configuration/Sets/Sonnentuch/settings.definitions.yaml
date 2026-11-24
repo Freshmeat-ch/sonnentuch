@@ -33,6 +33,12 @@ settings:
     category: sonnentuch.pages
     type: int
     default: 0
+  sonnentuch.pages.news:
+    label: 'Seite News'
+    description: 'Die News sind Unterseiten dieser Seite. Ziel des Links «Alle News».'
+    category: sonnentuch.pages
+    type: int
+    default: 0
   sonnentuch.pages.search:
     label: 'Seite Suchresultate'
     description: 'Ziel der Suchformulare, enthält die ke_search-Plugins.'

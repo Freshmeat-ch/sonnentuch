@@ -1,0 +1,9 @@
+name: variabel/news-teaser
+typeName: variabel_newsteaser
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: header
+    useExistingField: true
+    required: true
