@@ -47,6 +47,15 @@
       <trans-unit id="pages.tx_sonnentuch_nav_hide_in_footer">
         <source>Hide in footer</source>
       </trans-unit>
+      <trans-unit id="tt_content.header_layout.h2">
+        <source>H2 (default)</source>
+      </trans-unit>
+      <trans-unit id="tt_content.header_layout.h1">
+        <source>H1</source>
+      </trans-unit>
+      <trans-unit id="tt_content.header_layout.h3">
+        <source>H3</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

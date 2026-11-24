@@ -1,0 +1,28 @@
+name: variabel/gallery
+typeName: variabel_gallery
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: heading
+    type: Palette
+    fields:
+      - identifier: header
+        useExistingField: true
+      - identifier: header_layout
+        useExistingField: true
+  - identifier: image
+    useExistingField: true
+    minitems: 1
+    maxitems: 99
+  - identifier: columns
+    type: Select
+    renderType: selectSingle
+    default: 3
+    items:
+      - label: '2'
+        value: 2
+      - label: '3'
+        value: 3
+      - label: '4'
+        value: 4

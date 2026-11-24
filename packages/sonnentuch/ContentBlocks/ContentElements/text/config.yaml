@@ -1,0 +1,17 @@
+name: variabel/text
+typeName: variabel_text
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: heading
+    type: Palette
+    fields:
+      - identifier: header
+        useExistingField: true
+      - identifier: header_layout
+        useExistingField: true
+  - identifier: bodytext
+    useExistingField: true
+    enableRichtext: true
+    required: true

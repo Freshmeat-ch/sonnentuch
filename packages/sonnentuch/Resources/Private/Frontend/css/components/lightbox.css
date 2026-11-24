@@ -1,0 +1,6 @@
+@layer components {
+    /* Images need a darker surround than the other overlays. */
+    .lightbox::backdrop {
+        background: color-mix(in srgb, var(--color-charcoal) 92%, transparent);
+    }
+}

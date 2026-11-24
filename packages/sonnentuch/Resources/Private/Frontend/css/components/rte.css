@@ -1,0 +1,39 @@
+@layer components {
+    /* Rich text from the editor (Configuration/RTE/Sonnentuch.yaml). Not in Figma: spacing as in the sections
+       (24px between blocks, 48px above a heading like title → content), lists like .list-dot, links underlined
+       with the light-yellow hover of .link-pill. */
+    .rte {
+        & > * + * {
+            @apply mt-6;
+        }
+
+        & > * + :is(h2, h3) {
+            @apply mt-12;
+        }
+
+        /* Same as .list-dot; @apply cannot reuse component classes. */
+        & ul {
+            @apply flex flex-col gap-5;
+
+            & > li {
+                @apply relative pl-4.5;
+
+                &::before {
+                    @apply absolute left-0 size-1.5 rounded-full bg-yellow;
+                    content: "";
+                    top: calc(0.5lh - 0.3em);
+                }
+            }
+        }
+
+        & ol {
+            @apply flex list-decimal flex-col gap-5 pl-4.5 marker:font-bold;
+        }
+
+        /* box-decoration-clone keeps the rounded pill on every line of a wrapped link. */
+        & a {
+            @apply -mx-1 box-decoration-clone rounded-sm px-1 underline underline-offset-4 transition-colors;
+            @apply hover:bg-yellow-light focus-visible:bg-yellow-light;
+        }
+    }
+}

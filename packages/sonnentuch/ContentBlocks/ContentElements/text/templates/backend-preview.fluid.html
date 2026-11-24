@@ -1,0 +1,15 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Preview"/>
+
+<f:section name="Content">
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
+        <p style="margin:0; font-size:12px; color:#6b7280;">{data.bodytext -> f:format.stripTags() -> f:format.crop(maxCharacters: 200, append: '…')}</p>
+    </be:link.editRecord>
+</f:section>
+
+</html>

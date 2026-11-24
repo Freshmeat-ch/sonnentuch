@@ -18,6 +18,9 @@ contenttypes:
   - variabel_fabrics
   - variabel_newsteaser
   - variabel_company
+  - variabel_text
+  - variabel_textimage
+  - variabel_gallery
 content_fields:
   - bodytext
   - variabel_intro_text

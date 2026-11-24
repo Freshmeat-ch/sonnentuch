@@ -58,6 +58,22 @@
         <source>Sonnentuch AG</source>
         <target>Sonnentuch AG</target>
       </trans-unit>
+      <trans-unit id="lightbox.label">
+        <source>Image view</source>
+        <target>Bildansicht</target>
+      </trans-unit>
+      <trans-unit id="lightbox.close">
+        <source>Close image view</source>
+        <target>Bildansicht schliessen</target>
+      </trans-unit>
+      <trans-unit id="lightbox.previous">
+        <source>Previous image</source>
+        <target>Vorheriges Bild</target>
+      </trans-unit>
+      <trans-unit id="lightbox.next">
+        <source>Next image</source>
+        <target>Nächstes Bild</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

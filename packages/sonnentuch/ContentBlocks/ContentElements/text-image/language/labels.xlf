@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/text-image">
+    <body>
+      <trans-unit id="title">
+        <source>Text with image</source>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Rich text with an image to the left or right</source>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+      </trans-unit>
+      <trans-unit id="bodytext.label">
+        <source>Text</source>
+      </trans-unit>
+      <trans-unit id="image.label">
+        <source>Image</source>
+      </trans-unit>
+      <trans-unit id="image_position.label">
+        <source>Image position</source>
+      </trans-unit>
+      <trans-unit id="image_position.items.right.label">
+        <source>Right</source>
+      </trans-unit>
+      <trans-unit id="image_position.items.left.label">
+        <source>Left</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

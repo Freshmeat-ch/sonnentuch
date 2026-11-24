@@ -44,6 +44,18 @@
       <trans-unit id="logo.alt">
         <source>Sonnentuch AG</source>
       </trans-unit>
+      <trans-unit id="lightbox.label">
+        <source>Image view</source>
+      </trans-unit>
+      <trans-unit id="lightbox.close">
+        <source>Close image view</source>
+      </trans-unit>
+      <trans-unit id="lightbox.previous">
+        <source>Previous image</source>
+      </trans-unit>
+      <trans-unit id="lightbox.next">
+        <source>Next image</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

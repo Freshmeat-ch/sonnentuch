@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/text">
+    <body>
+      <trans-unit id="title">
+        <source>Text</source>
+        <target>Text</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Title and rich text</source>
+        <target>Titel und formatierter Text</target>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="bodytext.label">
+        <source>Text</source>
+        <target>Text</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

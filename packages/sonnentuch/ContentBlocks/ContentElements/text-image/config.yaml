@@ -1,0 +1,30 @@
+name: variabel/text-image
+typeName: variabel_textimage
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: heading
+    type: Palette
+    fields:
+      - identifier: header
+        useExistingField: true
+      - identifier: header_layout
+        useExistingField: true
+  - identifier: bodytext
+    useExistingField: true
+    enableRichtext: true
+    required: true
+  - identifier: image
+    useExistingField: true
+    minitems: 1
+    maxitems: 1
+  - identifier: image_position
+    type: Select
+    renderType: selectSingle
+    default: right
+    items:
+      - label: 'Right'
+        value: right
+      - label: 'Left'
+        value: left

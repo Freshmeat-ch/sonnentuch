@@ -1,0 +1,19 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Preview"/>
+
+<f:section name="Content">
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <f:for each="{data.image}" as="image">
+                <f:image image="{image}" width="120c" height="90c" style="border-radius:8px;"/>
+            </f:for>
+        </div>
+    </be:link.editRecord>
+</f:section>
+
+</html>

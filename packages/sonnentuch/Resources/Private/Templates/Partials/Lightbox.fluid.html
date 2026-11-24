@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Lightbox for the gallery element (lightbox.js fills in image, caption and counter). Not in Figma.
+    Native &lt;dialog&gt;: focus trap, Esc and the inert page come from the browser; the close button works without JS.
+</f:comment>
+<dialog id="lightbox" class="lightbox dialog-rise m-0 size-full max-h-none max-w-none bg-transparent text-inverse" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:lightbox.label')}">
+    <div class="flex size-full flex-col">
+        <div class="flex items-center justify-between gap-4 px-header-gutter py-4">
+            <p class="text-label-s uppercase" data-lightbox-counter></p>
+            <form method="dialog">
+                <button class="grid size-11 place-items-center rounded-full bg-white text-primary transition-colors hover:bg-yellow focus-visible:bg-yellow" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:lightbox.close')}">
+                    <f:render partial="Icon/Close" />
+                </button>
+            </form>
+        </div>
+        <f:comment>Clicks on the dark area around the image close it, like Esc. pan-y: horizontal swipes change the image.</f:comment>
+        <figure class="flex min-h-0 flex-1 flex-col items-center gap-4 px-header-gutter pb-6">
+            <div class="relative flex min-h-0 w-full flex-1 touch-pan-y items-center justify-center" data-lightbox-stage>
+                <img class="max-h-full max-w-full object-contain" src="data:," alt="" data-lightbox-image>
+                <button class="gallery-arrow left-0" type="button" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:lightbox.previous')}" data-lightbox-prev>
+                    <svg class="h-3 w-1.5" viewBox="0 0 6 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5.5 0.5L0.5 6l5 5.5"/></svg>
+                </button>
+                <button class="gallery-arrow right-0" type="button" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:lightbox.next')}" data-lightbox-next>
+                    <svg class="h-3 w-1.5" viewBox="0 0 6 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0.5 0.5L5.5 6l-5 5.5"/></svg>
+                </button>
+            </div>
+            <f:comment>Always two lines high, also when empty: otherwise the image would jump between images with and without caption.</f:comment>
+            <figcaption class="line-clamp-2 min-h-[2lh] max-w-200 text-center text-body-s" data-lightbox-caption></figcaption>
+        </figure>
+    </div>
+</dialog>
+</html>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/gallery">
+    <body>
+      <trans-unit id="title">
+        <source>Gallery</source>
+        <target>Galerie</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Images in a grid, enlarged in a lightbox on click</source>
+        <target>Bilder im Raster, per Klick vergrössert in einer Lightbox</target>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="image.label">
+        <source>Images</source>
+        <target>Bilder</target>
+      </trans-unit>
+      <trans-unit id="columns.label">
+        <source>Columns (from 1024px)</source>
+        <target>Spalten (ab 1024 px)</target>
+      </trans-unit>
+      <trans-unit id="columns.items.2.label">
+        <source>2</source>
+        <target>2</target>
+      </trans-unit>
+      <trans-unit id="columns.items.3.label">
+        <source>3</source>
+        <target>3</target>
+      </trans-unit>
+      <trans-unit id="columns.items.4.label">
+        <source>4</source>
+        <target>4</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
