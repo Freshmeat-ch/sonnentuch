@@ -1,0 +1,22 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Preview"/>
+
+<f:section name="Content">
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
+        <p style="margin:0; font-size:12px; color:#6b7280;">{data.bodytext -> f:format.crop(maxCharacters: 200, append: '…')}</p>
+    </be:link.editRecord>
+</f:section>
+
+<f:section name="Footer">
+    <f:if condition="{data.primary_link.url}"><f:translate key="{cb:languagePath()}:palettes.primary_button.label"/>: {data.primary_label}</f:if>
+    <f:if condition="{data.primary_link.url} && {data.secondary_link.url}"> &nbsp;|&nbsp; </f:if>
+    <f:if condition="{data.secondary_link.url}"><f:translate key="{cb:languagePath()}:palettes.secondary_button.label"/>: {data.secondary_label}</f:if>
+</f:section>
+
+</html>

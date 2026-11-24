@@ -1,0 +1,25 @@
+name: variabel/downloads
+typeName: variabel_downloads
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: header
+    useExistingField: true
+    required: true
+  - identifier: bodytext
+    useExistingField: true
+    rows: 2
+  - identifier: groups
+    type: Collection
+    table: variabel_downloads_groups
+    labelField: title
+    minitems: 1
+    fields:
+      - identifier: title
+        type: Text
+        required: true
+      - identifier: files
+        type: File
+        minitems: 1
+        allowed: pdf,rtf,doc,docx,xls,xlsx,ppt,pptx,zip,dwg,dxf,jpg,jpeg,png

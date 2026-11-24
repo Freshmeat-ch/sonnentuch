@@ -82,6 +82,12 @@ tt_content {
   # Links to this page open the fabric generator overlay.
   variabel_fabrics.settings.fabricGeneratorPage = {$sonnentuch.pages.fabricGenerator}
 
+  # Both actions are site settings, like on the home page.
+  variabel_productfabrics.settings {
+    fabricGeneratorPage = {$sonnentuch.pages.fabricGenerator}
+    dealerSearchPage = {$sonnentuch.pages.dealerSearch}
+  }
+
   variabel_newsteaser {
     settings.newsPage = {$sonnentuch.pages.news}
 

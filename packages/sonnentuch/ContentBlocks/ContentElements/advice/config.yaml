@@ -1,0 +1,28 @@
+name: variabel/advice
+typeName: variabel_advice
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: header
+    useExistingField: true
+    required: true
+  - identifier: bodytext
+    useExistingField: true
+    rows: 3
+  - identifier: buttons
+    type: Tab
+  - identifier: primary_button
+    type: Palette
+    fields:
+      - identifier: primary_label
+        type: Text
+      - identifier: primary_link
+        type: Link
+  - identifier: secondary_button
+    type: Palette
+    fields:
+      - identifier: secondary_label
+        type: Text
+      - identifier: secondary_link
+        type: Link

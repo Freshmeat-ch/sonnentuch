@@ -102,6 +102,10 @@
         <source>Discover more</source>
         <target>Mehr entdecken</target>
       </trans-unit>
+      <trans-unit id="cta.fabricGenerator">
+        <source>To the fabric generator</source>
+        <target>Zum Stoffgenerator</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

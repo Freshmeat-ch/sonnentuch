@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/technical-data">
+    <body>
+      <trans-unit id="title">
+        <source>Technical data</source>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Accordion with measurements, lists and colours (product pages)</source>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+      </trans-unit>
+      <trans-unit id="bodytext.label">
+        <source>Text</source>
+      </trans-unit>
+      <trans-unit id="entries.label">
+        <source>Entries</source>
+      </trans-unit>
+      <trans-unit id="entries.title.label">
+        <source>Title</source>
+      </trans-unit>
+      <trans-unit id="entries.entry_type.label">
+        <source>Content</source>
+      </trans-unit>
+      <trans-unit id="entries.entry_type.items.rows.label">
+        <source>Rows (label and value)</source>
+      </trans-unit>
+      <trans-unit id="entries.entry_type.items.list.label">
+        <source>List</source>
+      </trans-unit>
+      <trans-unit id="entries.entry_type.items.colors.label">
+        <source>Colours</source>
+      </trans-unit>
+      <trans-unit id="entries.rows.label">
+        <source>Rows</source>
+      </trans-unit>
+      <trans-unit id="entries.rows.label.label">
+        <source>Label</source>
+      </trans-unit>
+      <trans-unit id="entries.rows.value.label">
+        <source>Value</source>
+      </trans-unit>
+      <trans-unit id="entries.list_items.label">
+        <source>List items</source>
+      </trans-unit>
+      <trans-unit id="entries.list_items.text.label">
+        <source>Text</source>
+      </trans-unit>
+      <trans-unit id="entries.colors.label">
+        <source>Colours</source>
+      </trans-unit>
+      <trans-unit id="entries.colors.name.label">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="entries.colors.note.label">
+        <source>Note</source>
+      </trans-unit>
+      <trans-unit id="entries.colors.color.label">
+        <source>Colour</source>
+      </trans-unit>
+      <trans-unit id="entries.colors.color.description">
+        <source>Empty shows a multicoloured circle, e.g. for «Sonderfarbe».</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Fabrics teaser on product pages (Figma «Stoffe & Dessins» on Fara): text and a small fabric fan, side by side from xl
+    (below, the text would get too narrow next to the fan). Same actions as on the home page; their targets are site settings.
+    The fan SVG has 4px room left/top and 10.5px right/bottom for the shadows; the negative margins put the strips on the Figma edges.</f:comment>
+<f:variable name="fabricGeneratorLink" value="{f:if(condition: settings.fabricGeneratorPage, then: '{f:uri.page(pageUid: settings.fabricGeneratorPage)}', else: '#stoffgenerator')}" />
+<f:variable name="dealerSearchLink" value="{f:if(condition: settings.dealerSearchPage, then: '{f:uri.page(pageUid: settings.dealerSearchPage)}', else: '#')}" />
+<section class="bg-slate py-section text-inverse" aria-labelledby="c{data.uid}-title">
+    <div class="container-page flex flex-col gap-12 xl:flex-row xl:items-center xl:justify-between xl:gap-24">
+        <div class="flex max-w-155.5 flex-col gap-5">
+            <f:if condition="{data.eyebrow}"><f:render partial="Eyebrow" arguments="{label: data.eyebrow}" /></f:if>
+            <h2 id="c{data.uid}-title">{data.header}</h2>
+            <f:if condition="{data.bodytext}"><p>{data.bodytext -> f:format.nl2br()}</p></f:if>
+            <f:comment>mt-2 makes the Figma 28px gap.</f:comment>
+            <div class="mt-2 flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:gap-7">
+                <f:render partial="Button" arguments="{variant: 'yellow', label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.fabricGenerator\')}', href: fabricGeneratorLink, fabricGenerator: 1}" />
+                <a class="link-pill link-pill-inverse text-caption focus-visible:outline-white" href="{dealerSearchLink}"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch" /></a>
+            </div>
+        </div>
+        <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/fabric-fan-small.svg')}" alt="" width="497" height="313" loading="lazy" class="-my-1 -ml-1 -mr-2.5 w-124.25 max-w-[calc(100%+0.875rem)] shrink-0">
+    </div>
+</section>
+</html>

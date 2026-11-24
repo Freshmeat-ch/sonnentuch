@@ -1,0 +1,71 @@
+name: variabel/technical-data
+typeName: variabel_technicaldata
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: header
+    useExistingField: true
+    required: true
+  - identifier: bodytext
+    useExistingField: true
+    rows: 2
+  - identifier: entries
+    type: Collection
+    labelField: title
+    minitems: 1
+    fields:
+      - identifier: title
+        type: Text
+        required: true
+      - identifier: entry_type
+        type: Select
+        renderType: selectSingle
+        onChange: reload
+        default: rows
+        items:
+          - label: 'Rows (label and value)'
+            value: rows
+          - label: 'List'
+            value: list
+          - label: 'Colours'
+            value: colors
+      - identifier: rows
+        type: Collection
+        table: variabel_technicaldata_rows
+        displayCond: 'FIELD:entry_type:=:rows'
+        labelField:
+          - label
+          - value
+        fields:
+          - identifier: label
+            type: Text
+            required: true
+          - identifier: value
+            type: Text
+            required: true
+      - identifier: list_items
+        type: Collection
+        table: variabel_technicaldata_list_items
+        displayCond: 'FIELD:entry_type:=:list'
+        labelField: text
+        fields:
+          - identifier: text
+            type: Text
+            required: true
+      - identifier: colors
+        type: Collection
+        table: variabel_technicaldata_colors
+        displayCond: 'FIELD:entry_type:=:colors'
+        labelField:
+          - name
+          - note
+        fields:
+          - identifier: name
+            type: Text
+            required: true
+          - identifier: note
+            type: Text
+          # Empty shows the multicoloured gradient of a special colour (Figma «Sonderfarbe»).
+          - identifier: color
+            type: Color

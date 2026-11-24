@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/advice">
+    <body>
+      <trans-unit id="title">
+        <source>Advice band</source>
+        <target>Beratungs-Band</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Yellow band with title, text and up to two buttons</source>
+        <target>Gelbes Band mit Titel, Text und bis zu zwei Buttons</target>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="bodytext.label">
+        <source>Text</source>
+        <target>Text</target>
+      </trans-unit>
+      <trans-unit id="tabs.buttons">
+        <source>Buttons</source>
+        <target>Buttons</target>
+      </trans-unit>
+      <trans-unit id="palettes.primary_button.label">
+        <source>Primary button</source>
+        <target>Primärer Button</target>
+      </trans-unit>
+      <trans-unit id="primary_label.label">
+        <source>Label</source>
+        <target>Beschriftung</target>
+      </trans-unit>
+      <trans-unit id="primary_link.label">
+        <source>Link</source>
+        <target>Link</target>
+      </trans-unit>
+      <trans-unit id="palettes.secondary_button.label">
+        <source>Secondary button</source>
+        <target>Sekundärer Button</target>
+      </trans-unit>
+      <trans-unit id="secondary_label.label">
+        <source>Label</source>
+        <target>Beschriftung</target>
+      </trans-unit>
+      <trans-unit id="secondary_link.label">
+        <source>Link</source>
+        <target>Link</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

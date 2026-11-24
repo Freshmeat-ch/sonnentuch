@@ -1,0 +1,22 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Accordion entry (Figma «Akkordeon …»), native &lt;details&gt;, so it works without JS; accordion.js animates it.
+    Params: title, open, content (rendered with contentAs).
+</f:comment>
+<details class="group/accordion border-t border-slate pt-6 pb-7" data-accordion{f:if(condition: open, then: ' open')}>
+    <summary class="flex cursor-pointer items-center justify-between gap-6 text-lead">
+        {title}
+        <f:comment>Plus closed, minus open (Figma «Icon öffnen» / «Icon schliessen»).</f:comment>
+        <svg class="size-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 10h14"/>
+            <path class="group-open/accordion:hidden" d="M10 3v14"/>
+        </svg>
+    </summary>
+    <f:comment>Padding on the inner box: accordion.js animates the outer height to 0, which padding would stop at 30px.</f:comment>
+    <div>
+        <div class="pt-7.5">
+            {content -> f:format.raw()}
+        </div>
+    </div>
+</details>
+</html>

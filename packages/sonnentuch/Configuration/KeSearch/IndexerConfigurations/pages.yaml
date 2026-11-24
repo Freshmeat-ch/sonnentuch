@@ -25,6 +25,10 @@ contenttypes:
   - variabel_text
   - variabel_textimage
   - variabel_gallery
+  - variabel_technicaldata
+  - variabel_downloads
+  - variabel_productfabrics
+  - variabel_advice
 content_fields:
   - bodytext
   - variabel_intro_text
@@ -47,3 +51,15 @@ additional_tables:
     fields:
       - value
       - label
+  # Only the first level: ke_search finds nested tables (rows, lists, colours) through a «parenttable»
+  # column, which content blocks does not create.
+  variabel_technicaldata:
+    table: variabel_technicaldata_entries
+    referenceFieldName: foreign_table_parent_uid
+    fields:
+      - title
+  variabel_downloads:
+    table: variabel_downloads_groups
+    referenceFieldName: foreign_table_parent_uid
+    fields:
+      - title

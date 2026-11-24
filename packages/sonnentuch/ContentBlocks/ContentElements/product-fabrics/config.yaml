@@ -1,0 +1,15 @@
+name: variabel/product-fabrics
+typeName: variabel_productfabrics
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: eyebrow
+    type: Text
+    default: 'Stoffe & Dessins'
+  - identifier: header
+    useExistingField: true
+    required: true
+  - identifier: bodytext
+    useExistingField: true
+    rows: 4

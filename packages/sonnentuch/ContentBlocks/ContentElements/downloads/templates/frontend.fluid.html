@@ -1,0 +1,45 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Downloads (Figma «Downloads»). Only one group is open at a time (Figma note, the shared name does it),
+    the first starts open.</f:comment>
+<section class="py-section" aria-labelledby="c{data.uid}-title">
+    <div class="container-page flex flex-col gap-8 lg:flex-row lg:gap-12 xl:gap-20">
+        <div class="flex flex-col gap-4 lg:w-90 lg:shrink-0">
+            <h2 id="c{data.uid}-title">{data.header}</h2>
+            <f:if condition="{data.bodytext}">
+                <p class="text-secondary">{data.bodytext -> f:format.nl2br()}</p>
+            </f:if>
+        </div>
+
+        <div class="min-w-0 flex-1">
+            <f:for each="{data.groups}" as="group" iteration="iteration">
+                <f:comment>Download group (Figma «Toggle …»): accordion entry in the list style of the downloads.
+                    Open: grey head (Figma #CECDCA, here the line grey).</f:comment>
+                <details class="group/accordion border-t border-line last:border-b" data-accordion name="downloads-{data.uid}"{f:if(condition: iteration.isFirst, then: ' open')}>
+                    <summary class="flex cursor-pointer items-center justify-between gap-6 px-4 py-3.5 text-lead transition-colors group-open/accordion:bg-line">
+                        {group.title}
+                        <svg class="size-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M3 10h14"/>
+                            <path class="group-open/accordion:hidden" d="M10 3v14"/>
+                        </svg>
+                    </summary>
+                    <f:comment>Padding on the inner box: accordion.js animates the outer height to 0.</f:comment>
+                    <div>
+                        <ul class="pt-1">
+                            <f:for each="{group.files}" as="file">
+                                <f:comment>Hover: light-yellow row like the megamenu rows.</f:comment>
+                                <li>
+                                    <a class="flex items-center gap-3.5 px-4 py-3 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" href="{file.publicUrl}" download>
+                                        <svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4v11M8 10.5l4.5 4.5 4.5-4.5M5 19h14"/></svg>
+                                        <span class="flex-1">{f:if(condition: file.title, then: file.title, else: file.nameWithoutExtension)}</span>
+                                        <span class="text-caption text-slate uppercase">{file.extension}</span>
+                                    </a>
+                                </li>
+                            </f:for>
+                        </ul>
+                    </div>
+                </details>
+            </f:for>
+        </div>
+    </div>
+</section>
+</html>

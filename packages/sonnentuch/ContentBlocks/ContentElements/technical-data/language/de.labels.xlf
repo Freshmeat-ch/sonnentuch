@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/technical-data">
+    <body>
+      <trans-unit id="title">
+        <source>Technical data</source>
+        <target>Technische Daten</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Accordion with measurements, lists and colours (product pages)</source>
+        <target>Akkordeon mit Massen, Listen und Farben (Produktseiten)</target>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="bodytext.label">
+        <source>Text</source>
+        <target>Text</target>
+      </trans-unit>
+      <trans-unit id="entries.label">
+        <source>Entries</source>
+        <target>Einträge</target>
+      </trans-unit>
+      <trans-unit id="entries.title.label">
+        <source>Title</source>
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="entries.entry_type.label">
+        <source>Content</source>
+        <target>Inhalt</target>
+      </trans-unit>
+      <trans-unit id="entries.entry_type.items.rows.label">
+        <source>Rows (label and value)</source>
+        <target>Zeilen (Bezeichnung und Wert)</target>
+      </trans-unit>
+      <trans-unit id="entries.entry_type.items.list.label">
+        <source>List</source>
+        <target>Liste</target>
+      </trans-unit>
+      <trans-unit id="entries.entry_type.items.colors.label">
+        <source>Colours</source>
+        <target>Farben</target>
+      </trans-unit>
+      <trans-unit id="entries.rows.label">
+        <source>Rows</source>
+        <target>Zeilen</target>
+      </trans-unit>
+      <trans-unit id="entries.rows.label.label">
+        <source>Label</source>
+        <target>Bezeichnung</target>
+      </trans-unit>
+      <trans-unit id="entries.rows.value.label">
+        <source>Value</source>
+        <target>Wert</target>
+      </trans-unit>
+      <trans-unit id="entries.list_items.label">
+        <source>List items</source>
+        <target>Listeneinträge</target>
+      </trans-unit>
+      <trans-unit id="entries.list_items.text.label">
+        <source>Text</source>
+        <target>Text</target>
+      </trans-unit>
+      <trans-unit id="entries.colors.label">
+        <source>Colours</source>
+        <target>Farben</target>
+      </trans-unit>
+      <trans-unit id="entries.colors.name.label">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="entries.colors.note.label">
+        <source>Note</source>
+        <target>Hinweis</target>
+      </trans-unit>
+      <trans-unit id="entries.colors.color.label">
+        <source>Colour</source>
+        <target>Farbe</target>
+      </trans-unit>
+      <trans-unit id="entries.colors.color.description">
+        <source>Empty shows a multicoloured circle, e.g. for «Sonderfarbe».</source>
+        <target>Leer zeigt einen mehrfarbigen Kreis, z. B. für «Sonderfarbe».</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

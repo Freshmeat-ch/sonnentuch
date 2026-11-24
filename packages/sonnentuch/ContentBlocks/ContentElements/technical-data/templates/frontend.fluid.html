@@ -1,0 +1,52 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Technical data (Figma «Technische Daten»). Several entries can be open, the first starts open (Figma note).
+    Side by side from lg; the title column is fixed at the Figma 360px.</f:comment>
+<section class="bg-sand py-section" aria-labelledby="c{data.uid}-title">
+    <div class="container-page flex flex-col gap-8 lg:flex-row lg:gap-12 xl:gap-20">
+        <div class="flex flex-col gap-4 lg:w-90 lg:shrink-0">
+            <h2 id="c{data.uid}-title">{data.header}</h2>
+            <f:if condition="{data.bodytext}">
+                <p class="text-secondary">{data.bodytext -> f:format.nl2br()}</p>
+            </f:if>
+        </div>
+
+        <div class="min-w-0 flex-1 border-b border-slate">
+            <f:for each="{data.entries}" as="entry" iteration="iteration">
+                <f:render partial="Accordion/Item" arguments="{title: entry.title, open: iteration.isFirst}" contentAs="content">
+                    <f:switch expression="{entry.entry_type}">
+                        <f:case value="list">
+                            <ul class="list-dot">
+                                <f:for each="{entry.list_items}" as="item"><li>{item.text}</li></f:for>
+                            </ul>
+                        </f:case>
+                        <f:case value="colors">
+                            <f:comment>Swatch colours are product data (RAL), not brand colours, hence inline.</f:comment>
+                            <ul class="flex flex-wrap gap-x-8 gap-y-5">
+                                <f:for each="{entry.colors}" as="color">
+                                    <li class="flex items-center gap-3">
+                                        <span class="size-9 shrink-0 rounded-full border border-line" style="background: {f:if(condition: color.color, then: color.color, else: 'linear-gradient(to right, #ffd600, #d94033, #335999)')}" aria-hidden="true"></span>
+                                        <span class="flex flex-col gap-0.5">
+                                            <strong>{color.name}</strong>
+                                            <f:if condition="{color.note}"><span class="text-caption text-secondary">{color.note}</span></f:if>
+                                        </span>
+                                    </li>
+                                </f:for>
+                            </ul>
+                        </f:case>
+                        <f:defaultCase>
+                            <dl class="flex flex-col gap-5">
+                                <f:for each="{entry.rows}" as="row">
+                                    <div class="flex justify-between gap-4">
+                                        <dt class="text-secondary">{row.label}</dt>
+                                        <dd class="text-right font-bold whitespace-nowrap">{row.value}</dd>
+                                    </div>
+                                </f:for>
+                            </dl>
+                        </f:defaultCase>
+                    </f:switch>
+                </f:render>
+            </f:for>
+        </div>
+    </div>
+</section>
+</html>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/downloads">
+    <body>
+      <trans-unit id="title">
+        <source>Downloads</source>
+        <target>Downloads</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>File groups in an accordion (product pages)</source>
+        <target>Dateigruppen im Akkordeon (Produktseiten)</target>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="bodytext.label">
+        <source>Text</source>
+        <target>Text</target>
+      </trans-unit>
+      <trans-unit id="groups.label">
+        <source>Groups</source>
+        <target>Gruppen</target>
+      </trans-unit>
+      <trans-unit id="groups.title.label">
+        <source>Title</source>
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="groups.files.label">
+        <source>Files</source>
+        <target>Dateien</target>
+      </trans-unit>
+      <trans-unit id="groups.files.description">
+        <source>The title of the file is shown, otherwise its name.</source>
+        <target>Angezeigt wird der Titel der Datei, sonst ihr Name.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
