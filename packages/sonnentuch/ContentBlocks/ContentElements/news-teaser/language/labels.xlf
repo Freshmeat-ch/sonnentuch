@@ -6,13 +6,28 @@
         <source>News</source>
       </trans-unit>
       <trans-unit id="description">
-        <source>The three latest news with a link to all news</source>
+        <source>News as cards: the latest few or all</source>
       </trans-unit>
       <trans-unit id="header.label">
         <source>Title</source>
       </trans-unit>
-      <trans-unit id="preview.source">
-        <source>Shows the three latest news of the page set in the site settings (Sonnentuch › Pages › News).</source>
+      <trans-unit id="header_layout.items.0.label">
+        <source>H2 (default)</source>
+      </trans-unit>
+      <trans-unit id="header_layout.items.1.label">
+        <source>H1</source>
+      </trans-unit>
+      <trans-unit id="limit.label">
+        <source>Number of news</source>
+      </trans-unit>
+      <trans-unit id="limit.description">
+        <source>Empty or 0 shows all news, e.g. on the news overview.</source>
+      </trans-unit>
+      <trans-unit id="preview.latest">
+        <source>Shows the %d latest news of the page set in the site settings (Sonnentuch › Pages › News).</source>
+      </trans-unit>
+      <trans-unit id="preview.all">
+        <source>Shows all news of the page set in the site settings (Sonnentuch › Pages › News).</source>
       </trans-unit>
     </body>
   </file>

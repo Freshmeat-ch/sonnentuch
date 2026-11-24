@@ -3,8 +3,12 @@
     <section class="py-section" aria-labelledby="news-title-{data.uid}">
         <div class="container-page">
             <div class="flex flex-col items-start gap-4 lg:flex-row lg:items-end lg:justify-between">
-                <h2 id="news-title-{data.uid}">{data.header}</h2>
-                <f:if condition="{settings.newsPage}">
+                <f:if condition="{data.header_layout} == 1">
+                    <f:then><h1 id="news-title-{data.uid}">{data.header}</h1></f:then>
+                    <f:else><h2 id="news-title-{data.uid}">{data.header}</h2></f:else>
+                </f:if>
+                <f:comment>Not on the news page itself, the link would point to the page it is on.</f:comment>
+                <f:if condition="{settings.newsPage} && {settings.newsPage} != {data.pid}">
                     <f:render partial="LinkDot" arguments="{label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:news.all\')}', href: '{f:uri.page(pageUid: settings.newsPage)}'}" />
                 </f:if>
             </div>

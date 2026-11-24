@@ -7,7 +7,12 @@
 <f:layout name="Preview"/>
 
 <f:section name="Content">
-    <p style="margin:0; font-size:12px; color:#6b7280;"><f:translate key="{cb:languagePath()}:preview.source"/></p>
+    <p style="margin:0; font-size:12px; color:#6b7280;">
+        <f:if condition="{data.limit}">
+            <f:then><f:translate key="{cb:languagePath()}:preview.latest" arguments="{0: data.limit}"/></f:then>
+            <f:else><f:translate key="{cb:languagePath()}:preview.all"/></f:else>
+        </f:if>
+    </p>
 </f:section>
 
 </html>

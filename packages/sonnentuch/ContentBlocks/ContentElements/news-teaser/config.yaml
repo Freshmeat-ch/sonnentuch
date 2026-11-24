@@ -4,6 +4,20 @@ group: default
 prefixFields: true
 prefixType: full
 fields:
-  - identifier: header
-    useExistingField: true
-    required: true
+  - identifier: heading
+    type: Palette
+    fields:
+      - identifier: header
+        useExistingField: true
+        required: true
+      # The overview page has no hero, so the block has to provide its h1 there. Further core items are removed in page.tsconfig.
+      - identifier: header_layout
+        useExistingField: true
+        items:
+          - label: 'H2 (default)'
+            value: 0
+          - label: 'H1'
+            value: 1
+  - identifier: limit
+    type: Number
+    default: 3

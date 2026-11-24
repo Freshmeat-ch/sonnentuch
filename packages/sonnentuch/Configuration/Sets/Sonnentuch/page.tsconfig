@@ -1,8 +1,13 @@
 @import 'EXT:sonnentuch/Configuration/TSconfig/BackendLayouts/*.tsconfig'
 
 TCEFORM {
-  # Editors only get the Content Blocks and plugins of this site, not the core content elements.
-  tt_content.CType.removeItems := addToList(header, text, textpic, image, textmedia, bullets, table, uploads, menu_abstract, menu_categorized_content, menu_categorized_pages, menu_pages, menu_subpages, menu_recently_updated, menu_related_pages, menu_section, menu_section_pages, menu_sitemap, menu_sitemap_pages, shortcut, div, html)
+  tt_content {
+    # Editors only get the Content Blocks and plugins of this site, not the core content elements.
+    CType.removeItems := addToList(header, text, textpic, image, textmedia, bullets, table, uploads, menu_abstract, menu_categorized_content, menu_categorized_pages, menu_pages, menu_subpages, menu_recently_updated, menu_related_pages, menu_section, menu_section_pages, menu_sitemap, menu_sitemap_pages, shortcut, div, html)
+
+    # The news block only knows h2 and h1; content blocks relabels the core items but keeps the others.
+    header_layout.types.variabel_newsteaser.removeItems = 2, 3, 4, 5, 100
+  }
 
   # Set by SetBackendLayoutHook for news pages.
   pages.backend_layout.types.1795525600.disabled = 1

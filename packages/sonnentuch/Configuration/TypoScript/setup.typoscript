@@ -84,7 +84,7 @@ tt_content {
       # News are not meant for the navigation, editors may hide them there.
       includeNotInMenu = 1
       alternativeSortingField = variabel_news_date DESC
-      maxItems = 3
+      maxItems.field = variabel_newsteaser_limit
       as = news
 
       dataProcessing.10 = files
