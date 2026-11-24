@@ -1,0 +1,35 @@
+name: variabel/company
+typeName: variabel_company
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  # Own field instead of the single-line core header: the title breaks at a fixed place (Figma).
+  - identifier: title
+    type: Textarea
+    rows: 2
+    required: true
+  - identifier: bodytext
+    useExistingField: true
+    rows: 3
+  - identifier: image
+    useExistingField: true
+    minitems: 1
+    maxitems: 1
+  - identifier: buttons
+    type: Tab
+  # Both buttons look the same (secondary), hence first/second instead of primary/secondary.
+  - identifier: first_button
+    type: Palette
+    fields:
+      - identifier: first_label
+        type: Text
+      - identifier: first_link
+        type: Link
+  - identifier: second_button
+    type: Palette
+    fields:
+      - identifier: second_label
+        type: Text
+      - identifier: second_link
+        type: Link

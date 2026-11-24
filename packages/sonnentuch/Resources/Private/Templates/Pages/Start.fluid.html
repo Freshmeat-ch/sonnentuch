@@ -2,15 +2,8 @@
 
 <f:layout name="Page" />
 
-<f:comment>
-    Static copy of startseite.html from the HTML template. Each section becomes a content element (Content Blocks)
-    later; until then texts and images live in the partials under Partials/Start/.
-</f:comment>
 <f:section name="Main">
-    <f:comment>Above the static partials, so the hero element comes first.</f:comment>
     <f:render.contentArea contentArea="{content.main}" />
-
-    <f:render partial="Start/Company" arguments="{_all}" />
 </f:section>
 
 </html>

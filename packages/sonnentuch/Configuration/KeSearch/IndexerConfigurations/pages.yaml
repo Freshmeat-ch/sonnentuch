@@ -17,6 +17,7 @@ contenttypes:
   - variabel_dealersearch
   - variabel_fabrics
   - variabel_newsteaser
+  - variabel_company
 content_fields:
   - bodytext
   - variabel_intro_text
@@ -24,6 +25,7 @@ content_fields:
   - variabel_dealersearch_title
   - variabel_fabrics_title
   - variabel_fabrics_figures_note
+  - variabel_company_title
 additional_tables:
   variabel_intro:
     table: variabel_intro_figures
