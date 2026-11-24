@@ -56,6 +56,9 @@ return [
             'showCheckIntegrityInfoInReports' => '1',
             'showCheckIntegrityInfoInReportsSeconds' => '86400',
         ],
+        'scheduler' => [
+            'maxLifetime' => '1440',
+        ],
         'vite_asset_collector' => [
             'defaultManifest' => '_assets/vite/.vite/manifest.json',
             'devServerUri' => 'https://vite.sonnentuch.ddev.site',

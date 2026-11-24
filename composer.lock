@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "73c9c42cc8665ad61d2ae47d6aeabc97",
+    "content-hash": "a57707f0a2a726409f4741fe36967340",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -7730,6 +7730,71 @@
             "published-time": "2026-11-17T10:59:51+00:00"
         },
         {
+            "name": "typo3/cms-scheduler",
+            "version": "v14.3.12",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/TYPO3-CMS/scheduler.git",
+                "reference": "a9b35b6aafbcda51ad6bbc591d8417ce687884b8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/TYPO3-CMS/scheduler/zipball/a9b35b6aafbcda51ad6bbc591d8417ce687884b8",
+                "reference": "a9b35b6aafbcda51ad6bbc591d8417ce687884b8",
+                "shasum": ""
+            },
+            "require": {
+                "typo3/cms-core": "14.3.12"
+            },
+            "conflict": {
+                "typo3/cms": "*"
+            },
+            "type": "typo3-cms-framework",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "scheduler"
+                },
+                "branch-alias": {
+                    "dev-main": "14.3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "TYPO3\\CMS\\Scheduler\\": "Classes/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "TYPO3 Core Team",
+                    "email": "typo3cms@typo3.org",
+                    "role": "Developer"
+                }
+            ],
+            "description": "TYPO3 CMS Scheduler - Schedule tasks to run once or periodically at a specific time.",
+            "homepage": "https://typo3.community/",
+            "support": {
+                "chat": "https://typo3.community/meet/slack/",
+                "docs": "https://docs.typo3.org/c/typo3/cms-scheduler/main/en-us/",
+                "forum": "https://talk.typo3.org/",
+                "issues": "https://forge.typo3.org/issues/",
+                "rss": "https://news.typo3.com/rss/",
+                "security": "https://typo3.org/security/",
+                "source": "https://github.com/TYPO3/typo3/"
+            },
+            "funding": [
+                {
+                    "url": "https://typo3.org/membership",
+                    "type": "membership"
+                }
+            ],
+            "time": "2026-11-17T10:54:13+00:00",
+            "published-time": "2026-11-17T10:59:56+00:00"
+        },
+        {
             "name": "typo3/cms-seo",
             "version": "v14.3.12",
             "source": {
@@ -8057,7 +8122,7 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/sonnentuch",
-                "reference": "44e0b06275a850651122da3d3f7d91d0f78b761b"
+                "reference": "5697cd685244e1acead69ca89af9601eaa28b5d5"
             },
             "require": {
                 "friendsoftypo3/content-blocks": "^2.4",
