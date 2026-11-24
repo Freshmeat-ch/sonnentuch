@@ -23,17 +23,15 @@
                 </div>
             </div>
 
-            <f:comment>Only the deepest entry of the current page's path looks like hover: the heading only on the overview page
-                itself (current), the links also for their subpages (aria-current is set along the whole path).</f:comment>
             <nav class="grid flex-1 gap-9 hyphens-auto md:grid-cols-3 md:gap-10" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:nav.footer')}">
                 <f:for each="{mainNavigation}" as="item">
                     <f:if condition="!{item.data.tx_sonnentuch_nav_hide_in_footer}">
                         <div>
                             <f:comment>The heading links to the overview page: on mobile the main menu items are no links, the footer is the way there.</f:comment>
-                            <p class="mb-3 font-bold"><a class="link-pill{f:if(condition: item.current, then: ' bg-yellow-light')}" {f:render(partial: 'Navigation/Link', arguments: {item: item, fabricGeneratorLink: fabricGeneratorLink})}>{item.title}</a></p>
+                            <p class="mb-3 font-bold"><a class="link-pill" {f:render(partial: 'Navigation/Link', arguments: {item: item, fabricGeneratorLink: fabricGeneratorLink})}>{item.title}</a></p>
                             <ul class="space-y-3">
                                 <f:for each="{item.children}" as="child">
-                                    <li><a class="link-pill aria-[current=true]:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>{child.title}</a></li>
+                                    <li><a class="link-pill" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>{child.title}</a></li>
                                 </f:for>
                             </ul>
                         </div>
@@ -47,7 +45,7 @@
         <div class="container-page flex flex-wrap gap-x-8 gap-y-4 text-label-s uppercase">
             <p class="order-last w-full md:order-first md:w-auto">© {f:format.date(date: 'now', format: 'Y')} Sonnentuch AG</p>
             <f:for each="{legalNavigation}" as="item">
-                <a class="underline-offset-4 hover:underline focus-visible:underline aria-[current=true]:underline" {f:render(partial: 'Navigation/Link', arguments: {item: item, fabricGeneratorLink: fabricGeneratorLink})}>{item.title}</a>
+                <a class="underline-offset-4 hover:underline focus-visible:underline" {f:render(partial: 'Navigation/Link', arguments: {item: item, fabricGeneratorLink: fabricGeneratorLink})}>{item.title}</a>
             </f:for>
         </div>
     </div>
