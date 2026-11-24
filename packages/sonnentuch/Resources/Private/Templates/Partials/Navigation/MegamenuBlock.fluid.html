@@ -9,7 +9,7 @@
     <f:then>
         <p class="mb-2.5 text-body-s text-secondary">{block.data.abstract}</p>
         <f:comment>Negative margins: the padding is only room for the hover pill and must not change the layout.</f:comment>
-        <a class="-mx-3 -my-1 flex w-fit items-center gap-2.5 rounded-full px-3 py-1 text-label-s text-secondary uppercase transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: block, fabricGeneratorLink: fabricGeneratorLink})}>
+        <a class="-mx-3 -my-1 flex w-fit items-center gap-2.5 rounded-full px-3 py-1 text-label-s text-secondary uppercase transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light aria-[current=true]:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: block, fabricGeneratorLink: fabricGeneratorLink})}>
             {f:if(condition: block.data.tx_sonnentuch_nav_link_label, then: block.data.tx_sonnentuch_nav_link_label, else: block.title)} <f:render partial="Icon/Arrow" />
         </a>
     </f:then>
@@ -52,10 +52,11 @@
         </ul>
     </f:else>
     <f:else>
+        <f:comment>The current page looks like hover, as in the pictogram groups (not in Figma).</f:comment>
         <ul class="flex flex-col gap-1.5">
             <f:for each="{block.children}" as="child">
                 <li>
-                    <a class="-mx-3 inline-flex items-center gap-2.5 rounded-full px-3 py-1 text-secondary transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>
+                    <a class="-mx-3 inline-flex items-center gap-2.5 rounded-full px-3 py-1 text-secondary transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light aria-[current=true]:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>
                         {child.title} <f:render partial="Icon/Arrow" />
                     </a>
                 </li>

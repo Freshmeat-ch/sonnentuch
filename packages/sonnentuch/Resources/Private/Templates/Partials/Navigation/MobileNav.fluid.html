@@ -49,7 +49,7 @@
                                                                     </a>
                                                                 </f:then>
                                                                 <f:else>
-                                                                    <a class="flex items-center gap-2.5 rounded-full py-1 pl-3 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>
+                                                                    <a class="flex items-center gap-2.5 rounded-full py-1 pl-3 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light aria-[current=true]:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>
                                                                         {child.title} <f:render partial="Icon/Arrow" />
                                                                     </a>
                                                                 </f:else>
@@ -60,7 +60,10 @@
                                             </details>
                                         </f:then>
                                         <f:else>
-                                            <a class="block border-b border-line px-3 pt-2.25 pb-1.5" {f:render(partial: 'Navigation/Link', arguments: {item: group, fabricGeneratorLink: fabricGeneratorLink})}>{group.title}</a>
+                                            <f:comment>Current page: the same pill as an open group with the current page.</f:comment>
+                                            <a class="group block border-b border-line aria-[current=true]:py-1.5" {f:render(partial: 'Navigation/Link', arguments: {item: group, fabricGeneratorLink: fabricGeneratorLink})}>
+                                                <span class="block px-3 pt-2.25 pb-1.5 group-aria-[current=true]:rounded-full group-aria-[current=true]:bg-yellow-light">{group.title}</span>
+                                            </a>
                                         </f:else>
                                     </f:if>
                                 </li>
