@@ -1,0 +1,53 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Same check as the menus (Navigation/Link): a link to the Stoffgenerator page opens the overlay.</f:comment>
+<f:variable name="fabricGeneratorLink" value="{f:if(condition: settings.fabricGeneratorPage, then: '{f:uri.page(pageUid: settings.fabricGeneratorPage)}', else: '#stoffgenerator')}" />
+<f:variable name="primaryHref" value="{f:uri.typolink(parameter: data.primary_link)}" />
+<f:variable name="secondaryHref" value="{f:uri.typolink(parameter: data.secondary_link)}" />
+<section class="overflow-hidden bg-slate py-section text-inverse" aria-labelledby="fabrics-title-{data.uid}">
+    <f:comment>Gap 60 instead of Figma 100: the figure column is as wide as its captions, and the title needs its 756px
+        to stay on two lines at 1440px.</f:comment>
+    <div class="container-page flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-15">
+        <div class="flex max-w-189 flex-col gap-6">
+            <h2 id="fabrics-title-{data.uid}" class="text-h1 font-normal md:font-light">{data.title -> f:format.nl2br()}</h2>
+            <f:if condition="{data.lead}">
+                <p class="text-lead">{data.lead}</p>
+            </f:if>
+        </div>
+
+        <f:if condition="{data.figures}">
+            <div class="shrink-0">
+                <div class="flex gap-6 lg:gap-10">
+                    <f:for each="{data.figures}" as="figure">
+                        <div class="flex flex-col gap-1">
+                            <p class="font-figures text-figure text-yellow">{figure.value}</p>
+                            <p class="text-caption">{figure.label}</p>
+                        </div>
+                    </f:for>
+                </div>
+                <f:if condition="{data.figures_note}">
+                    <p class="mt-3 text-caption">{data.figures_note}</p>
+                </f:if>
+            </div>
+        </f:if>
+    </div>
+
+    <f:comment>Wider than the content and centred, so it is cut on both sides when narrower.
+        The SVG has 14px room on every side for the shadows; the negative margin keeps the Figma spacing.</f:comment>
+    <div class="mt-10 flex justify-center lg:mt-18" aria-hidden="true">
+        <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/fabric-fan.svg')}" alt="" width="1348" height="468" loading="lazy" class="-my-1.75 w-168.5 max-w-none shrink-0 lg:-my-3.5 lg:w-337">
+    </div>
+
+    <f:if condition="{data.primary_link.url} || {data.secondary_link.url}">
+        <div class="mt-10 flex justify-center px-gutter lg:mt-18">
+            <div class="flex flex-col items-center gap-4 lg:flex-row lg:gap-7">
+                <f:if condition="{data.primary_link.url}">
+                    <f:render partial="Button" arguments="{variant: 'yellow', label: data.primary_label, href: primaryHref, fabricGenerator: '{primaryHref} == {fabricGeneratorLink}'}" />
+                </f:if>
+                <f:if condition="{data.secondary_link.url}">
+                    <a class="link-pill link-pill-inverse text-caption focus-visible:outline-white" href="{secondaryHref}"{f:if(condition: '{secondaryHref} == {fabricGeneratorLink}', then: ' data-fabric-generator')}>{data.secondary_label}</a>
+                </f:if>
+            </div>
+        </div>
+    </f:if>
+</section>
+</html>

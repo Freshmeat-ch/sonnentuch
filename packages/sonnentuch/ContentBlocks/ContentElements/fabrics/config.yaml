@@ -1,0 +1,45 @@
+name: variabel/fabrics
+typeName: variabel_fabrics
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  # Own field instead of the single-line core header: the title breaks at a fixed place (Figma).
+  - identifier: title
+    type: Textarea
+    rows: 2
+    required: true
+  - identifier: lead
+    type: Textarea
+    rows: 3
+  - identifier: figures
+    type: Collection
+    labelField:
+      - value
+      - label
+    maxitems: 3
+    fields:
+      - identifier: value
+        type: Text
+        required: true
+      - identifier: label
+        type: Text
+        required: true
+  - identifier: figures_note
+    type: Text
+  - identifier: buttons
+    type: Tab
+  - identifier: primary_button
+    type: Palette
+    fields:
+      - identifier: primary_label
+        type: Text
+      - identifier: primary_link
+        type: Link
+  - identifier: secondary_button
+    type: Palette
+    fields:
+      - identifier: secondary_label
+        type: Text
+      - identifier: secondary_link
+        type: Link
