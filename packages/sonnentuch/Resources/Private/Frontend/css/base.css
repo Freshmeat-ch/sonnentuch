@@ -8,8 +8,9 @@
 }
 
 @layer base {
+    /* At least window height with a growing <main>: on short pages the footer sits at the bottom edge. */
     body {
-        @apply bg-white font-sans text-body text-primary antialiased;
+        @apply flex min-h-dvh flex-col bg-white font-sans text-body text-primary antialiased;
     }
 
     /* Element defaults, so headings from the TYPO3 rich text editor are styled without classes. */
