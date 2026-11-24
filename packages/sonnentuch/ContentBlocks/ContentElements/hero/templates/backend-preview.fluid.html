@@ -25,9 +25,9 @@
 </f:section>
 
 <f:section name="Footer">
-    <f:if condition="{data.primary_link}"><f:translate key="{cb:languagePath()}:palettes.primary_button.label"/>: {data.primary_label}</f:if>
-    <f:if condition="{data.primary_link} && {data.secondary_link}"> &nbsp;|&nbsp; </f:if>
-    <f:if condition="{data.secondary_link}"><f:translate key="{cb:languagePath()}:palettes.secondary_button.label"/>: {data.secondary_label}</f:if>
+    <f:if condition="{data.primary_link.url}"><f:translate key="{cb:languagePath()}:palettes.primary_button.label"/>: {data.primary_label}</f:if>
+    <f:if condition="{data.primary_link.url} && {data.secondary_link.url}"> &nbsp;|&nbsp; </f:if>
+    <f:if condition="{data.secondary_link.url}"><f:translate key="{cb:languagePath()}:palettes.secondary_button.label"/>: {data.secondary_label}</f:if>
 </f:section>
 
 </html>

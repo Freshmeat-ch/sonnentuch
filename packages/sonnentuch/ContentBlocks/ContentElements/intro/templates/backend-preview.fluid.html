@@ -30,7 +30,7 @@
 </f:section>
 
 <f:section name="Footer">
-    <f:if condition="{data.link_target}"><f:translate key="{cb:languagePath()}:palettes.cta.label"/>: {data.link_label} &nbsp;|&nbsp; </f:if>
+    <f:if condition="{data.link_target.url}"><f:translate key="{cb:languagePath()}:palettes.cta.label"/>: {data.link_label} &nbsp;|&nbsp; </f:if>
     <f:translate key="{cb:languagePath()}:figures.label"/>: {data.figures -> f:count()}
 </f:section>
 

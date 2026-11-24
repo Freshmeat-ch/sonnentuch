@@ -11,7 +11,7 @@
                 <f:if condition="{data.text}">
                     <p class="text-secondary">{data.text -> f:format.nl2br()}</p>
                 </f:if>
-                <f:if condition="{data.link_target}">
+                <f:if condition="{data.link_target.url}">
                     <f:render partial="LinkDot" arguments="{label: data.link_label, href: '{f:uri.typolink(parameter: data.link_target)}'}" />
                 </f:if>
             </div>

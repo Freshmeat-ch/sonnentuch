@@ -16,12 +16,12 @@
         <f:if condition="{data.lead}">
             <p class="text-lead">{data.lead -> f:format.nl2br()}</p>
         </f:if>
-        <f:if condition="{data.primary_link} || {data.secondary_link}">
+        <f:if condition="{data.primary_link.url} || {data.secondary_link.url}">
             <div class="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-                <f:if condition="{data.primary_link}">
+                <f:if condition="{data.primary_link.url}">
                     <f:render partial="Button" arguments="{variant: 'primary', label: data.primary_label, href: '{f:uri.typolink(parameter: data.primary_link)}'}" />
                 </f:if>
-                <f:if condition="{data.secondary_link}">
+                <f:if condition="{data.secondary_link.url}">
                     <f:render partial="Button" arguments="{variant: 'secondary', label: data.secondary_label, href: '{f:uri.typolink(parameter: data.secondary_link)}'}" />
                 </f:if>
             </div>
