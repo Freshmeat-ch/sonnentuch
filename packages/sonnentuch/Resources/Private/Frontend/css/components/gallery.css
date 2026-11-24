@@ -1,6 +1,6 @@
 @layer components {
     /* Product gallery (Figma «Galerie»): white round arrows on the image, active thumbnail framed in yellow.
-       Hover is not in Figma (see TODO.md): arrows turn yellow, thumbnails get the frame.
+       Hover is not in Figma: arrows turn yellow, thumbnails get the frame.
        Both strips are endless carousels moved by gallery.js; without JS the first image shows. */
     .gallery-arrow {
         @apply absolute top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white text-primary;

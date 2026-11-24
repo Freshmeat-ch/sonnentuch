@@ -4,7 +4,7 @@
 // Below this distance a mouse press counts as a click on the tile, above it as a drag.
 const DRAG_THRESHOLD = 5;
 
-function enableMouseDrag(track, step) {
+function enableMouseDrag(track, nearestStop) {
   let pointerId = null;
   let startX = 0;
   let startScroll = 0;
@@ -37,8 +37,7 @@ function enableMouseDrag(track, step) {
     if (!dragged) return;
     track.toggleAttribute('data-dragging', false);
     // Snapping is back on; scroll to the nearest tile explicitly, browsers do not re-snap reliably.
-    const max = track.scrollWidth - track.clientWidth;
-    track.scrollTo({ left: Math.min(max, Math.round(track.scrollLeft / step()) * step()) });
+    track.scrollTo({ left: nearestStop(track.scrollLeft) });
   };
   track.addEventListener('pointerup', end);
   track.addEventListener('pointercancel', end);
@@ -55,6 +54,55 @@ function enableMouseDrag(track, step) {
   track.addEventListener('dragstart', (event) => event.preventDefault());
 }
 
+// The progress bar works like a scrollbar: a click moves the dark part there, dragging moves it along.
+function enableBarControl(bar, thumb, track, nearestStop) {
+  let pointerId = null;
+  let startX = 0;
+  let grab = 0;
+  let dragged = false;
+
+  // Scroll position at which the dark part sits under the pointer (held where it was grabbed).
+  const scrollFor = (clientX) => {
+    const rect = bar.getBoundingClientRect();
+    const ratio = (clientX - rect.left - grab) / (rect.width - thumb.offsetWidth);
+    return Math.min(1, Math.max(0, ratio)) * (track.scrollWidth - track.clientWidth);
+  };
+
+  bar.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    pointerId = event.pointerId;
+    startX = event.clientX;
+    dragged = false;
+    bar.setPointerCapture(pointerId);
+    const thumbRect = thumb.getBoundingClientRect();
+    const onThumb = event.clientX >= thumbRect.left && event.clientX <= thumbRect.right;
+    grab = onThumb ? event.clientX - thumbRect.left : thumb.offsetWidth / 2;
+  });
+
+  bar.addEventListener('pointermove', (event) => {
+    if (event.pointerId !== pointerId) return;
+    if (!dragged && Math.abs(event.clientX - startX) > DRAG_THRESHOLD) {
+      dragged = true;
+      track.toggleAttribute('data-dragging', true);
+    }
+    if (dragged) track.scrollLeft = scrollFor(event.clientX);
+  });
+
+  bar.addEventListener('pointerup', (event) => {
+    if (event.pointerId !== pointerId) return;
+    pointerId = null;
+    track.toggleAttribute('data-dragging', false);
+    track.scrollTo({ left: nearestStop(scrollFor(event.clientX)) });
+  });
+
+  bar.addEventListener('pointercancel', (event) => {
+    if (event.pointerId !== pointerId) return;
+    pointerId = null;
+    track.toggleAttribute('data-dragging', false);
+    track.scrollTo({ left: nearestStop(track.scrollLeft) });
+  });
+}
+
 export function initSliders() {
   for (const root of document.querySelectorAll('[data-slider]')) {
     const track = root.querySelector('[data-slider-track]');
@@ -65,10 +113,15 @@ export function initSliders() {
 
     // One step = distance between two tiles, so gap and tile width come from the CSS.
     const step = () => items[1].offsetLeft - items[0].offsetLeft;
+    const nearestStop = (left) => {
+      const max = track.scrollWidth - track.clientWidth;
+      return Math.min(max, Math.round(left / step()) * step());
+    };
 
     prev.addEventListener('click', () => track.scrollBy({ left: -step() }));
     next.addEventListener('click', () => track.scrollBy({ left: step() }));
-    enableMouseDrag(track, step);
+    enableMouseDrag(track, nearestStop);
+    enableBarControl(root.querySelector('[data-slider-bar]'), progress, track, nearestStop);
 
     const update = () => {
       const max = track.scrollWidth - track.clientWidth;

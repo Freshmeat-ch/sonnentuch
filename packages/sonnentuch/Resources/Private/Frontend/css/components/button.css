@@ -3,32 +3,44 @@
        With Vectora in the browser 3px puts the caps 0.8px low; 2px leaves 0.3px (measured). */
     .btn {
         @apply inline-flex h-8.5 items-center justify-center rounded-full px-6 pt-0.5 text-label leading-none whitespace-nowrap uppercase;
-        @apply transition-colors duration-200 ease-out;
+        @apply transition-[padding] duration-200 ease-out motion-reduce:transition-none;
         @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal;
+
+        /* Hover dot (Figma «Hover-Punkt», 12px, 10px to the text). The negative margin parks it in the left padding,
+           so the default layout is untouched; lifted like .dot to sit on the caps centre. */
+        &::before {
+            @apply -ml-5.5 mr-2.5 size-3 shrink-0 -translate-y-[0.6px] scale-0 rounded-full bg-yellow;
+            @apply transition-[scale] duration-200 ease-out motion-reduce:transition-none;
+            content: "";
+        }
+
+        /* Figma: colours stay, the dot appears and the text moves 11px right at the same width. Same for keyboard focus. */
+        &:hover,
+        &:focus-visible {
+            @apply pr-3.25 pl-8.75;
+
+            &::before {
+                @apply scale-100;
+            }
+        }
     }
 
-    /* Hover colours are not defined in Figma (see TODO.md): filled buttons shift tone,
-       outlined buttons fill. Keyboard focus gets the same colours. */
     .btn-primary {
         @apply bg-slate text-inverse;
-        @apply hover:bg-charcoal focus-visible:bg-charcoal;
     }
 
     /* Inset shadow instead of border: Figma strokes are "inside" and must not change the size. */
     .btn-secondary {
-        @apply text-primary;
-        @apply hover:bg-slate hover:text-inverse focus-visible:bg-slate focus-visible:text-inverse;
+        @apply text-primary before:bg-slate;
         box-shadow: inset 0 0 0 1.5px var(--color-slate);
     }
 
     .btn-inverse {
         @apply text-inverse focus-visible:outline-white;
-        @apply hover:bg-white hover:text-primary focus-visible:bg-white focus-visible:text-primary;
         box-shadow: inset 0 0 0 1.5px var(--color-white);
     }
 
     .btn-yellow {
-        @apply bg-yellow text-primary;
-        @apply hover:bg-charcoal hover:text-yellow focus-visible:bg-charcoal focus-visible:text-yellow;
+        @apply bg-yellow text-primary before:bg-slate;
     }
 }

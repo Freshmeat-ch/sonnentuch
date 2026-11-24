@@ -1,5 +1,6 @@
-/* Design test: html[data-megamenu="sonne"] (set from ?megamenu=sonne in main.js) switches the megamenu hover variant. */
-@custom-variant sonne ([data-megamenu="sonne"] &);
+/* Megamenu hover «sonne» is the default. Design test: html[data-megamenu="zeile"] (set from ?megamenu=zeile in main.js)
+   switches back to the light yellow row. */
+@custom-variant sonne (html:not([data-megamenu="zeile"]) &);
 
 @theme {
     /* Remove Tailwind's default palette so only brand colours can be used. */
@@ -8,29 +9,26 @@
     --color-yellow: #ffd400;
     --color-yellow-light: #fff3b0;
     --color-charcoal: #1a171b;
-    --color-graphite: #3d3c41;
     --color-slate: #4a494e;
-    --color-stone: #58575c;
-    /* Figma: #a7a9ab. Darkened to the official Made-in-SG grey for matching icons and 3:1 contrast on white. */
-    --color-gray: #878787;
+    --color-gray: #a7a9ab;
     --color-line: #e1dfda;
     --color-sand: #f2f1ee;
     --color-white: #ffffff;
 
-    /* Semantic text roles as defined in Figma (Text/Primär, Text/Sekundär, Text/Invers). */
+    /* Semantic text roles. Figma has no own secondary text colour any more; it uses Dunkelgrau. */
     --color-primary: var(--color-charcoal);
-    --color-secondary: var(--color-graphite);
+    --color-secondary: var(--color-slate);
     --color-inverse: var(--color-white);
 
     /* Layout from the Figma homepage: 24px/64px at 390, 120px/120px at 1440.
-       Desktop section paddings vary in Figma (90–140px) and are unified here, see TODO.md. */
+       Desktop section paddings vary in Figma (90–140px) and are unified here. */
     --container-page: 75rem;
     --spacing-gutter: clamp(1.5rem, -0.7286rem + 9.1429vw, 7.5rem);
     --spacing-section: clamp(4rem, 2.7rem + 5.3333vw, 7.5rem);
 
-    /* Header is wider than the content: 20px at 390, 64px at 1440, max 1440px incl. gutter. */
+    /* Header is wider than the content: 24px at 390, 64px at 1440, max 1440px incl. gutter. */
     --container-header: 90rem;
-    --spacing-header-gutter: clamp(1.25rem, 0.2286rem + 4.1905vw, 4rem);
+    --spacing-header-gutter: clamp(1.5rem, 0.5714rem + 3.8095vw, 4rem);
     --shadow-header: 0 8px 28px rgb(0 0 0 / 0.22);
 
     /* The Figma frame width. The desktop header only fits at full size from here;
@@ -43,7 +41,7 @@
     --font-figures: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
 
     /* Same reason as the colour reset: only our consolidated type scale exists
-       (16 Figma styles reduced to 11, mapping in TODO.md).
+       (16 Figma styles reduced to 11).
        Fluid sizes interpolate between the 390px and 1440px Figma frames.
        Figma letter spacing is in percent, hence em. */
     --text-*: initial;

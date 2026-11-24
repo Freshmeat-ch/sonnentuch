@@ -24,16 +24,23 @@ export function initJumpNav() {
     revealLink(links[current]);
   };
 
-  // On small screens the row scrolls sideways; centre the active link so it stays visible.
-  // The first link goes back to the start, otherwise the «Direkt zu» label stays cut off.
+  // On small screens the row scrolls sideways; the active link moves to the left page margin, so the cut-off
+  // next link shows that the row goes on (design).
   // Not scrollIntoView: that would also scroll the page vertically.
   const row = links[0].closest('[data-jump-nav-row]');
   const revealLink = (link) => {
-    if (link === links[0]) return row.scrollTo({ left: 0 });
     const offset = link.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
-    row.scrollTo({ left: offset - (row.clientWidth - link.offsetWidth) / 2 });
+    row.scrollTo({ left: offset - parseFloat(getComputedStyle(row).paddingLeft) });
   };
   let previous = -1;
+
+  // The label hides as soon as the row has to scroll: the active link moving left would leave it half cut off.
+  // Measured with the label shown, otherwise hiding it could make everything fit and flip back.
+  const label = nav.querySelector('[data-jump-nav-label]');
+  const fitLabel = () => {
+    label.hidden = false;
+    label.hidden = row.scrollWidth > row.clientWidth;
+  };
 
   let frame = 0;
   const schedule = () => {
@@ -41,6 +48,11 @@ export function initJumpNav() {
     frame = requestAnimationFrame(update);
   };
   window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule);
+  window.addEventListener('resize', () => {
+    fitLabel();
+    previous = -1;
+    schedule();
+  });
+  fitLabel();
   update();
 }

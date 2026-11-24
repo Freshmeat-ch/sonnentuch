@@ -18,10 +18,19 @@
         </f:for>
     </ul>
 
-    <f:comment>Progress: the dark part is one tile wide and moves with the scroll position.</f:comment>
+    <f:comment>Progress: the dark part is one tile wide and moves with the scroll position.
+        Mouse and touch can click or drag it like a scrollbar (slider.js); the padding enlarges the hit area
+        without moving the line. Hidden from assistive tech: the arrow buttons do the same.</f:comment>
     <div class="container-page mt-8 lg:mt-14" aria-hidden="true">
-        <div class="h-px overflow-hidden bg-line lg:h-0.75">
-            <div class="h-full bg-slate" style="width: calc(100% / {data.pages -> f:count()})" data-slider-progress></div>
+        <div class="group -my-3 cursor-pointer touch-pan-y py-3" data-slider-bar>
+            <f:comment>Thickens and rounds on hover and while held. The line is centred absolutely in a placeholder
+                of its resting height, so growing does not move anything below.
+                Height instead of scale: scale would stretch the rounded ends into flat ellipses.</f:comment>
+            <div class="relative h-px lg:h-0.75">
+                <div class="absolute inset-x-0 top-1/2 h-full -translate-y-1/2 overflow-hidden bg-line transition-[height,border-radius] duration-200 ease-out group-hover:h-1 group-hover:rounded-full group-active:h-1 group-active:rounded-full lg:group-hover:h-3 lg:group-active:h-3">
+                    <div class="h-full bg-slate transition-[border-radius] duration-200 group-hover:rounded-full group-active:rounded-full" style="width: calc(100% / {data.pages -> f:count()})" data-slider-progress></div>
+                </div>
+            </div>
         </div>
     </div>
 </section>

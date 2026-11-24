@@ -38,8 +38,8 @@
     </div>
 
     <f:if condition="{data.primary_link.url} || {data.secondary_link.url}">
-        <div class="mt-10 flex justify-center px-gutter lg:mt-18">
-            <div class="flex flex-col items-center gap-4 lg:flex-row lg:gap-7">
+        <div class="mt-10 flex px-gutter lg:mt-18 lg:justify-center">
+            <div class="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:gap-7">
                 <f:if condition="{data.primary_link.url}">
                     <f:render partial="Button" arguments="{variant: 'yellow', label: data.primary_label, href: primaryHref, fabricGenerator: '{primaryHref} == {fabricGeneratorLink}'}" />
                 </f:if>

@@ -6,7 +6,7 @@
             <div class="flex flex-col items-start gap-7 xl:shrink-0">
                 <f:comment>Images are sized by width: with a fixed height, max-width:100% would squash them in narrow columns.
                     The logo image includes its reflection; the negative margin lets it overlap the gap like in Figma.</f:comment>
-                <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/logo-positive.png')}" alt="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:logo.alt')}" width="358" height="74" class="-mb-5 w-67 md:-mb-7.75 md:w-103">
+                <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/logo-positive.png')}" alt="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:logo.alt')}" width="1187" height="250" class="-mb-5 w-67 md:-mb-7.75 md:w-103">
                 <address class="not-italic">
                     {settings.sonnentuch.contact.company}<br>
                     {settings.sonnentuch.contact.street} · {settings.sonnentuch.contact.city}<br>
@@ -27,7 +27,8 @@
                 <f:for each="{mainNavigation}" as="item">
                     <f:if condition="!{item.data.tx_sonnentuch_nav_hide_in_footer}">
                         <div>
-                            <p class="mb-3 font-bold">{item.title}</p>
+                            <f:comment>The heading links to the overview page: on mobile the main menu items are no links, the footer is the way there.</f:comment>
+                            <p class="mb-3 font-bold"><a class="link-pill" {f:render(partial: 'Navigation/Link', arguments: {item: item, fabricGeneratorLink: fabricGeneratorLink})}>{item.title}</a></p>
                             <ul class="space-y-3">
                                 <f:for each="{item.children}" as="child">
                                     <li><a class="link-pill" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>{child.title}</a></li>
@@ -44,7 +45,7 @@
         <div class="container-page flex flex-wrap gap-x-8 gap-y-4 text-label-s uppercase">
             <p class="order-last w-full md:order-first md:w-auto">© {f:format.date(date: 'now', format: 'Y')} Sonnentuch AG</p>
             <f:for each="{legalNavigation}" as="item">
-                <a class="link-pill" {f:render(partial: 'Navigation/Link', arguments: {item: item, fabricGeneratorLink: fabricGeneratorLink})}>{item.title}</a>
+                <a class="underline-offset-4 hover:underline focus-visible:underline" {f:render(partial: 'Navigation/Link', arguments: {item: item, fabricGeneratorLink: fabricGeneratorLink})}>{item.title}</a>
             </f:for>
         </div>
     </div>

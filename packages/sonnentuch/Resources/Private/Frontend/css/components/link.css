@@ -1,6 +1,6 @@
 @layer components {
     /* Hover/focus for plain text links: a rounded light-yellow pill like the megamenu entries.
-       Padding and negative margin cancel out, so the link takes no extra space. Not defined in Figma (see TODO.md). */
+       Padding and negative margin cancel out, so the link takes no extra space. Not defined in Figma. */
     .link-pill {
         @apply -mx-3 -my-1 rounded-full px-3 py-1 transition-colors;
         @apply hover:bg-yellow-light focus-visible:bg-yellow-light;

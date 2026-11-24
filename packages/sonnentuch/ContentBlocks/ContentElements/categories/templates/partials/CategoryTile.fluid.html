@@ -2,11 +2,18 @@
 <f:comment>
     Product category tile for one page: page title, page image (from the page properties). Width comes from the caller. Params: page
     Hover/focus: image zooms 10%, gradient darkens, text moves up 17px, dot grows from 12 to 18px (via scale, so its centre stays put).
+    Without page image the yellow fabric placeholder shows (design: always used when there is no fitting photo).
 </f:comment>
-<f:link.page pageUid="{page.uid}" class="group relative block aspect-5/7 overflow-hidden bg-stone">
+<f:link.page pageUid="{page.uid}" class="group relative block aspect-5/7 overflow-hidden bg-slate">
     <f:if condition="{page.media}">
-        <f:image image="{page.media.0}" alt="" width="800c" height="1120c" loading="lazy"
-                 class="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-focus-visible:scale-110" />
+        <f:then>
+            <f:image image="{page.media.0}" alt="" width="800c" height="1120c" loading="lazy"
+                     class="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-focus-visible:scale-110" />
+        </f:then>
+        <f:else>
+            <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/placeholder.jpg')}" alt="" width="800" height="1120" loading="lazy"
+                 class="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-focus-visible:scale-110">
+        </f:else>
     </f:if>
     <span class="absolute inset-0 bg-linear-to-b from-transparent from-35% to-charcoal/85" aria-hidden="true"></span>
     <span class="absolute inset-0 bg-linear-to-b from-transparent from-20% to-charcoal/92 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true"></span>

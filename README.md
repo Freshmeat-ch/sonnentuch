@@ -77,7 +77,8 @@ jetzt Seiteneigenschaften (Tab «Navigation»):
 
 Links auf die Stoffgenerator-Seite (auch Shortcuts darauf) bekommen
 `data-fabric-generator` und öffnen das Overlay; ohne JS führen sie auf die
-Seite.
+Seite. Im Overlay steckt der bestehende Stoffgenerator unverändert als iframe
+(`https://sonnentuch.ch/_stoffgenerator/index.php`).
 
 ### Site-Settings
 

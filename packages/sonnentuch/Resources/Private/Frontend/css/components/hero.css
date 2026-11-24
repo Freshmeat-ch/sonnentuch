@@ -10,7 +10,7 @@
     /* Hero «O»: a circle much larger than the viewport whose edge forms the arc.
        Sized in vw so the arc looks the same at every width.
        Figma 390: Ø 980, left −290, top 390. Figma 1440: Ø 1413, left 726, centre at 58% of the hero height.
-       The white ring is 1.4% of the diameter in both frames.
+       White ring fixed (design: as at 400px wide when stacked, as at 1300px side by side), Figma scales it with the circle.
        Stacking follows source order (image → sun → text); all three are positioned. */
     /* The image lies behind the circle and must reach below the arc at the edges, otherwise a white gap
        shows between image and ring on wider stacked layouts (390px + arc depth + reserve). */
@@ -23,20 +23,23 @@
         }
     }
 
+    /* Stacked: at least 960px (the size at ~380px wide), otherwise on very narrow screens the wrapping text
+       grows taller than the circle and its lower edge shows. Centred at 51.1vw like the Figma 390 frame. */
     .hero-sun {
-        --size: 251vw;
+        --size: max(251vw, 60rem);
         position: absolute;
         top: 24.375rem;
-        left: -74.4vw;
+        left: calc(51.1vw - var(--size) / 2);
         width: var(--size);
         aspect-ratio: 1;
-        border: calc(var(--size) * 0.014) solid var(--color-white);
+        border: 0.875rem solid var(--color-white);
         border-radius: 9999px;
         background: var(--color-yellow);
         box-shadow: 0 0 60px 8px rgb(0 0 0);
 
         @variant lg {
             --size: 98.1vw;
+            border-width: 1.125rem;
             top: 58.4%;
             left: 50.4vw;
             translate: 0 -50%;
@@ -66,30 +69,30 @@
     }
 
     /* Intro (Figma «Hero-Animation C»): sun, image, then text fade in one after another, no movement.
-       Timing is not in Figma (agreed: calm, ~3s). Fill mode «backwards» only hides elements while
+       Timing is not in Figma (design: 1.5s). Fill mode «backwards» only hides elements while
        the animation runs, so without animation support or with reduced motion everything is visible.
        Afterwards the sun pulses 100 → 102 % (Figma note «optional», 5s cycle).
        The fade-in runs once per session (Figma note): the inline script on the home page sets data-hero-seen on
        repeat visits; then only the pulse remains. */
     @media (prefers-reduced-motion: no-preference) {
         .hero-animated .hero-sun {
-            animation: hero-pulse 5s ease-in-out 3s infinite;
+            animation: hero-pulse 5s ease-in-out 1.5s infinite;
         }
 
         :root:not([data-hero-seen]) .hero-animated {
             .hero-sun {
                 animation:
-                    hero-fade-in 1s ease-out 0.3s backwards,
-                    hero-pulse 5s ease-in-out 3s infinite;
+                    hero-fade-in 0.5s ease-out 0.15s backwards,
+                    hero-pulse 5s ease-in-out 1.5s infinite;
             }
 
             .hero-image {
-                animation: hero-fade-in 1.1s ease-out 1.2s backwards;
+                animation: hero-fade-in 0.5s ease-out 0.6s backwards;
             }
 
             .hero-content,
             .hero-scroll {
-                animation: hero-fade-in 0.8s ease-out 2.2s backwards;
+                animation: hero-fade-in 0.4s ease-out 1.1s backwards;
             }
         }
     }

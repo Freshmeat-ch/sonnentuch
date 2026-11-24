@@ -18,6 +18,6 @@ initMobileNav();
 initSearch();
 initSliders();
 
-// Design test: ?megamenu=sonne shows the sunrise hover in the megamenu.
+// Design test: ?megamenu=zeile shows the former light yellow row hover in the megamenu.
 const megamenuVariant = new URLSearchParams(location.search).get('megamenu');
 if (megamenuVariant) document.documentElement.dataset.megamenu = megamenuVariant;

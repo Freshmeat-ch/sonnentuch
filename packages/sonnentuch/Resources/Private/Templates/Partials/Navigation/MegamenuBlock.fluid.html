@@ -18,7 +18,8 @@
             <f:for each="{block.children}" as="child">
                 <li>
                     <f:comment>The product group of the current page looks like hover (not in Figma).
-                        Variant «sonne» (design test): no pill, the yellow disc rises from below like a sun.</f:comment>
+                        Variant «sonne» (default, not in Figma): no pill, the yellow disc rises from below like a sun.
+                        Its ! overrides the hover/current colours of the row variant (design test ?megamenu=zeile).</f:comment>
                     <a class="group flex items-center gap-3.5 rounded-full py-1 pr-4 text-secondary transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light aria-[current=true]:bg-yellow-light sonne:bg-transparent!" {f:render(partial: 'Navigation/Link', arguments: {item: child, fabricGeneratorLink: fabricGeneratorLink})}>
                         <span class="relative shrink-0">
                             <svg class="absolute -inset-2 hidden scale-75 text-yellow opacity-0 transition-[opacity,scale] duration-300 group-hover:scale-100 group-hover:opacity-100 group-hover:delay-300 group-focus-visible:scale-100 group-focus-visible:opacity-100 group-focus-visible:delay-300 motion-safe:animate-[spin_20s_linear_infinite] sonne:block" viewBox="0 0 60 60" aria-hidden="true">

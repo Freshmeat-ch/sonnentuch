@@ -3,8 +3,10 @@
     Fabric generator overlay. Every link to the Stoffgenerator page opens it (fabric-generator.js); on small screens a hint comes first.
     Native &lt;dialog&gt;: focus trap, Esc and the inert page come from the browser; the close buttons work without JS.
 </f:comment>
-<dialog id="stoffgenerator" class="dialog-rise m-0 size-full max-h-none max-w-none bg-white lg:m-auto lg:h-[min(48.75rem,calc(100%-7.5rem))] lg:w-[min(80rem,calc(100%-10rem))] lg:rounded-lg" aria-labelledby="stoffgenerator-title">
-    <div class="flex h-full flex-col">
+<f:comment>From lg the dialog is as large as the generator plus an even margin, limited by the window.
+    open:flex, not flex: display:flex would override the hidden state of the closed dialog.</f:comment>
+<dialog id="stoffgenerator" class="dialog-rise m-0 size-full max-h-none max-w-none flex-col bg-white open:flex lg:m-auto lg:size-fit lg:max-h-[calc(100%-7.5rem)] lg:max-w-[calc(100%-10rem)] lg:rounded-lg" aria-labelledby="stoffgenerator-title">
+    <div class="flex min-h-0 flex-1 flex-col">
         <div class="flex items-center justify-between gap-4 border-b border-line py-5 pr-4 pl-6 lg:pr-6 lg:pl-8">
             <f:render partial="Eyebrow" arguments="{label: 'Stoffgenerator', tag: 'h2', id: 'stoffgenerator-title'}" />
             <form method="dialog">
@@ -13,12 +15,11 @@
                 </button>
             </form>
         </div>
-        <f:comment>Placeholder: the existing generator is embedded here unchanged (iframe, URL still open).</f:comment>
-        <div class="grid flex-1 place-items-center bg-line p-6 text-center">
-            <div class="flex flex-col gap-3">
-                <p class="text-h4">Bestehender Stoffgenerator</p>
-                <p class="text-body-s text-secondary">wird unverändert eingebunden</p>
-            </div>
+        <f:comment>The existing generator, embedded unchanged. It has a fixed size of 947 × 620px: centred when there is room,
+            otherwise the area scrolls (flex + auto margins keep the start reachable, unlike place-items: center).
+            Lazy: a closed dialog is not rendered, so the iframe only loads on opening.</f:comment>
+        <div class="flex min-h-0 flex-1 overflow-auto bg-line p-6 lg:p-8">
+            <iframe src="https://sonnentuch.ch/_stoffgenerator/index.php" title="Stoffgenerator" width="947" height="620" loading="lazy" class="m-auto shrink-0 border-0"></iframe>
         </div>
     </div>
 </dialog>
