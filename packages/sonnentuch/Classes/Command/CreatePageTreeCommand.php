@@ -54,8 +54,12 @@ final class CreatePageTreeCommand extends Command
                     ['title' => 'Sonnara 2000', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Sonnara 2600', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
-                ['key' => 'seitenbeschattungen', 'title' => 'Seitenbeschattungen', 'icon' => 'seitenbeschattungen'],
-                ['key' => 'sonnenschirme', 'title' => 'Sonnenschirme', 'icon' => 'sonnenschirme'],
+                ['key' => 'seitenbeschattungen', 'title' => 'Seitenbeschattungen', 'icon' => 'seitenbeschattungen', 'children' => [
+                    ['title' => 'Seitenbeschattungen', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                ]],
+                ['key' => 'sonnenschirme', 'title' => 'Sonnenschirme', 'icon' => 'sonnenschirme', 'children' => [
+                    ['title' => 'Sonnenschirme', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                ]],
             ]],
             ['key' => 'fenster-fassade', 'title' => 'Fenster & Fassade', 'children' => [
                 ['key' => 'fassadenmarkisen', 'title' => 'Fassadenmarkisen', 'icon' => 'fassadenmarkisen', 'children' => [
@@ -71,12 +75,18 @@ final class CreatePageTreeCommand extends Command
                     ['title' => 'Getrieberoller', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Motorroller', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
-                ['key' => 'korbmarkisen', 'title' => 'Korbmarkisen', 'icon' => 'korbmarkisen'],
+                ['key' => 'korbmarkisen', 'title' => 'Korbmarkisen', 'icon' => 'korbmarkisen', 'children' => [
+                    ['title' => 'Korbmarkisen', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                ]],
             ]],
             ['key' => 'sonderloesungen', 'title' => 'Sonderlösungen', 'children' => [
                 ['title' => 'Korbmarkisen', 'icon' => 'korbmarkisen', 'shortcut' => 'korbmarkisen'],
-                ['key' => 'wandklappschirm', 'title' => 'Wandklappschirm', 'icon' => 'wandklappschirm'],
-                ['key' => 'sicht-windwand', 'title' => 'Sicht- und Windwand', 'icon' => 'sonn-roll'],
+                ['key' => 'wandklappschirm', 'title' => 'Wandklappschirm', 'icon' => 'wandklappschirm', 'children' => [
+                    ['title' => 'Wandklappschirm', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                ]],
+                ['key' => 'sicht-windwand', 'title' => 'Sicht- und Windwand', 'icon' => 'sonn-roll', 'children' => [
+                    ['title' => 'Sonn-Roll', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
+                ]],
                 ['title' => 'Rollos', 'icon' => 'rollos', 'shortcut' => 'rollos'],
             ]],
             ['key' => 'tuchersatz', 'title' => 'Tuchersatz', 'secondary' => true, 'abstract' => 'Neues Tuch für Ihre bestehende Markise – massgefertigt in Gossau SG.', 'linkLabel' => 'Zum Tuchersatz'],

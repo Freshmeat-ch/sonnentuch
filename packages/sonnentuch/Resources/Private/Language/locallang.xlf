@@ -77,6 +77,9 @@
       <trans-unit id="product.more">
         <source>Discover more</source>
       </trans-unit>
+      <trans-unit id="jumpNav.label">
+        <source>Jump to</source>
+      </trans-unit>
       <trans-unit id="cta.fabricGenerator">
         <source>To the fabric generator</source>
       </trans-unit>

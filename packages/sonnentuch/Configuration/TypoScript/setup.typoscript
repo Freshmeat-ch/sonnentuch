@@ -88,6 +88,28 @@ tt_content {
     dealerSearchPage = {$sonnentuch.pages.dealerSearch}
   }
 
+  # The subpages of the category page are the groups, their product pages the cards (same filter as «Weitere …»).
+  variabel_productoverview.dataProcessing.20 = menu
+  variabel_productoverview.dataProcessing.20 {
+    special = directory
+    special.value.field = pid
+    as = groups
+
+    dataProcessing.10 = menu
+    dataProcessing.10 {
+      special = directory
+      special.value.field = uid
+      excludeDoktypes = 1,3,4,6,7,199,254,255,1795525600
+      includeNotInMenu = 1
+      as = products
+
+      dataProcessing.10 = files
+      dataProcessing.10 {
+        references.fieldName = media
+      }
+    }
+  }
+
   variabel_newsteaser {
     settings.newsPage = {$sonnentuch.pages.news}
 

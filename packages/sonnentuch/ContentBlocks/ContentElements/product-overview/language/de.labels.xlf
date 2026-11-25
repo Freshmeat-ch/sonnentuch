@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/product-overview">
+    <body>
+      <trans-unit id="title">
+        <source>Product overview</source>
+        <target>Produktübersicht</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Jump navigation and product groups from the subpages (category pages)</source>
+        <target>Sprungnavigation und Produktgruppen aus den Unterseiten (Kategorieseiten)</target>
+      </trans-unit>
+      <trans-unit id="preview.empty">
+        <source>No subpages with product pages. The groups are the subpages of this page, their text is the field «Abstract».</source>
+        <target>Keine Unterseiten mit Produktseiten. Gruppen sind die Unterseiten dieser Seite, ihr Text ist das Feld «Abstract».</target>
+      </trans-unit>
+      <trans-unit id="preview.no_image">
+        <source>No image</source>
+        <target>Kein Bild</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

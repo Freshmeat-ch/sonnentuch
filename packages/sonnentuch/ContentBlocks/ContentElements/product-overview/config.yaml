@@ -1,0 +1,7 @@
+name: variabel/product-overview
+typeName: variabel_productoverview
+group: default
+prefixFields: true
+prefixType: full
+# Everything comes from the page tree: the subpages are the groups, their product pages the cards.
+fields: []

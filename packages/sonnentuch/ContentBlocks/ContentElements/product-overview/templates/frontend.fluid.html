@@ -1,0 +1,51 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Category page (Figma «Sprungnavigation», «Produktgruppe»): the subpages are the groups, their product pages the cards.
+    Groups without products are left out, so the jump navigation has no dead links. The anchor is the last slug segment
+    (#fassadenmarkisen), readable and stable for links from the navigation.
+</f:comment>
+<f:if condition="{groups}">
+    <nav class="sticky top-18 z-30 border-b border-line bg-white xl:top-24" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:jumpNav.label')}" data-jump-nav>
+        <div class="container-page flex h-16.5 items-center gap-10 overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none]" data-jump-nav-row>
+            <p class="shrink-0 text-caption text-slate" data-jump-nav-label><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:jumpNav.label" /></p>
+            <ul class="flex h-full gap-3">
+                <f:for each="{groups}" as="group">
+                    <f:if condition="{group.products}">
+                        <f:comment>The padding is always there so marking does not shift the row. Negative outline offset: the scrolling row would clip an outer focus ring.</f:comment>
+                        <li class="h-full shrink-0">
+                            <a class="flex h-full items-center gap-1.5 px-3.5 whitespace-nowrap transition-colors hover:bg-yellow-light hover:shadow-[inset_0_-3px_var(--color-yellow)] focus-visible:-outline-offset-2 aria-[current=true]:bg-yellow-light aria-[current=true]:shadow-[inset_0_-3px_var(--color-yellow)]" href="#{group.data.slug -> f:split(separator: '/') -> f:last()}">
+                                <span class="text-label-s uppercase">{group.title}</span>
+                                <span class="text-caption text-slate"><f:count subject="{group.products}" /></span>
+                            </a>
+                        </li>
+                    </f:if>
+                </f:for>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="bg-sand py-section">
+        <div class="container-page flex flex-col gap-16 lg:gap-24">
+            <f:for each="{groups}" as="group">
+                <f:if condition="{group.products}">
+                    <f:variable name="anchor" value="{group.data.slug -> f:split(separator: '/') -> f:last()}" />
+                    <f:comment>The scroll margin keeps the title clear of the sticky header and jump navigation.</f:comment>
+                    <section id="{anchor}" class="scroll-mt-44 xl:scroll-mt-50" aria-labelledby="{anchor}-title">
+                        <div class="flex max-w-175 flex-col gap-4">
+                            <h2 id="{anchor}-title">{group.title}</h2>
+                            <f:if condition="{group.data.abstract}">
+                                <p class="text-secondary">{group.data.abstract}</p>
+                            </f:if>
+                        </div>
+                        <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+                            <f:for each="{group.products}" as="product">
+                                <li class="flex"><f:render partial="Product/Card" arguments="{product: product}" /></li>
+                            </f:for>
+                        </ul>
+                    </section>
+                </f:if>
+            </f:for>
+        </div>
+    </div>
+</f:if>
+</html>
