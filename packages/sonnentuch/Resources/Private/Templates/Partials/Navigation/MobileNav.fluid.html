@@ -37,6 +37,12 @@
                                                     </span>
                                                 </summary>
                                                 <ul class="flex flex-col gap-1.5 pt-1.5 pb-3">
+                                                    <f:comment>The summary only toggles, so the group page gets its own link; highlighted only as the current page itself.</f:comment>
+                                                    <li>
+                                                        <a class="block rounded-full py-1 pl-3 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light aria-[current=true]:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: {link: group.link, target: group.target, active: group.current}})}>
+                                                            {group.title}
+                                                        </a>
+                                                    </li>
                                                     <f:for each="{group.children}" as="child">
                                                         <li>
                                                             <f:if condition="{child.data.tx_sonnentuch_nav_icon}">

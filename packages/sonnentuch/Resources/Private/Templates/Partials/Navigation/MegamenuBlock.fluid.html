@@ -3,7 +3,12 @@
     One megamenu block: teaser (page has an abstract), pictogram group (first subpage has a pictogram) or link list.
     Params: block, fabricGeneratorLink
 </f:comment>
-<p class="mb-2.5 border-b border-line pb-2.5 text-label uppercase">{block.title}</p>
+<f:comment>The block page highlights only as the current page itself, not for its subpages (not in Figma).</f:comment>
+<p class="mb-2.5 border-b border-line pb-2.5 text-label uppercase">
+    <a class="-mx-3 -my-1 inline-block rounded-full px-3 py-1 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light aria-[current=true]:bg-yellow-light" {f:render(partial: 'Navigation/Link', arguments: {item: {link: block.link, target: block.target, active: block.current}})}>
+        {block.title}
+    </a>
+</p>
 
 <f:if condition="{block.data.abstract}">
     <f:then>
