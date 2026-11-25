@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/product-categories">
+    <body>
+      <trans-unit id="title">
+        <source>Product categories</source>
+        <target>Produktkategorien</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Grid with one tile per selected page, its short text and its subpages as links</source>
+        <target>Raster mit einer Kachel pro gewählter Seite, ihrem Kurztext und den Unterseiten als Links</target>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+        <target>Titel</target>
+      </trans-unit>
+      <trans-unit id="bodytext.label">
+        <source>Text</source>
+        <target>Text</target>
+      </trans-unit>
+      <trans-unit id="mode.label">
+        <source>Show</source>
+        <target>Anzeigen</target>
+      </trans-unit>
+      <trans-unit id="mode.items.pages.label">
+        <source>Selected pages</source>
+        <target>Ausgewählte Seiten</target>
+      </trans-unit>
+      <trans-unit id="mode.items.subpages.label">
+        <source>Subpages of the selected page</source>
+        <target>Unterseiten der gewählten Seite</target>
+      </trans-unit>
+      <trans-unit id="mode.items.current.label">
+        <source>Subpages of the current page</source>
+        <target>Unterseiten der aktuellen Seite</target>
+      </trans-unit>
+      <trans-unit id="pages.label">
+        <source>Pages</source>
+        <target>Seiten</target>
+      </trans-unit>
+      <trans-unit id="pages.description">
+        <source>Selected pages: one tile each. Subpages: the subpages of the selected page that are shown in menus. Image and short text come from the page properties (tab «Overview»), the links from their subpages.</source>
+        <target>Ausgewählte Seiten: je eine Kachel. Unterseiten: die Unterseiten der gewählten Seite, die im Menü erscheinen. Bild und Kurztext kommen aus den Seiteneigenschaften (Tab «Übersicht»), die Links aus deren Unterseiten.</target>
+      </trans-unit>
+      <trans-unit id="preview.no_image">
+        <source>No image</source>
+        <target>Kein Bild</target>
+      </trans-unit>
+      <trans-unit id="preview.subpages">
+        <source>Subpages of «%s»</source>
+        <target>Unterseiten von «%s»</target>
+      </trans-unit>
+      <trans-unit id="preview.current">
+        <source>Subpages of this page</source>
+        <target>Unterseiten dieser Seite</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

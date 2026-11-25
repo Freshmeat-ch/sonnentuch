@@ -17,6 +17,7 @@ page_fields:
 contenttypes:
   - variabel_hero
   - variabel_pagehead
+  - variabel_productcategories
   - variabel_intro
   - variabel_categories
   - variabel_dealersearch

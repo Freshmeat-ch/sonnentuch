@@ -3,8 +3,8 @@
   <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/categories">
     <body>
       <trans-unit id="title">
-        <source>Categories</source>
-        <target>Kategorien</target>
+        <source>Categories (slider)</source>
+        <target>Kategorien (Slider)</target>
       </trans-unit>
       <trans-unit id="description">
         <source>Slider with one tile per selected page (page title and page image)</source>
@@ -14,17 +14,41 @@
         <source>Title</source>
         <target>Titel</target>
       </trans-unit>
+      <trans-unit id="mode.label">
+        <source>Show</source>
+        <target>Anzeigen</target>
+      </trans-unit>
+      <trans-unit id="mode.items.pages.label">
+        <source>Selected pages</source>
+        <target>Ausgewählte Seiten</target>
+      </trans-unit>
+      <trans-unit id="mode.items.subpages.label">
+        <source>Subpages of the selected page</source>
+        <target>Unterseiten der gewählten Seite</target>
+      </trans-unit>
+      <trans-unit id="mode.items.current.label">
+        <source>Subpages of the current page</source>
+        <target>Unterseiten der aktuellen Seite</target>
+      </trans-unit>
       <trans-unit id="pages.label">
         <source>Pages</source>
         <target>Seiten</target>
       </trans-unit>
       <trans-unit id="pages.description">
-        <source>The tile image is the image in the page properties.</source>
-        <target>Das Kachelbild ist das Bild in den Seiteneigenschaften.</target>
+        <source>Selected pages: one tile each. Subpages: the subpages of the selected page that are shown in menus. The tile image is the image in the page properties.</source>
+        <target>Ausgewählte Seiten: je eine Kachel. Unterseiten: die Unterseiten der gewählten Seite, die im Menü erscheinen. Das Kachelbild ist das Bild in den Seiteneigenschaften.</target>
       </trans-unit>
       <trans-unit id="preview.no_image">
         <source>No image</source>
         <target>Kein Bild</target>
+      </trans-unit>
+      <trans-unit id="preview.subpages">
+        <source>Subpages of «%s»</source>
+        <target>Unterseiten von «%s»</target>
+      </trans-unit>
+      <trans-unit id="preview.current">
+        <source>Subpages of this page</source>
+        <target>Unterseiten dieser Seite</target>
       </trans-unit>
     </body>
   </file>

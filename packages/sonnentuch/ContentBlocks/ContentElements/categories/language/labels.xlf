@@ -3,7 +3,7 @@
   <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/categories">
     <body>
       <trans-unit id="title">
-        <source>Categories</source>
+        <source>Categories (slider)</source>
       </trans-unit>
       <trans-unit id="description">
         <source>Slider with one tile per selected page (page title and page image)</source>
@@ -11,14 +11,31 @@
       <trans-unit id="title.label">
         <source>Title</source>
       </trans-unit>
+      <trans-unit id="mode.label">
+        <source>Show</source>
+      </trans-unit>
+      <trans-unit id="mode.items.pages.label">
+        <source>Selected pages</source>
+      </trans-unit>
+      <trans-unit id="mode.items.subpages.label">
+        <source>Subpages of the selected page</source>
+      </trans-unit>
+      <trans-unit id="mode.items.current.label">
+        <source>Subpages of the current page</source>
+      </trans-unit>
       <trans-unit id="pages.label">
         <source>Pages</source>
       </trans-unit>
       <trans-unit id="pages.description">
-        <source>The tile image is the image in the page properties.</source>
-      </trans-unit>
+        <source>Selected pages: one tile each. Subpages: the subpages of the selected page that are shown in menus. The tile image is the image in the page properties.</source></trans-unit>
       <trans-unit id="preview.no_image">
         <source>No image</source>
+      </trans-unit>
+      <trans-unit id="preview.subpages">
+        <source>Subpages of «%s»</source>
+      </trans-unit>
+      <trans-unit id="preview.current">
+        <source>Subpages of this page</source>
       </trans-unit>
     </body>
   </file>

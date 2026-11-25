@@ -9,7 +9,22 @@ fields:
     type: Textarea
     rows: 2
     required: true
-  # The slider steps by the distance between two tiles, so it needs at least two.
+  # «subpages» takes the subpages of the selected page, like the core element «Subpages», «current» those of the page
+  # the element is on; new pages show up by themselves.
+  - identifier: mode
+    type: Select
+    renderType: selectSingle
+    default: pages
+    onChange: reload
+    items:
+      - label: 'Selected pages'
+        value: pages
+      - label: 'Subpages of the selected page'
+        value: subpages
+      - label: 'Subpages of the current page'
+        value: current
+  # One page is enough in the subpages mode; the slider itself needs two tiles to step between them.
   - identifier: pages
     useExistingField: true
-    minitems: 2
+    displayCond: 'FIELD:variabel_categories_mode:!=:current'
+    minitems: 1

@@ -1,0 +1,31 @@
+name: variabel/product-categories
+typeName: variabel_productcategories
+group: sonnentuch_overview
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: header
+    useExistingField: true
+    required: true
+  - identifier: bodytext
+    useExistingField: true
+    rows: 3
+  # «subpages» takes the subpages of the selected page, like the core element «Subpages», «current» those of the page
+  # the element is on; new pages show up by themselves.
+  - identifier: mode
+    type: Select
+    renderType: selectSingle
+    default: pages
+    onChange: reload
+    items:
+      - label: 'Selected pages'
+        value: pages
+      - label: 'Subpages of the selected page'
+        value: subpages
+      - label: 'Subpages of the current page'
+        value: current
+  # Tile text and product types come from the page tree (TypoScript menu), not from this element.
+  - identifier: pages
+    useExistingField: true
+    displayCond: 'FIELD:variabel_productcategories_mode:!=:current'
+    minitems: 1

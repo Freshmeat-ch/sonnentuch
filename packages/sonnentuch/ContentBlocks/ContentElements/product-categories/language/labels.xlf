@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/product-categories">
+    <body>
+      <trans-unit id="title">
+        <source>Product categories</source>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Grid with one tile per selected page, its short text and its subpages as links</source>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+      </trans-unit>
+      <trans-unit id="bodytext.label">
+        <source>Text</source>
+      </trans-unit>
+      <trans-unit id="mode.label">
+        <source>Show</source>
+      </trans-unit>
+      <trans-unit id="mode.items.pages.label">
+        <source>Selected pages</source>
+      </trans-unit>
+      <trans-unit id="mode.items.subpages.label">
+        <source>Subpages of the selected page</source>
+      </trans-unit>
+      <trans-unit id="mode.items.current.label">
+        <source>Subpages of the current page</source>
+      </trans-unit>
+      <trans-unit id="pages.label">
+        <source>Pages</source>
+      </trans-unit>
+      <trans-unit id="pages.description">
+        <source>Selected pages: one tile each. Subpages: the subpages of the selected page that are shown in menus. Image and short text come from the page properties (tab «Overview»), the links from their subpages.</source></trans-unit>
+      <trans-unit id="preview.no_image">
+        <source>No image</source>
+      </trans-unit>
+      <trans-unit id="preview.subpages">
+        <source>Subpages of «%s»</source>
+      </trans-unit>
+      <trans-unit id="preview.current">
+        <source>Subpages of this page</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -13,8 +13,8 @@
     </div>
 
     <ul id="categories-track-{data.uid}" class="slider-track mt-8 flex gap-4 lg:mt-12 lg:gap-6" data-slider-track>
-        <f:for each="{data.pages}" as="page">
-            <li class="w-72 shrink-0 snap-start lg:w-100"><f:render partial="CategoryTile" arguments="{page: page}" /></li>
+        <f:for each="{categories}" as="category">
+            <li class="w-72 shrink-0 snap-start lg:w-100"><f:render partial="CategoryTile" arguments="{href: category.link, title: category.title, image: category.files.0}" /></li>
         </f:for>
     </ul>
 
@@ -28,7 +28,7 @@
                 Height instead of scale: scale would stretch the rounded ends into flat ellipses.</f:comment>
             <div class="relative h-px lg:h-0.75">
                 <div class="absolute inset-x-0 top-1/2 h-full -translate-y-1/2 overflow-hidden bg-line transition-[height,border-radius] duration-200 ease-out group-hover:h-1 group-hover:rounded-full group-active:h-1 group-active:rounded-full lg:group-hover:h-3 lg:group-active:h-3">
-                    <div class="h-full bg-slate transition-[border-radius] duration-200 group-hover:rounded-full group-active:rounded-full" style="width: calc(100% / {data.pages -> f:count()})" data-slider-progress></div>
+                    <div class="h-full bg-slate transition-[border-radius] duration-200 group-hover:rounded-full group-active:rounded-full" style="width: calc(100% / {categories -> f:count()})" data-slider-progress></div>
                 </div>
             </div>
         </div>
