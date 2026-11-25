@@ -1,0 +1,2 @@
+# Shared partials (Button, …) for Content Blocks; each block's own partials (path 20) take precedence.
+lib.contentBlock.partialRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/Partials/

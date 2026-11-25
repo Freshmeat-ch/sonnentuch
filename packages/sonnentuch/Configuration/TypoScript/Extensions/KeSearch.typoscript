@@ -1,0 +1,8 @@
+# Plugins (ke_search) render through lib.contentElement, which is otherwise defined by fluid_styled_content.
+lib.contentElement = FLUIDTEMPLATE
+lib.contentElement {
+  templateRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/ContentElements/
+}
+
+# The search box FlexForm created by CreatePageTreeCommand has no previewMode, and ke_search reads it without a fallback.
+plugin.tx_kesearch_pi2.previewMode = abstract

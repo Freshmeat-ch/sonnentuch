@@ -1,3 +1,5 @@
+@import 'EXT:sonnentuch/Configuration/TypoScript/Extensions/*.typoscript'
+
 config {
   disablePrefixComment = 1
   spamProtectEmailAddresses = 2
@@ -64,17 +66,6 @@ page {
   }
 }
 
-lib {
-  # Plugins (ke_search) render through lib.contentElement, which is otherwise defined by fluid_styled_content.
-  contentElement = FLUIDTEMPLATE
-  contentElement {
-    templateRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/ContentElements/
-  }
-
-  # Shared partials (Button, …) for Content Blocks; each block's own partials (path 20) take precedence.
-  contentBlock.partialRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/Partials/
-}
-
 tt_content {
   # The button target is a site setting, not a field: editors don't pick it per element.
   variabel_dealersearch.settings.dealerSearchPage = {$sonnentuch.pages.dealerSearch}
@@ -136,9 +127,6 @@ tt_content {
     }
   }
 }
-
-# The search box FlexForm created by CreatePageTreeCommand has no previewMode, and ke_search reads it without a fallback.
-plugin.tx_kesearch_pi2.previewMode = abstract
 
 # Product pages: the other products of the same group for «Weitere …» (cards with the first image).
 [page["doktype"] == 1795537544]
