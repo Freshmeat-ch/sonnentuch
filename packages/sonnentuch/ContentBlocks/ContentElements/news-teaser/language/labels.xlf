@@ -29,6 +29,9 @@
       <trans-unit id="preview.all">
         <source>Shows all news of the page set in the site settings (Sonnentuch › Pages › News).</source>
       </trans-unit>
+      <trans-unit id="preview.no_image">
+        <source>No image</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

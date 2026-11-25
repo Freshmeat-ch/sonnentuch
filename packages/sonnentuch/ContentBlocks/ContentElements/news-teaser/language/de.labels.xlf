@@ -38,6 +38,10 @@
         <source>Shows all news of the page set in the site settings (Sonnentuch › Pages › News).</source>
         <target>Zeigt alle News der Seite aus den Site-Einstellungen (Sonnentuch › Seiten › Seite News).</target>
       </trans-unit>
+      <trans-unit id="preview.no_image">
+        <source>No image</source>
+        <target>Kein Bild</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

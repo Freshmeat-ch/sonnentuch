@@ -1,6 +1,8 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
     xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+    xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 
@@ -13,6 +15,22 @@
             <f:else><f:translate key="{cb:languagePath()}:preview.all"/></f:else>
         </f:if>
     </p>
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
+        <st:news pageUid="{site.settings.all.sonnentuch.pages.news}" limit="{data.limit}" as="news">
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:16px; margin-top:16px;">
+                <f:for each="{news}" as="item">
+                    <div style="border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; font-size:13px;">
+                        <f:if condition="{item.image}">
+                            <f:then><f:image image="{item.image}" width="360c" height="270c" style="display:block; width:100%; height:auto;"/></f:then>
+                            <f:else><div style="aspect-ratio:4/3; background:#f3f4f6; display:flex; align-items:center; justify-content:center; color:#9ca3af;"><f:translate key="{cb:languagePath()}:preview.no_image"/></div></f:else>
+                        </f:if>
+                        <p style="margin:0; padding:10px 12px 0; color:#6b7280;"><f:format.date format="d.m.Y">{item.variabel_news_date}</f:format.date></p>
+                        <p style="margin:0; padding:2px 12px 10px; font-weight:bold;">{item.title}</p>
+                    </div>
+                </f:for>
+            </div>
+        </st:news>
+    </be:link.editRecord>
 </f:section>
 
 </html>
