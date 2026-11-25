@@ -17,8 +17,12 @@
                 <f:render partial="LinkDot" arguments="{label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:product.all\', arguments: {0: parent.title})}', href: parent.link}" />
             </div>
             <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
-                <f:for each="{products}" as="product">
-                    <li class="flex"><f:render partial="Product/Card" arguments="{product: product}" /></li>
+                <f:comment>One full row per breakpoint: 2 cards at sm, 3 at lg; the single-column mobile list shows all.</f:comment>
+                <f:for each="{products}" as="product" iteration="iteration">
+                    <f:variable name="visibility" value="" />
+                    <f:if condition="{iteration.index} == 2"><f:variable name="visibility" value="sm:hidden lg:flex" /></f:if>
+                    <f:if condition="{iteration.index} > 2"><f:variable name="visibility" value="sm:hidden" /></f:if>
+                    <li class="flex {visibility}"><f:render partial="Product/Card" arguments="{product: product}" /></li>
                 </f:for>
             </ul>
         </div>
