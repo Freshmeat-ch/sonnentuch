@@ -3,5 +3,21 @@ typeName: variabel_productoverview
 group: sonnentuch_overview
 prefixFields: true
 prefixType: full
-# Everything comes from the page tree: the subpages are the groups, their product pages the cards.
-fields: []
+# The groups are pages with product pages below them, their product pages the cards; product pages directly below
+# the source page come first. «current» (also without a value, as before the field existed) uses the page the element is on.
+fields:
+  - identifier: mode
+    type: Select
+    renderType: selectSingle
+    default: current
+    onChange: reload
+    items:
+      - label: 'Subpages of the current page'
+        value: current
+      - label: 'Subpages of the selected page'
+        value: subpages
+      - label: 'Selected pages as groups'
+        value: pages
+  - identifier: pages
+    useExistingField: true
+    displayCond: 'FIELD:variabel_productoverview_mode:!=:current'

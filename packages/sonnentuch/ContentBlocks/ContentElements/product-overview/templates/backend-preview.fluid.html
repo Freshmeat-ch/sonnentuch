@@ -1,5 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
     xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
     xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers"
     data-namespace-typo3-fluid="true"
@@ -8,32 +9,47 @@
 <f:layout name="Preview"/>
 
 <f:section name="Content">
-    <st:productGroups pageUid="{data.pid}" as="groups">
-        <f:if condition="{groups}">
-            <f:then>
-                <f:for each="{groups}" as="group">
-                    <f:if condition="{group.page}">
-                        <p style="margin:24px 0 0; font-size:14px; font-weight:bold;{f:if(condition: group.page.hidden, then: ' opacity:.4;')}">{group.page.title} ({group.products -> f:count()})</p>
-                    </f:if>
-                    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:16px; margin-top:12px;">
-                        <f:for each="{group.products}" as="product">
-                            <f:comment>Hidden products are faded: they are missing in the frontend.</f:comment>
-                            <div style="border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; font-size:13px;{f:if(condition: product.hidden, then: ' opacity:.4;')}">
-                                <f:if condition="{product.image}">
-                                    <f:then><f:image image="{product.image}" width="360c" height="270c" style="display:block; width:100%; height:auto;"/></f:then>
-                                    <f:else><div style="aspect-ratio:4/3; background:#f3f4f6; display:flex; align-items:center; justify-content:center; color:#9ca3af;"><f:translate key="{cb:languagePath()}:preview.no_image"/></div></f:else>
-                                </f:if>
-                                <p style="margin:0; padding:10px 12px; font-weight:bold;">{product.title}</p>
-                            </div>
-                        </f:for>
-                    </div>
-                </f:for>
-            </f:then>
-            <f:else>
-                <p style="margin:0; font-size:12px; color:#6b7280;"><f:translate key="{cb:languagePath()}:preview.empty"/></p>
-            </f:else>
-        </f:if>
-    </st:productGroups>
+    <f:comment>Where the pages come from, so the element is no black box. Without a mode it works like «current».</f:comment>
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="variabel_productoverview_mode,pages" style="display:block; color:#6b7280; font-size:12px;">
+        <f:switch expression="{data.mode}">
+            <f:case value="subpages"><f:translate key="{cb:languagePath()}:preview.subpages" arguments="{0: data.pages.0.title}"/></f:case>
+            <f:case value="pages"><f:translate key="{cb:languagePath()}:preview.pages"/></f:case>
+            <f:defaultCase><f:translate key="{cb:languagePath()}:preview.current"/></f:defaultCase>
+        </f:switch>
+    </be:link.editRecord>
+
+    <f:switch expression="{data.mode}">
+        <f:case value="subpages"><st:productGroups pageUid="{data.pages.0.uid}" as="groups"><f:render section="Groups" arguments="{groups: groups}"/></st:productGroups></f:case>
+        <f:case value="pages"><st:productGroups groupPages="{data.pages}" as="groups"><f:render section="Groups" arguments="{groups: groups}"/></st:productGroups></f:case>
+        <f:defaultCase><st:productGroups pageUid="{data.pid}" as="groups"><f:render section="Groups" arguments="{groups: groups}"/></st:productGroups></f:defaultCase>
+    </f:switch>
+</f:section>
+
+<f:section name="Groups">
+    <f:if condition="{groups}">
+        <f:then>
+            <f:for each="{groups}" as="group">
+                <f:if condition="{group.page}">
+                    <p style="margin:24px 0 0; font-size:14px; font-weight:bold;{f:if(condition: group.page.hidden, then: ' opacity:.4;')}">{group.page.title} ({group.products -> f:count()})</p>
+                </f:if>
+                <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:16px; margin-top:12px;">
+                    <f:for each="{group.products}" as="product">
+                        <f:comment>Hidden products are faded: they are missing in the frontend.</f:comment>
+                        <div style="border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; font-size:13px;{f:if(condition: product.hidden, then: ' opacity:.4;')}">
+                            <f:if condition="{product.image}">
+                                <f:then><f:image image="{product.image}" width="360c" height="270c" style="display:block; width:100%; height:auto;"/></f:then>
+                                <f:else><div style="aspect-ratio:4/3; background:#f3f4f6; display:flex; align-items:center; justify-content:center; color:#9ca3af;"><f:translate key="{cb:languagePath()}:preview.no_image"/></div></f:else>
+                            </f:if>
+                            <p style="margin:0; padding:10px 12px; font-weight:bold;">{product.title}</p>
+                        </div>
+                    </f:for>
+                </div>
+            </f:for>
+        </f:then>
+        <f:else>
+            <p style="margin:12px 0 0; font-size:12px; color:#6b7280;"><f:translate key="{cb:languagePath()}:preview.empty"/></p>
+        </f:else>
+    </f:if>
 </f:section>
 
 </html>

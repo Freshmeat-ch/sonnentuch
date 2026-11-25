@@ -8,11 +8,38 @@
       <trans-unit id="description">
         <source>Jump navigation and product groups from the subpages (category pages)</source>
       </trans-unit>
-      <trans-unit id="preview.empty">
-        <source>No subpages with product pages. The groups are the subpages of this page, their text is the field «Abstract».</source>
-      </trans-unit>
       <trans-unit id="preview.no_image">
         <source>No image</source>
+      </trans-unit>
+      <trans-unit id="mode.label">
+        <source>Show</source>
+      </trans-unit>
+      <trans-unit id="mode.items.current.label">
+        <source>Subpages of the current page</source>
+      </trans-unit>
+      <trans-unit id="mode.items.subpages.label">
+        <source>Subpages of the selected page</source>
+      </trans-unit>
+      <trans-unit id="mode.items.pages.label">
+        <source>Selected pages as groups</source>
+      </trans-unit>
+      <trans-unit id="pages.label">
+        <source>Pages</source>
+      </trans-unit>
+      <trans-unit id="pages.description">
+        <source>Subpages: the page whose subpages are shown. Selected pages: the groups, each with its product pages.</source>
+      </trans-unit>
+      <trans-unit id="preview.current">
+        <source>Subpages of this page</source>
+      </trans-unit>
+      <trans-unit id="preview.subpages">
+        <source>Subpages of «%s»</source>
+      </trans-unit>
+      <trans-unit id="preview.pages">
+        <source>Selected pages</source>
+      </trans-unit>
+      <trans-unit id="preview.empty">
+        <source>No product pages found. Groups are pages with product pages below them, their text is the field «Abstract».</source>
       </trans-unit>
     </body>
   </file>

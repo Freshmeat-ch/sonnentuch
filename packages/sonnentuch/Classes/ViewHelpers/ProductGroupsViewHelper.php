@@ -15,9 +15,11 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  * Groups and product pages below a category page, for the backend preview of the product overview.
  * The frontend gets them from TypoScript menus, which do not run in the backend; keep both filters in sync.
  * Product pages directly below the page come first as a group without page (no title, like in the frontend).
+ * With groupPages, those pages are the groups and there are no direct products (mode «Selected pages as groups»).
  * Hidden pages are included and flagged, so editors see what is missing in the frontend.
  *
  * <st:productGroups pageUid="{data.pid}" as="groups">…</st:productGroups>
+ * <st:productGroups groupPages="{data.pages}" as="groups">…</st:productGroups>
  */
 #[Autoconfigure(public: true)]
 final class ProductGroupsViewHelper extends AbstractViewHelper
@@ -36,19 +38,29 @@ final class ProductGroupsViewHelper extends AbstractViewHelper
 
     public function initializeArguments(): void
     {
-        $this->registerArgument('pageUid', 'int', 'Category page whose subpages are the groups', true);
+        $this->registerArgument('pageUid', 'int', 'Page whose subpages are the groups', false, 0);
+        $this->registerArgument('groupPages', 'iterable', 'Selected pages (records) that are the groups themselves', false, null);
         $this->registerArgument('as', 'string', 'Variable name for the groups', false, 'groups');
     }
 
     public function render(): string
     {
         $groups = [];
-        $pageUid = (int)$this->arguments['pageUid'];
-        $directProducts = $this->fetchProducts($pageUid);
-        if ($directProducts !== []) {
-            $groups[] = ['page' => null, 'products' => $directProducts];
+        if ($this->arguments['groupPages'] !== null) {
+            $uids = [];
+            foreach ($this->arguments['groupPages'] as $page) {
+                $uids[] = $page->getUid();
+            }
+            $groupPages = $this->fetchPagesByUid($uids);
+        } else {
+            $pageUid = (int)$this->arguments['pageUid'];
+            $directProducts = $this->fetchProducts($pageUid);
+            if ($directProducts !== []) {
+                $groups[] = ['page' => null, 'products' => $directProducts];
+            }
+            $groupPages = $this->fetchPages($pageUid, false);
         }
-        foreach ($this->fetchPages($pageUid, false) as $group) {
+        foreach ($groupPages as $group) {
             $products = $this->fetchProducts((int)$group['uid']);
             if ($products !== []) {
                 $groups[] = ['page' => $group, 'products' => $products];
@@ -60,6 +72,23 @@ final class ProductGroupsViewHelper extends AbstractViewHelper
         $content = (string)$this->renderChildren();
         $variables->remove($this->arguments['as']);
         return $content;
+    }
+
+    /**
+     * @param list<int> $uids
+     * @return list<array<string, mixed>> in the order of $uids, like the selection in the element
+     */
+    private function fetchPagesByUid(array $uids): array
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('pages');
+        $queryBuilder->getRestrictions()->removeAll()->add(new DeletedRestriction());
+        $rows = $queryBuilder
+            ->select('uid', 'title', 'hidden')
+            ->from('pages')
+            ->where($queryBuilder->expr()->in('uid', $queryBuilder->createNamedParameter($uids, Connection::PARAM_INT_ARRAY)))
+            ->executeQuery()
+            ->fetchAllAssociativeIndexed();
+        return array_values(array_filter(array_map(static fn(int $uid): ?array => isset($rows[$uid]) ? ['uid' => $uid] + $rows[$uid] : null, $uids)));
     }
 
     /**

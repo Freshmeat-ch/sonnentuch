@@ -79,13 +79,20 @@ tt_content {
     dealerSearchPage = {$sonnentuch.pages.dealerSearch}
   }
 
-  # The subpages of the category page are the groups, their product pages the cards (same filter as «Weitere …»).
+  # Groups with their product pages (same filter as «Weitere …»): the subpages of the current page (also without a
+  # mode, as before the field existed), of the selected page («subpages») or the selected pages themselves («pages»).
   variabel_productoverview.dataProcessing {
     20 = menu
     20 {
       special = directory
       special.value.field = pid
       as = groups
+      # isInList is the single value that has to be in the list «value».
+      if {
+        value = subpages,pages
+        isInList.field = variabel_productoverview_mode
+        negate = 1
+      }
 
       dataProcessing.10 = menu
       dataProcessing.10 {
@@ -102,9 +109,37 @@ tt_content {
       }
     }
 
-    # Product pages directly below the page (e.g. on Fassadenmarkisen), with the same filter as in the groups.
-    30 < tt_content.variabel_productoverview.dataProcessing.20.dataProcessing.10
-    30.special.value.field = pid
+    21 < .20
+    21 {
+      special.value.field = pages
+      if {
+        value = subpages
+        negate = 0
+      }
+    }
+
+    22 < .20
+    22 {
+      special = list
+      special.value.field = pages
+      if {
+        value = pages
+        negate = 0
+      }
+    }
+
+    # Product pages directly below the source page (e.g. on Fassadenmarkisen); none for selected groups.
+    30 < .20.dataProcessing.10
+    30 {
+      special.value.field = pid
+      if < tt_content.variabel_productoverview.dataProcessing.20.if
+    }
+
+    31 < .30
+    31 {
+      special.value.field = pages
+      if < tt_content.variabel_productoverview.dataProcessing.21.if
+    }
   }
 
   # Both category elements show the selected pages in their order, the subpages of the selected page («subpages»)
