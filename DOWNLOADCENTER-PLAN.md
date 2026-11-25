@@ -208,8 +208,8 @@ Filter `pdf`, Block «Technische Zeichnungen» = Zeichnungsordner im Modus `draw
 
 Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP). Geschützt wird über den Webserver:
 
-- **Direktaufrufe in `fileadmin/downloads/` sperren, ausser Web-Bilder** (versioniert; für den Live-Server prüfen,
-  dass Apache `.htaccess` auswertet – bei nginx `location`-Regeln). Die Dateiliste im Backend funktioniert weiter, sie liest über PHP.
+- **Direktaufrufe in `fileadmin/downloads/` sperren, ausser Web-Bilder** (versioniert; der Live-Server läuft mit
+  Apache, beim Deployment prüfen, dass `AllowOverride` die Regeln zulässt). Die Dateiliste im Backend funktioniert weiter, sie liest über PHP.
   - `public/fileadmin/downloads/.htaccess`: alles gesperrt ausser `jpg|jpeg|png|gif|webp|svg` (gross/klein egal).
     Grund: Galerie- und Kopfbilder in Inhalten zeigen direkt auf diese Dateien (2.8), ebenso die PNG-Vorschauen
     der Zeichnungen. `tif`/`eps` sind keine Web-Bilder und bleiben gesperrt.
@@ -235,7 +235,9 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
   (oder 0), Seite. **Alle** Downloads, öffentliche und geschützte (Entscheidung 5.4).
 - Keine IP-Adresse.
 - Auswertung: CSV-Export per Konsolenbefehl (`sonnentuch:downloads:export --from --to`), optional später ein Backend-Modul.
-- Alte Zeilen per Scheduler-Task löschen (Aufbewahrungsdauer klären).
+- **Aufbewahrung 1 Jahr**, gelöst über den Core-Scheduler-Task «Tabellen-Müllabfuhr» (Table garbage collection):
+  Tabelle in `ext_localconf.php` mit `dateField: crdate` und `expirePeriod: 365` registrieren. Die Tage lassen
+  sich im Scheduler-Backend am Task ändern, eigener Code ist nicht nötig. Task täglich.
 - Die alten CSVs (2016–2026) werden nicht übernommen, sondern dem Kunden übergeben/archiviert.
 
 ### 4.4 Technische Zeichnungen und 3D
@@ -266,7 +268,7 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
 | 5.5 | Upload-Weg | **SFTP und Backend** → Indexierungs-Task (4.5). |
 | 5.6 | Ordnerstruktur | **1:1 aus `sonnentuch-old-2`** (= Live), ohne Systemdateien, `STATISTIKEN` und `7_EXTRANET`. `4_GALERIEN` und `6_KUNDENDOKUMENTE` werden noch verwendet (2.4, 2.8). |
 | 5.7 | 3D-HTML | **Übernehmen**, in einer Lightbox, ausgeliefert über die Route (4.4). |
-| 5.8 | Login | **Eigene Seite mit Core-`felogin` inkl. «Passwort vergessen»**, `/login` als URL/Redirect. `/extern` (Fachhändlersuche) wird **separat** geklärt. |
+| 5.8 | Login | **Eigene Seite mit Core-`felogin` inkl. «Passwort vergessen»**, `/login` als URL/Redirect. `/extern` (Fachhändlersuche) wird **später separat umgebaut**, nicht Teil dieses Plans. |
 | 5.9 | 46 Klartext-Passwörter | **Beim Import mit argon2 hashen.** phpass-Hashes (12) auf v14-Unterstützung prüfen; falls nicht unterstützt, lassen sie sich nicht umrechnen → diese User setzen ihr Passwort per «Passwort vergessen» neu. |
 
 ## 6. Umsetzung
@@ -282,7 +284,7 @@ Schritte jeweils einzeln committen. «Fertig» heisst: die Prüfung in der Spalt
 | 5 | 3D-Viewer in Lightbox über die Route mit eigener CSP | Rocca 400 3D lädt und lässt sich drehen; Direktaufruf der HTML → 403; Platzhalter-`index.html` erscheinen nicht |
 | 6 | `felogin` installieren, Login-Seite mit «Passwort vergessen», FE-User/-Gruppen aus `legacy` importieren (Klartext-Passwörter hashen) | Login mit einem argon2-, einem pbkdf2- und einem vormals Klartext-User klappt; «Passwort vergessen» schickt Mail (Mailpit) |
 | 7 | Login-Prüfung in der Route für `3_DOWNLOADCENTER`, Downloadcenter-Seite mit Element | Ohne Login: Datei-URL → Login-Seite, Liste nicht sichtbar; mit Login: Liste und Download |
-| 8 | Statistik-Tabelle, Schreiben in der Route, Export-Befehl, Aufräum-Task | Je ein öffentlicher und ein geschützter Download erzeugen eine Zeile mit richtiger User-UID; Export enthält beide |
+| 8 | Statistik-Tabelle, Schreiben in der Route, Export-Befehl, Tabelle für die Core-Müllabfuhr registrieren (365 Tage) und Task anlegen | Je ein öffentlicher und ein geschützter Download erzeugen eine Zeile mit richtiger User-UID; Export enthält beide; eine Zeile mit `crdate` vor 366 Tagen ist nach einem Task-Lauf weg, eine von gestern nicht |
 | 9 | Indexierungs-Task + Cache-Lebensdauer | Datei per SFTP (bzw. `cp` im Container) ablegen → erscheint nach Task-Lauf ohne Cache leeren |
 | 10 | Inhalte anlegen: Produktseiten (Downloads, Zeichnungen, Ausschreibungstext), Firmenseiten, Downloadcenter, Ausschreibungstexte – per Import aus `legacy` (Seitenmapping aus `sonnentuch:legacy:analyze`) oder von Hand | Für jede der 81 sichtbaren Plugin-Zeilen (Anhang) gibt es ein Gegenstück oder eine bewusste Streichung (Liste) |
 | 11 | Redirects: alte Datei-URLs `/fileadmin/downloads/…` → Route (Middleware kann Pfad → UID auflösen), die vier Kurz-URLs (4.2) → Route, `/login` → Downloadcenter-Seite. Die `…R.pdf`-Regel wird nicht übernommen. | Stichprobe der meistgeladenen Dateien aus der Statistik 2025; `/transportschaden.zip` lädt |
@@ -296,9 +298,11 @@ TYPO3-Upgrade-Wizard ist deshalb nicht nötig; die Übernahme aus `legacy` (Schr
 | # | Punkt |
 |---|---|
 | 7.1 | ~~Bilder aus `downloads/` in Inhalten~~ – geklärt: nicht kopieren, Web-Bilder bleiben ausserhalb von `3_DOWNLOADCENTER` direkt abrufbar (5.1). |
-| 7.2 | Läuft auf dem neuen Live-Server Apache mit `.htaccess`, oder nginx (dann braucht es eine Regel in der Server-Konfiguration)? |
-| 7.3 | Bereich `/extern` (Fachhändlersuche) separat klären. |
-| 7.4 | Wie lange sollen die Zeilen der Download-Statistik aufbewahrt werden? |
+| 7.2 | ~~Webserver~~ – geklärt: Apache, `.htaccess` (4.2). |
+| 7.3 | ~~`/extern`~~ – geklärt: Fachhändlersuche wird später separat umgebaut. |
+| 7.4 | ~~Aufbewahrung Statistik~~ – geklärt: 1 Jahr, im Scheduler-Task einstellbar (4.3). |
+
+Keine offenen Punkte mehr.
 
 ## Anhang: Abfrage Plugin-Einsätze
 
