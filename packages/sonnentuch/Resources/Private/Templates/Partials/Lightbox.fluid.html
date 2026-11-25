@@ -1,13 +1,14 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
-    Lightbox for the gallery element (lightbox.js fills in image, caption and counter). Not in Figma.
+    Lightbox for the gallery element and the product/news gallery (lightbox.js fills in image, caption and counter). Not in Figma.
     Native &lt;dialog&gt;: focus trap, Esc and the inert page come from the browser; the close button works without JS.
 </f:comment>
 <dialog id="lightbox" class="lightbox dialog-rise m-0 size-full max-h-none max-w-none bg-transparent text-inverse" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:lightbox.label')}">
     <div class="flex size-full flex-col">
         <div class="flex items-center justify-between gap-4 px-header-gutter py-4">
             <p class="text-label-s uppercase" data-lightbox-counter></p>
-            <form method="dialog">
+            <f:comment>ml-auto: the counter is hidden for a single image, the button stays on the right anyway.</f:comment>
+            <form class="ml-auto" method="dialog">
                 <button class="grid size-11 place-items-center rounded-full bg-white text-primary transition-colors hover:bg-yellow focus-visible:bg-yellow" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:lightbox.close')}">
                     <f:render partial="Icon/Close" />
                 </button>
