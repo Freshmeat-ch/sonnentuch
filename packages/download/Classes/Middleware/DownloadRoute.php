@@ -25,6 +25,16 @@ final readonly class DownloadRoute implements MiddlewareInterface
     private const PATH_PATTERN = '#^/download/(\d+)(?:/[^/]*)?$#';
     private const STORAGE_UID = 1;
     private const FOLDER = '/downloads/';
+    /**
+     * 3D views are eDrawings exports: one HTML file with inline scripts, workers and data URIs, opened
+     * in an iframe. The sandbox gives them an origin of their own, so even opened directly they cannot
+     * reach the site (cookies, other pages); nothing may load from outside the file.
+     */
+    private const VIEWER_EXTENSION = 'html';
+    private const VIEWER_POLICY = "sandbox allow-scripts; default-src 'none'; "
+        . "script-src 'unsafe-inline' 'unsafe-eval' blob: data:; worker-src blob: data:; "
+        . "style-src 'unsafe-inline'; img-src blob: data:; font-src data:; media-src blob: data:; "
+        . "connect-src blob: data:; frame-ancestors 'self'";
 
     public function __construct(
         private ResourceFactory $resourceFactory,
@@ -54,6 +64,10 @@ final readonly class DownloadRoute implements MiddlewareInterface
             return $this->errorController->pageNotFoundAction($request, 'Download not found');
         }
 
+        if (strtolower($file->getExtension()) === self::VIEWER_EXTENSION) {
+            return $file->getStorage()->streamFile($file, false)
+                ->withHeader('Content-Security-Policy', self::VIEWER_POLICY);
+        }
         return $file->getStorage()->streamFile($file, true);
     }
 

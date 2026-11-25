@@ -265,6 +265,7 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
   - Öffnen in einer **Lightbox mit iframe**, statt im neuen Tab.
   - Ausgeliefert über die Download-Route mit `Content-Disposition: inline`, eigener, gelockerter CSP nur für
     diese Antwort (Inline-Skripte des Viewers) und `sandbox="allow-scripts"` am iframe, damit der Viewer nicht auf die Seite zugreift.
+    Die CSP enthält selbst `sandbox allow-scripts`, so bleibt der Viewer auch beim direkten Öffnen der Route abgeschottet.
   - Das `… 3d.png` ist die Vorschau des 3D-Eintrags.
   - Leere Platzhalter (`5_DRAWS/Lerotec/index.html`, `5_DRAWS/Fara/index.html`) nicht anzeigen.
 

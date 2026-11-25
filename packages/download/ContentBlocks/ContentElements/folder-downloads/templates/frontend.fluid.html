@@ -59,7 +59,8 @@
 
 <f:section name="Drawings">
     <f:comment>Not in Figma, derived from the file rows. The preview opens in the lightbox (lightbox.js), the arrows
-        step through the drawings of this folder; without JS the link leads to the large image.</f:comment>
+        step through the drawings of this folder; without JS the link leads to the large image. The 3D view opens
+        in the lightbox too, without JS on its own.</f:comment>
     <ul data-lightbox-group>
         <f:for each="{drawings}" as="drawing">
             <li class="flex items-start gap-4 border-b border-line px-4 py-4 last:border-b-0 sm:gap-6">
@@ -73,9 +74,18 @@
                     <ul class="flex flex-wrap gap-2">
                         <f:for each="{drawing.formats}" as="file" key="label">
                             <li>
-                                <a class="btn btn-secondary" href="{dl:downloadUri(file: file)}" download>
-                                    <span class="sr-only">{drawing.title}, </span>{label}
-                                </a>
+                                <f:if condition="{label} == '3d'">
+                                    <f:then>
+                                        <a class="btn btn-secondary" href="{dl:downloadUri(file: file)}" aria-haspopup="dialog" data-lightbox="iframe" data-caption="{drawing.title}">
+                                            <span class="sr-only">{drawing.title}, </span>{label}
+                                        </a>
+                                    </f:then>
+                                    <f:else>
+                                        <a class="btn btn-secondary" href="{dl:downloadUri(file: file)}" download>
+                                            <span class="sr-only">{drawing.title}, </span>{label}
+                                        </a>
+                                    </f:else>
+                                </f:if>
                             </li>
                         </f:for>
                     </ul>

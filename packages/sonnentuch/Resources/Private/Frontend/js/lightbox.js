@@ -1,5 +1,6 @@
 // Links with data-lightbox open their image in the lightbox dialog; the other links of the same
 // data-lightbox-group are reachable with the arrows, ←/→ and swiping. Without JS the link leads to the image.
+// data-lightbox="iframe" opens the linked page on its own instead (3D views of the technical drawings).
 
 const SWIPE_DISTANCE = 40;
 
@@ -9,6 +10,7 @@ export function initLightbox() {
 
   const stage = dialog.querySelector('[data-lightbox-stage]');
   const image = dialog.querySelector('[data-lightbox-image]');
+  const frame = dialog.querySelector('[data-lightbox-frame]');
   const caption = dialog.querySelector('[data-lightbox-caption]');
   const counter = dialog.querySelector('[data-lightbox-counter]');
   const prev = dialog.querySelector('[data-lightbox-prev]');
@@ -19,7 +21,17 @@ export function initLightbox() {
   const show = (target) => {
     index = (target + links.length) % links.length;
     const link = links[index];
-    image.src = link.href;
+    const framed = link.dataset.lightbox === 'iframe';
+    image.hidden = framed;
+    frame.hidden = !framed;
+    if (framed) {
+      frame.src = link.href;
+      frame.title = link.dataset.caption ?? '';
+      image.src = 'data:,';
+    } else {
+      frame.src = 'about:blank';
+      image.src = link.href;
+    }
     image.alt = link.querySelector('img')?.alt ?? '';
     caption.textContent = link.dataset.caption ?? '';
     counter.textContent = `${index + 1} / ${links.length}`;
@@ -36,7 +48,9 @@ export function initLightbox() {
     const group = link.closest('[data-lightbox-group]');
     // The product/news gallery copies its slides for the endless carousel; each image counts once.
     const unique = new Map();
-    (group ? [...group.querySelectorAll('a[data-lightbox]')] : [link]).forEach((item) => {
+    const framed = link.dataset.lightbox === 'iframe';
+    const items = group && !framed ? group.querySelectorAll('a[data-lightbox]:not([data-lightbox="iframe"])') : [link];
+    [...items].forEach((item) => {
       if (!unique.has(item.href)) unique.set(item.href, item);
     });
     links = [...unique.values()];
@@ -71,8 +85,9 @@ export function initLightbox() {
     if (event.target === stage && !swiped) dialog.close();
   });
 
-  // Free the large image once closed, so it does not keep loading or flash up on the next opening.
+  // Free the large image or page once closed, so it does not keep loading or flash up on the next opening.
   dialog.addEventListener('close', () => {
     image.src = 'data:,';
+    frame.src = 'about:blank';
   });
 }

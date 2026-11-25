@@ -1,6 +1,7 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
-    Lightbox for the gallery element and the product/news gallery (lightbox.js fills in image, caption and counter). Not in Figma.
+    Lightbox for the gallery element and the product/news gallery (lightbox.js fills in image, caption and counter),
+    and for the 3D views of the technical drawings (iframe). Not in Figma.
     Native &lt;dialog&gt;: focus trap, Esc and the inert page come from the browser; the close button works without JS.
 </f:comment>
 <dialog id="lightbox" class="lightbox dialog-rise m-0 size-full max-h-none max-w-none bg-transparent text-inverse" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:lightbox.label')}">
@@ -18,6 +19,8 @@
         <figure class="flex min-h-0 flex-1 flex-col items-center gap-4 px-header-gutter pb-6">
             <div class="relative flex min-h-0 w-full flex-1 touch-pan-y items-center justify-center" data-lightbox-stage>
                 <img class="max-h-full max-w-full object-contain" src="data:," alt="" data-lightbox-image>
+                <f:comment>sandbox: the viewer runs without access to the page; the route sends the same as CSP.</f:comment>
+                <iframe class="size-full bg-white" src="about:blank" title="" sandbox="allow-scripts" hidden data-lightbox-frame></iframe>
                 <button class="gallery-arrow left-0" type="button" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:lightbox.previous')}" data-lightbox-prev>
                     <svg class="h-3 w-1.5" viewBox="0 0 6 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5.5 0.5L0.5 6l5 5.5"/></svg>
                 </button>
