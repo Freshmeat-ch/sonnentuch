@@ -5,8 +5,8 @@
 >
 <f:comment>Folder downloads: layout and rows as in «Downloads» (Figma «Downloads»). Files of the folder itself
     come first as a plain list, each subfolder is an accordion entry, nested as deep as the folders go.
-    The first top entry starts open.</f:comment>
-<dl:folderDownloads folder="{data.folder}" fileTypes="{data.file_types}" as="tree">
+    The first top entry starts open. Technical drawings show one entry per drawing instead of a file row.</f:comment>
+<dl:folderDownloads folder="{data.folder}" fileTypes="{data.file_types}" drawings="{data.display} == 'drawings'" as="tree">
     <f:if condition="{tree}">
         <section class="py-section" aria-labelledby="c{data.uid}-title">
             <div class="container-page flex flex-col gap-8 lg:flex-row lg:gap-12 xl:gap-20">
@@ -33,6 +33,9 @@
             </f:for>
         </ul>
     </f:if>
+    <f:if condition="{node.drawings}">
+        <f:render section="Drawings" arguments="{drawings: node.drawings}"/>
+    </f:if>
     <f:for each="{node.folders}" as="folder" iteration="iteration">
         <f:comment>Open: grey head (Figma #CECDCA, here the line grey). Entries of one level share a name,
             so only one of them is open at a time.</f:comment>
@@ -52,5 +55,33 @@
             </div>
         </details>
     </f:for>
+</f:section>
+
+<f:section name="Drawings">
+    <f:comment>Not in Figma, derived from the file rows. The preview opens in the lightbox (lightbox.js), the arrows
+        step through the drawings of this folder; without JS the link leads to the large image.</f:comment>
+    <ul data-lightbox-group>
+        <f:for each="{drawings}" as="drawing">
+            <li class="flex items-start gap-4 border-b border-line px-4 py-4 last:border-b-0 sm:gap-6">
+                <f:if condition="{drawing.preview}">
+                    <a class="group block w-28 shrink-0 overflow-hidden border border-line bg-white outline-offset-2 outline-charcoal focus-visible:outline-2 sm:w-40" href="{f:uri.image(image: drawing.preview, maxWidth: 1920, maxHeight: 1920)}" aria-haspopup="dialog" data-lightbox data-caption="{drawing.title}">
+                        <f:image image="{drawing.preview}" maxWidth="320" maxHeight="240" alt="{drawing.title}" loading="lazy" class="aspect-4/3 w-full object-contain transition-transform duration-500 ease-out group-hover:scale-110 group-focus-visible:scale-110"/>
+                    </a>
+                </f:if>
+                <div class="flex min-w-0 flex-col gap-3">
+                    <p class="text-body-s font-bold">{drawing.title}</p>
+                    <ul class="flex flex-wrap gap-2">
+                        <f:for each="{drawing.formats}" as="file" key="label">
+                            <li>
+                                <a class="btn btn-secondary" href="{dl:downloadUri(file: file)}" download>
+                                    <span class="sr-only">{drawing.title}, </span>{label}
+                                </a>
+                            </li>
+                        </f:for>
+                    </ul>
+                </div>
+            </li>
+        </f:for>
+    </ul>
 </f:section>
 </html>

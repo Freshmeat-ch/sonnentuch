@@ -10,7 +10,10 @@
     <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
         <p style="margin:0; font-size:12px;">
             <f:if condition="{data.folder}" then="{data.folder.identifier}" else="–"/>
-            ({f:if(condition: data.file_types, then: data.file_types, else: 'alle Dateien')})
+            <f:if condition="{data.display} == 'drawings'">
+                <f:then>(technische Zeichnungen)</f:then>
+                <f:else>({f:if(condition: data.file_types, then: data.file_types, else: 'alle Dateien')})</f:else>
+            </f:if>
         </p>
     </be:link.editRecord>
 </f:section>

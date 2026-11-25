@@ -20,6 +20,18 @@
       <trans-unit id="folder.description">
         <source>New, renamed or deleted files in the folder appear automatically. A leading number or capital with «_» (07_, A_) only sorts and is not shown.</source>
       </trans-unit>
+      <trans-unit id="display.label">
+        <source>Display</source>
+      </trans-unit>
+      <trans-unit id="display.description">
+        <source>Technical drawings: files with the same name (PDF, DWG, DXF, PNG preview, 3D view) form one drawing.</source>
+      </trans-unit>
+      <trans-unit id="display.items.list.label">
+        <source>File list</source>
+      </trans-unit>
+      <trans-unit id="display.items.drawings.label">
+        <source>Technical drawings</source>
+      </trans-unit>
       <trans-unit id="file_types.label">
         <source>File types</source>
       </trans-unit>

@@ -4,7 +4,8 @@ group: sonnentuch_product
 prefixFields: true
 prefixType: full
 # Shows a folder of fileadmin/downloads/ as it is: editors add, rename and sort files there
-# (also by SFTP), the element follows. Subfolders become accordion entries.
+# (also by SFTP), the element follows. Subfolders become accordion entries. «drawings» groups the
+# files of a drawing (same name, different formats) into one entry with preview, as in 5_DRAWS.
 fields:
   - identifier: header
     useExistingField: true
@@ -19,7 +20,18 @@ fields:
     maxitems: 1
     elementBrowserEntryPoints:
       _default: '1:/downloads/'
+  - identifier: display
+    type: Select
+    renderType: selectSingle
+    default: list
+    onChange: reload
+    items:
+      - label: 'File list'
+        value: list
+      - label: 'Technical drawings'
+        value: drawings
   - identifier: file_types
     type: Text
     default: pdf
     size: 20
+    displayCond: 'FIELD:variabel_folderdownloads_display:=:list'

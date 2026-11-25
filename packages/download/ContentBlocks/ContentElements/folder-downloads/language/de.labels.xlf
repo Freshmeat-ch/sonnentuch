@@ -26,6 +26,22 @@
         <source>New, renamed or deleted files in the folder appear automatically. A leading number or capital with «_» (07_, A_) only sorts and is not shown.</source>
         <target>Neue, umbenannte oder gelöschte Dateien im Ordner erscheinen automatisch. Eine Zahl oder ein Grossbuchstabe mit «_» am Anfang (07_, A_) sortiert nur und wird nicht angezeigt.</target>
       </trans-unit>
+      <trans-unit id="display.label">
+        <source>Display</source>
+        <target>Darstellung</target>
+      </trans-unit>
+      <trans-unit id="display.description">
+        <source>Technical drawings: files with the same name (PDF, DWG, DXF, PNG preview, 3D view) form one drawing.</source>
+        <target>Technische Zeichnungen: Dateien mit gleichem Namen (PDF, DWG, DXF, PNG-Vorschau, 3D-Ansicht) bilden eine Zeichnung.</target>
+      </trans-unit>
+      <trans-unit id="display.items.list.label">
+        <source>File list</source>
+        <target>Dateiliste</target>
+      </trans-unit>
+      <trans-unit id="display.items.drawings.label">
+        <source>Technical drawings</source>
+        <target>Technische Zeichnungen</target>
+      </trans-unit>
       <trans-unit id="file_types.label">
         <source>File types</source>
         <target>Dateitypen</target>

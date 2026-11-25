@@ -189,7 +189,7 @@ Namespace `Variabel\Download`): Route, ViewHelper, Namensregel und die Content B
 
 - Feld **Ordner** (`type: Folder`, ein Ordner) statt «irgendeine Datei».
 - Feld **Darstellung** (Select): `list` (Dateiliste, Unterordner als Akkordeon) / `drawings` (technische
-  Zeichnungen, 4.4). Ersetzt die Pfad-Magie. Kommt erst mit Schritt 4, solange es nur `list` gibt, fehlt das Feld.
+  Zeichnungen, 4.4). Ersetzt die Pfad-Magie. Bei `drawings` ist das Feld Dateitypen ausgeblendet.
 - Feld **Dateitypen** (Text, Default `pdf`): Filter für die gemischten Produktordner. Leer = alle Dateien.
 - Rendering serverseitig über FAL (`Folder::getSubfolders()` / `getFiles()`), Unterordner rekursiv.
   Gecacht mit kurzer Lebensdauer, damit per SFTP hochgeladene Dateien nach der Indexierung (4.5) erscheinen.
@@ -254,6 +254,13 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
 - Modus `drawings`: Gruppierung nach Basisname (`Z 9201-00046_Lero IV.{pdf,dwg,dxf,png}`), PNG als Vorschau
   (Klick → Lightbox), Buttons für die vorhandenen Formate. Unterordner (Lero I–IV) als Akkordeon.
   Gestaltung leite ich aus dem bestehenden Downloads-Akkordeon ab (5.3).
+  - Regeln wie live: nur Dateien mit `_` gehören zu einer Zeichnung (blendet die `index.html`-Platzhalter aus),
+    Titel = Teil nach dem ersten `_`, Ordnertitel = Teil vor dem ersten `_`, sortiert nach dem angezeigten Namen.
+  - Gegen das alte Skript über alle 25 Ordner in `5_DRAWS` geprüft. Bewusste Abweichungen: Endungen in
+    Grossbuchstaben (`.DWG`, `.DXF`, `.PDF`, 10 Dateien) bekommen ihren Button, live fehlte er; `… 3D.html` heisst
+    wie `… 3d.html` mit «3D» im Titel (Kettzug), live wurde das «3D» abgeschnitten.
+  - `WKS_10.1603/Z 9201-00025-Wandklappschirm.*` hat kein `_` und fehlt deshalb, wie live. Umbenennen in
+    `Z 9201-00025_Wandklappschirm.*` zeigt die Zeichnung.
 - **3D-Ansichten** (`… 3d.html`, eDrawings-Export, eigenständige HTML-Dateien bis 53 MB mit Inline-Skripten):
   - Öffnen in einer **Lightbox mit iframe**, statt im neuen Tab.
   - Ausgeliefert über die Download-Route mit `Content-Disposition: inline`, eigener, gelockerter CSP nur für
