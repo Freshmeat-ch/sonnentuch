@@ -62,6 +62,21 @@
       <trans-unit id="tt_content.header_layout.h3">
         <source>H3</source>
       </trans-unit>
+      <trans-unit id="tt_content.CType.group.header">
+        <source>Page header</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.group.text">
+        <source>Text &amp; media</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.group.teaser">
+        <source>Teasers &amp; bands</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.group.overview">
+        <source>Overviews</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.group.product">
+        <source>Product page</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

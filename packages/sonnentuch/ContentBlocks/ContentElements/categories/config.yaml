@@ -1,6 +1,6 @@
 name: variabel/categories
 typeName: variabel_categories
-group: default
+group: sonnentuch_overview
 prefixFields: true
 prefixType: full
 fields:

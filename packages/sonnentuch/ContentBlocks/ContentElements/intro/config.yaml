@@ -1,6 +1,6 @@
 name: variabel/intro
 typeName: variabel_intro
-group: default
+group: sonnentuch_text
 prefixFields: true
 prefixType: full
 fields:

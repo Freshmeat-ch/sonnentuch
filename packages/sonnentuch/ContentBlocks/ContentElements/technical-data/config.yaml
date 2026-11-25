@@ -1,6 +1,6 @@
 name: variabel/technical-data
 typeName: variabel_technicaldata
-group: default
+group: sonnentuch_product
 prefixFields: true
 prefixType: full
 fields:

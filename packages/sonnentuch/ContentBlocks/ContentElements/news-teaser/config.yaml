@@ -1,6 +1,6 @@
 name: variabel/news-teaser
 typeName: variabel_newsteaser
-group: default
+group: sonnentuch_overview
 prefixFields: true
 prefixType: full
 fields:

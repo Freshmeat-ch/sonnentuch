@@ -1,6 +1,6 @@
 name: variabel/downloads
 typeName: variabel_downloads
-group: default
+group: sonnentuch_product
 prefixFields: true
 prefixType: full
 fields:

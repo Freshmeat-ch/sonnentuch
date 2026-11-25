@@ -1,6 +1,6 @@
 name: variabel/product-fabrics
 typeName: variabel_productfabrics
-group: default
+group: sonnentuch_product
 prefixFields: true
 prefixType: full
 fields:

@@ -1,6 +1,6 @@
 name: variabel/text-image
 typeName: variabel_textimage
-group: default
+group: sonnentuch_text
 prefixFields: true
 prefixType: full
 fields:

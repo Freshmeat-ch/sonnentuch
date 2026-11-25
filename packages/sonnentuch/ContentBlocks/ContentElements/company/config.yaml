@@ -1,6 +1,6 @@
 name: variabel/company
 typeName: variabel_company
-group: default
+group: sonnentuch_teaser
 prefixFields: true
 prefixType: full
 fields:
