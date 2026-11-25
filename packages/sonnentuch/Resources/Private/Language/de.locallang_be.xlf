@@ -18,6 +18,10 @@
         <source>Product</source>
         <target>Produkt</target>
       </trans-unit>
+      <trans-unit id="preview.breadcrumb">
+        <source>Breadcrumb</source>
+        <target>Breadcrumb</target>
+      </trans-unit>
       <trans-unit id="backendLayout.column.main">
         <source>Content</source>
         <target>Inhalt</target>

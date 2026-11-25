@@ -4,6 +4,11 @@
     data-namespace-typo3-fluid="true"
 >
 
+<f:comment>The breadcrumb is not visible in the content columns, so editors would otherwise only notice it in the frontend.</f:comment>
+<f:if condition="{data.breadcrumb}">
+    <f:render partial="Backend/BreadcrumbPill" arguments="{title: data.title, editUid: data.uid}" />
+</f:if>
+
 <f:if condition="{data.media}">
     <be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="media">
         <f:image image="{data.media.0}" width="200c" height="200c" style="display:block; margin-bottom:1rem; border-radius:12px; object-fit:cover;"/>

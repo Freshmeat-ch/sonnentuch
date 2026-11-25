@@ -1,0 +1,3 @@
+# Shared partials for the backend previews of the Content Blocks (Partials/Backend); a block's own partials win.
+# Global, not in the site set: Content Blocks 2.4 reads the TSconfig of page 0 for page type previews.
+tx_content_blocks.view.partialRootPaths.10 = EXT:sonnentuch/Resources/Private/Templates/Partials/

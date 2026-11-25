@@ -7,3 +7,7 @@ fields:
     useExistingField: true
     maxitems: 1
     allowed: common-image-types
+  - identifier: display
+    type: Tab
+  - identifier: breadcrumb
+    type: Checkbox

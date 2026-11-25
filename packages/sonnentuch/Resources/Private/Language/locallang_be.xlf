@@ -14,6 +14,9 @@
       <trans-unit id="backendLayout.product">
         <source>Product</source>
       </trans-unit>
+      <trans-unit id="preview.breadcrumb">
+        <source>Breadcrumb</source>
+      </trans-unit>
       <trans-unit id="backendLayout.column.main">
         <source>Content</source>
       </trans-unit>

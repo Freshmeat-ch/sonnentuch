@@ -4,6 +4,8 @@
     data-namespace-typo3-fluid="true"
 >
 
+<f:render partial="Backend/BreadcrumbPill" arguments="{title: data.title}" />
+
 <be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="variabel_news_date,abstract,media">
     <div style="display:grid; grid-template-columns: fit-content(400px) 1fr; grid-gap:16px; margin-bottom:1rem;">
         <f:if condition="{data.media}">

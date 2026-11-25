@@ -1,0 +1,22 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>
+    Page module: shows that the page has a breadcrumb, styled like the frontend one. The rootline is not available
+    in the preview, hence «…» before the current page. Params: title, editUid (links to the field of standard pages,
+    product and news pages always have one).
+</f:comment>
+<f:variable name="pill">
+    <span style="padding:3px 10px; border-radius:999px; background:#ffd400; color:#1a171b; font-weight:600;"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:preview.breadcrumb"/></span>
+    <span>… &nbsp;/&nbsp; <strong style="color:#1a171b;">{title}</strong></span>
+</f:variable>
+<f:variable name="style">display:inline-flex; align-items:center; gap:12px; padding:6px 14px 6px 6px; border-radius:999px; background:#f2f1ee; color:#6b7280; font-size:11px; letter-spacing:.06em; text-transform:uppercase; text-decoration:none;</f:variable>
+<div style="margin:4px 0 1rem;">
+    <f:if condition="{editUid}">
+        <f:then><be:link.editRecord uid="{editUid}" table="pages" fields="variabel_default_breadcrumb" style="{style}">{pill -> f:format.raw()}</be:link.editRecord></f:then>
+        <f:else><span style="{style}">{pill -> f:format.raw()}</span></f:else>
+    </f:if>
+</div>
+</html>

@@ -10,6 +10,18 @@
         <source>Image</source>
         <target>Bild</target>
       </trans-unit>
+      <trans-unit id="tabs.display">
+        <source>Display</source>
+        <target>Darstellung</target>
+      </trans-unit>
+      <trans-unit id="breadcrumb.label">
+        <source>Show breadcrumb</source>
+        <target>Breadcrumb anzeigen</target>
+      </trans-unit>
+      <trans-unit id="breadcrumb.description">
+        <source>Path above the content, on the background of the first element (white or sand). Product and news pages always have one.</source>
+        <target>Pfad über dem Inhalt, auf dem Hintergrund des ersten Elements (weiss oder sand). Produkt- und News-Seiten haben immer einen.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
