@@ -137,6 +137,9 @@ tt_content {
   }
 }
 
+# The search box FlexForm created by CreatePageTreeCommand has no previewMode, and ke_search reads it without a fallback.
+plugin.tx_kesearch_pi2.previewMode = abstract
+
 # Product pages: the other products of the same group for «Weitere …» (cards with the first image).
 [page["doktype"] == 1795537544]
   page.10.dataProcessing.70 = menu
