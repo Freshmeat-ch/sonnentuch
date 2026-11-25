@@ -13,5 +13,5 @@ fields:
   - identifier: media
     useExistingField: true
     minitems: 1
-    maxitems: 1
+    maxitems: 12
     allowed: common-image-types

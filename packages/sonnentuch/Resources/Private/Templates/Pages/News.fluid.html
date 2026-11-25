@@ -6,12 +6,10 @@
     <f:render partial="Breadcrumb" arguments="{breadcrumb: breadcrumb}" />
 
     <article aria-labelledby="news-title">
-        <f:comment>Built like the product hero (Figma «Produkt-Hero») with one image instead of the gallery.
-            Side by side from xl, below the image would get too narrow next to the 448px text column.</f:comment>
+        <f:comment>Built like the product hero (Figma «Produkt-Hero»), with the same gallery.
+            Side by side from xl, below the gallery would get too narrow next to the 448px text column.</f:comment>
         <header class="container-page flex flex-col gap-10 pt-6 pb-section xl:flex-row xl:items-start xl:gap-18">
-            <div class="aspect-4/3 overflow-hidden bg-line xl:flex-1">
-                <f:image image="{data.media.0}" width="1360c" height="1020c" class="size-full object-cover" />
-            </div>
+            <f:render partial="Gallery" arguments="{images: data.media}" />
 
             <div class="flex flex-col gap-6 xl:w-112 xl:shrink-0">
                 <p class="flex items-center gap-3 text-eyebrow uppercase">
@@ -25,6 +23,8 @@
 
         <f:render.contentArea contentArea="{content.main}" />
     </article>
+
+    <f:render partial="News/Related" arguments="{news: relatedNews, breadcrumb: breadcrumb}" />
 </f:section>
 
 </html>

@@ -225,6 +225,27 @@ tt_content {
   }
 }
 
+# News pages: the latest other news of the same page for «Weitere News», like the news teaser.
+[page["doktype"] == 1795525600]
+  page.10.dataProcessing.70 = menu
+  page.10.dataProcessing.70 {
+    special = directory
+    special.value.field = pid
+    excludeUidList = current
+    # Only news pages: standard pages, links, shortcuts, folders etc. and products are left out.
+    excludeDoktypes = 1,3,4,6,7,199,254,255,1795537544
+    includeNotInMenu = 1
+    alternativeSortingField = variabel_news_date DESC
+    maxItems = 3
+    as = relatedNews
+
+    dataProcessing.10 = files
+    dataProcessing.10 {
+      references.fieldName = media
+    }
+  }
+[END]
+
 # Product pages: the other products of the same group for «Weitere …» (cards with the first image).
 [page["doktype"] == 1795537544]
   page.10.dataProcessing.70 = menu

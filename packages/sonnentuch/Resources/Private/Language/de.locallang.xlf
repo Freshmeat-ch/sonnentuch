@@ -30,6 +30,10 @@
         <source>Find a dealer</source>
         <target>Fachhändler finden</target>
       </trans-unit>
+      <trans-unit id="news.related">
+        <source>More news</source>
+        <target>Weitere News</target>
+      </trans-unit>
       <trans-unit id="news.all">
         <source>All news</source>
         <target>Alle News</target>
