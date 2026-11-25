@@ -67,6 +67,8 @@ final class NewsViewHelper extends AbstractViewHelper
         }
         unset($item);
 
+        // Fluid sets the context before render(), the property is only nullable for construction.
+        assert($this->renderingContext !== null);
         $variables = $this->renderingContext->getVariableProvider();
         $variables->add($this->arguments['as'], $news);
         $content = (string)$this->renderChildren();

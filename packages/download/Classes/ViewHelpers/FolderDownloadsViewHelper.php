@@ -39,6 +39,8 @@ final class FolderDownloadsViewHelper extends AbstractViewHelper
         $fileTypes = GeneralUtility::trimExplode(',', strtolower((string)$this->arguments['fileTypes']), true);
         $tree = $folder instanceof Folder ? $this->readFolder($folder, $fileTypes) : null;
 
+        // Fluid sets the context before render(), the property is only nullable for construction.
+        assert($this->renderingContext !== null);
         $variables = $this->renderingContext->getVariableProvider();
         $variables->add($this->arguments['as'], $tree);
         $content = (string)$this->renderChildren();
