@@ -28,11 +28,11 @@ return [
     'EXTENSIONS' => [
         'backend' => [
             'backendFavicon' => '',
-            'backendLogo' => '',
+            'backendLogo' => 'EXT:sonnentuch/Resources/Public/Images/logo-negative.svg',
             'loginBackgroundImage' => 'EXT:sonnentuch/Resources/Public/Images/hero.jpg',
             'loginFootnote' => '',
             'loginHighlightColor' => '#ffd400',
-            'loginLogo' => 'EXT:sonnentuch/Resources/Public/Images/logo-positive.png',
+            'loginLogo' => 'EXT:sonnentuch/Resources/Public/Images/logo-negative.svg',
             'loginLogoAlt' => 'Sonnentuch',
         ],
         'ke_search' => [
