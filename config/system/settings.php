@@ -103,6 +103,8 @@ return [
         ],
     ],
     'MAIL' => [
+        'defaultMailFromAddress' => 'noreply@sonnentuch.ch',
+        'defaultMailFromName' => 'Sonnentuch AG',
         'transport' => 'sendmail',
         'transport_sendmail_command' => '/usr/local/bin/mailpit sendmail -t --smtp-addr 127.0.0.1:1025',
         'transport_smtp_encrypt' => '',

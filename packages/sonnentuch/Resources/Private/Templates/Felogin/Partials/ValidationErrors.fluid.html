@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>The core partial lists property paths and error codes; visitors only need the message.</f:comment>
+<f:form.validationResults>
+    <f:if condition="{validationResults.flattenedErrors}">
+        <ul class="bg-yellow-light px-5 py-4" role="alert">
+            <f:for each="{validationResults.flattenedErrors}" as="errors">
+                <f:for each="{errors}" as="error">
+                    <li>{error}</li>
+                </f:for>
+            </f:for>
+        </ul>
+    </f:if>
+</f:form.validationResults>
+</html>

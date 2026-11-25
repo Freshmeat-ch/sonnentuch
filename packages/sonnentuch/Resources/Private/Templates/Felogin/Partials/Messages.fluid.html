@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Flash messages of felogin, e.g. «e-mail sent» after the recovery form.</f:comment>
+<f:flashMessages as="messages">
+    <f:for each="{messages}" as="message">
+        <p class="bg-yellow-light px-5 py-4" role="status">{message.message}</p>
+    </f:for>
+</f:flashMessages>
+</html>

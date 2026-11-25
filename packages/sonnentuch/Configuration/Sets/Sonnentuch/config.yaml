@@ -3,4 +3,5 @@ label: Sonnentuch Template
 dependencies:
   - variabel/download
   - typo3/seo-sitemap
+  - typo3/felogin
   - tpwd/ke_search

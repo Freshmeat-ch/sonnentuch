@@ -234,7 +234,12 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
 - Lesbarer Dateiname in der URL nur für Nutzer und Suchmaschinen, massgebend ist die UID.
 - Die vier Kurz-URLs auf `6_KUNDENDOKUMENTE` (`/bf.zip`, `/transportschaden.zip`, `/etpl.pdf`, `/pl.pdf`) bleiben
   öffentlich erreichbar, als Redirect auf die Route (Schritt 11).
-- Login über Core-`felogin` (neu installieren) auf einer eigenen Seite, mit «Passwort vergessen» (5.8).
+- Login über Core-`felogin` auf der Seite «Fachhändlerbereich» (`/fachhaendlerbereich`), mit «Passwort vergessen» (5.8):
+  ausgeloggt das Formular, eingeloggt Begrüssung und Abmelden, darunter der Downloadcenter (Schritt 7).
+  Templates im Sitepackage (`Templates/Felogin/`), Mails von noreply@sonnentuch.ch.
+- FE-User und -Gruppen im Ordner «Website-Benutzer», übernommen mit `sonnentuch:legacy:import-fe-users --pid=<Ordner>`
+  (gleiche uids, nur in leere Tabellen, Klartext-Passwörter werden mit argon2i gehasht; phpass und pbkdf2 laufen
+  in v14 und werden beim nächsten Login auf argon2i umgestellt). Beim Go-live gegen den frischen Dump wiederholen.
 - Weiterhin keine Gruppenprüfung (alle eingeloggten User dürfen alles, wie bisher). Die Gruppe ist trotzdem
   im Log, falls das später nötig wird.
 

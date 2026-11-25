@@ -9,6 +9,7 @@
 @import "./base.css";
 @import "./components/button.css";
 @import "./components/link.css";
+@import "./components/form.css";
 @import "./components/dot.css";
 @import "./components/hero.css";
 @import "./components/page-head.css";

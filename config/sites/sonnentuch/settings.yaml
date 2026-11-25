@@ -6,3 +6,12 @@ sonnentuch:
     fabricGenerator: 46
     search: 66
     news: 64
+felogin:
+  # Storage folder «Website-Benutzer», filled by sonnentuch:legacy:import-fe-users.
+  pid: '93'
+  showForgotPassword: true
+  showLogoutFormAfterLogin: true
+  view:
+    templateRootPath: 'EXT:sonnentuch/Resources/Private/Templates/Felogin/'
+    partialRootPath: 'EXT:sonnentuch/Resources/Private/Templates/Felogin/Partials/'
+    layoutRootPath: 'EXT:sonnentuch/Resources/Private/Templates/Felogin/Layouts/'

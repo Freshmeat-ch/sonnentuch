@@ -1,0 +1,13 @@
+@layer components {
+    /* Form fields (login). Not in Figma: label in the body size, field as a pill like the search field and the buttons. */
+    .form-label {
+        @apply mb-2 block text-body-s font-bold;
+    }
+
+    .form-input {
+        @apply h-12 w-full rounded-full bg-white px-5 text-body;
+        @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal;
+        /* Inset shadow instead of border, like .btn-secondary. */
+        box-shadow: inset 0 0 0 1.5px var(--color-slate);
+    }
+}
