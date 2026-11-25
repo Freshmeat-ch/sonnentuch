@@ -210,11 +210,14 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
 
 - **Direktaufrufe in `fileadmin/downloads/` sperren, ausser Web-Bilder** (versioniert; der Live-Server läuft mit
   Apache, beim Deployment prüfen, dass `AllowOverride` die Regeln zulässt). Die Dateiliste im Backend funktioniert weiter, sie liest über PHP.
-  - `public/fileadmin/downloads/.htaccess`: alles gesperrt ausser `jpg|jpeg|png|gif|webp|svg` (gross/klein egal).
+  - Die Regeln stehen in der versionierten `public/.htaccess` (bei den Core-Sperren), nicht in `fileadmin`:
+    dort könnte ein SFTP-Abgleich sie unbemerkt löschen. Pfade und Endungen gross/klein egal.
+  - `downloads/`: alles gesperrt ausser `jpg|jpeg|png|gif|webp|svg`.
     Grund: Galerie- und Kopfbilder in Inhalten zeigen direkt auf diese Dateien (2.8), ebenso die PNG-Vorschauen
     der Zeichnungen. `tif`/`eps` sind keine Web-Bilder und bleiben gesperrt.
-  - `public/fileadmin/downloads/3_DOWNLOADCENTER/.htaccess`: **alles** gesperrt, auch Bilder
-    (`06_PRODUKTEBILDER` ist Login-Inhalt).
+  - `downloads/3_DOWNLOADCENTER/`: **alles** gesperrt, auch Bilder (`06_PRODUKTEBILDER` ist Login-Inhalt).
+  - Lokal (ddev, Apache + PHP-FPM) fehlt in allen PHP-Antworten der `Content-Length`-Header, auch ohne TYPO3.
+    Beim Deployment auf dem Live-Server mit `curl -I` auf eine Download-URL prüfen.
   - Download-Links in den Listen zeigen auch bei Bildern auf die Route, damit sie gezählt werden.
 - **Download-Route** (PSR-15-Middleware im Sitepackage, z.B. `/download/{fileUid}/{dateiname}`):
   1. Datei per UID laden, prüfen, dass sie unter `fileadmin/downloads/` liegt (sonst 404).
@@ -278,7 +281,7 @@ Schritte jeweils einzeln committen. «Fertig» heisst: die Prüfung in der Spalt
 | # | Schritt | Prüfung |
 |---|---|---|
 | 1 | Dateien aus `sonnentuch-old-2/public/fileadmin/downloads` übernehmen: 1:1 ohne `STATISTIKEN`, `7_EXTRANET` und Systemdateien, per Script (rsync mit Excludes), danach Dateiindex aktualisieren. Die 9 Beispieldateien, die heute direkt in `downloads/` liegen (`fara-*.pdf` …, nicht referenziert), entfernen. Die Dateien kommen nicht ins Git (5.9 GB). | 1288 Dateien, je Ordner gleich viele wie in 2.4; `sys_file` enthält alle |
-| 2 | Die zwei `.htaccess` (4.2) + Download-Middleware (ohne Login-Prüfung, ohne Log) | Direktaufruf PDF/DWG/HTML → 403; Galeriebild in `2_PRODUKTE` (auch `.JPG`) → 200; Bild in `3_DOWNLOADCENTER/06_PRODUKTEBILDER` → 403; über die Route → Datei mit richtigem Typ/Grösse; UID ausserhalb von `downloads/` → 404 |
+| 2 | Sperrregeln in `public/.htaccess` (4.2) + Download-Middleware (ohne Login-Prüfung, ohne Log) | Direktaufruf PDF/DWG/HTML → 403; Galeriebild in `2_PRODUKTE` (auch `.JPG`) → 200; Bild in `3_DOWNLOADCENTER/06_PRODUKTEBILDER` → 403; über die Route → Datei mit richtigem Typ/Grösse; UID ausserhalb von `downloads/` → 404 |
 | 3 | Content Block «Ordner-Downloads», Modus `list` mit Dateitypen-Filter und Anzeigename-Regeln | Ausschreibungstexte zeigen dieselben Dateien wie live; Produktordner Lero zeigt nur das PDF; Test für die Namensregeln (`1_Sonnacryl`, `07_MONTAGE…`, `Z 9201-00046_Lero IV`) |
 | 4 | Modus `drawings` mit Vorschau-Lightbox und Format-Buttons | Lero (I–IV), Rocca 400, Comfort inhaltlich gleich wie live |
 | 5 | 3D-Viewer in Lightbox über die Route mit eigener CSP | Rocca 400 3D lädt und lässt sich drehen; Direktaufruf der HTML → 403; Platzhalter-`index.html` erscheinen nicht |
