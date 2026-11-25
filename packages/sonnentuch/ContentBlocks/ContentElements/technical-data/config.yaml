@@ -87,6 +87,8 @@ fields:
                   value: 'Schutzdach'
                 - label: 'Mechanisch gekuppelte Anlage'
                   value: 'Mechanisch gekuppelte Anlage'
+                - label: 'Getriebe mit Endanschlag'
+                  value: 'Getriebe mit Endanschlag'
       - identifier: colors
         type: Select
         renderType: selectMultipleSideBySide
