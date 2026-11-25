@@ -14,6 +14,7 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 /**
  * Groups and product pages below a category page, for the backend preview of the product overview.
  * The frontend gets them from TypoScript menus, which do not run in the backend; keep both filters in sync.
+ * Product pages directly below the page come first as a group without page (no title, like in the frontend).
  * Hidden pages are included and flagged, so editors see what is missing in the frontend.
  *
  * <st:productGroups pageUid="{data.pid}" as="groups">…</st:productGroups>
@@ -42,16 +43,16 @@ final class ProductGroupsViewHelper extends AbstractViewHelper
     public function render(): string
     {
         $groups = [];
-        foreach ($this->fetchPages((int)$this->arguments['pageUid'], false) as $group) {
-            $products = $this->fetchPages((int)$group['uid'], true);
-            if ($products === []) {
-                continue;
+        $pageUid = (int)$this->arguments['pageUid'];
+        $directProducts = $this->fetchProducts($pageUid);
+        if ($directProducts !== []) {
+            $groups[] = ['page' => null, 'products' => $directProducts];
+        }
+        foreach ($this->fetchPages($pageUid, false) as $group) {
+            $products = $this->fetchProducts((int)$group['uid']);
+            if ($products !== []) {
+                $groups[] = ['page' => $group, 'products' => $products];
             }
-            foreach ($products as &$product) {
-                $product['image'] = $this->fileRepository->findByRelation('pages', 'media', (int)$product['uid'])[0] ?? null;
-            }
-            unset($product);
-            $groups[] = ['page' => $group, 'products' => $products];
         }
 
         $variables = $this->renderingContext->getVariableProvider();
@@ -59,6 +60,19 @@ final class ProductGroupsViewHelper extends AbstractViewHelper
         $content = (string)$this->renderChildren();
         $variables->remove($this->arguments['as']);
         return $content;
+    }
+
+    /**
+     * @return list<array<string, mixed>>
+     */
+    private function fetchProducts(int $pid): array
+    {
+        $products = $this->fetchPages($pid, true);
+        foreach ($products as &$product) {
+            $product['image'] = $this->fileRepository->findByRelation('pages', 'media', (int)$product['uid'])[0] ?? null;
+        }
+        unset($product);
+        return $products;
     }
 
     /**

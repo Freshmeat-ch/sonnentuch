@@ -12,7 +12,9 @@
         <f:if condition="{groups}">
             <f:then>
                 <f:for each="{groups}" as="group">
-                    <p style="margin:24px 0 0; font-size:14px; font-weight:bold;{f:if(condition: group.page.hidden, then: ' opacity:.4;')}">{group.page.title} ({group.products -> f:count()})</p>
+                    <f:if condition="{group.page}">
+                        <p style="margin:24px 0 0; font-size:14px; font-weight:bold;{f:if(condition: group.page.hidden, then: ' opacity:.4;')}">{group.page.title} ({group.products -> f:count()})</p>
+                    </f:if>
                     <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:16px; margin-top:12px;">
                         <f:for each="{group.products}" as="product">
                             <f:comment>Hidden products are faded: they are missing in the frontend.</f:comment>

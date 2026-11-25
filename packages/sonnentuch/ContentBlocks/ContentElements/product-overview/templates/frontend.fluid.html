@@ -1,10 +1,17 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
     Category page (Figma «Sprungnavigation», «Produktgruppe»): the subpages are the groups, their product pages the cards.
-    Groups without products are left out, so the jump navigation has no dead links. The anchor is the last slug segment
+    Product pages directly below the page (a group page like Fassadenmarkisen) come first as cards without title,
+    the page head above names them. Groups without products are left out, so the jump navigation has no dead links;
+    product pages are among the subpages too and drop out the same way. The anchor is the last slug segment
     (#fassadenmarkisen), readable and stable for links from the navigation.
 </f:comment>
-<f:if condition="{groups}">
+<f:variable name="hasGroups" value="{false}" />
+<f:for each="{groups}" as="group">
+    <f:if condition="{group.products}"><f:variable name="hasGroups" value="{true}" /></f:if>
+</f:for>
+
+<f:if condition="{hasGroups}">
     <nav class="sticky top-18 z-30 border-b border-line bg-white xl:top-24" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:jumpNav.label')}" data-jump-nav>
         <div class="container-page flex h-16.5 items-center gap-10 overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none]" data-jump-nav-row>
             <p class="shrink-0 text-caption text-slate" data-jump-nav-label><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:jumpNav.label" /></p>
@@ -23,9 +30,18 @@
             </ul>
         </div>
     </nav>
+</f:if>
 
+<f:if condition="{products} || {hasGroups}">
     <div class="bg-sand py-section">
         <div class="container-page flex flex-col gap-16 lg:gap-24">
+            <f:if condition="{products}">
+                <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    <f:for each="{products}" as="product">
+                        <li class="flex"><f:render partial="Product/Card" arguments="{product: product}" /></li>
+                    </f:for>
+                </ul>
+            </f:if>
             <f:for each="{groups}" as="group">
                 <f:if condition="{group.products}">
                     <f:variable name="anchor" value="{group.data.slug -> f:split(separator: '/') -> f:last()}" />
