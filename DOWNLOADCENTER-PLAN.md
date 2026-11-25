@@ -141,9 +141,8 @@ FAL-Referenzen auf Dateien darin, vor allem Galerie- und Kopfbilder:
 | `4_GALERIEN` | 4 | 2 |
 | `10_AUSSCHREIBUNGSTEXTE` | 1 | – |
 
-Für Entscheidung 5.1 heisst das: Wird ganz `downloads/` gesperrt, dürfen diese Bilder im neuen Projekt nicht
-mehr als Original aus `downloads/` ausgeliefert werden (verkleinerte Versionen in `_processed_` sind nicht
-betroffen, die Lightbox mit dem Original schon). Offener Punkt 7.1.
+Die Redaktion arbeitet bewusst mit diesen Bildern in `downloads/`, sie werden nicht kopiert. Deshalb bleiben
+Web-Bilder direkt abrufbar, ausser im Login-Bereich (4.2, Entscheidung 5.1).
 
 ## 3. Probleme
 
@@ -209,9 +208,14 @@ Filter `pdf`, Block «Technische Zeichnungen» = Zeichnungsordner im Modus `draw
 
 Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP). Geschützt wird über den Webserver:
 
-- **`fileadmin/downloads/` komplett für Direktaufrufe sperren** (`.htaccess` mit `Require all denied` in
-  `public/fileadmin/downloads/`, versioniert; für den Live-Server prüfen, dass Apache `.htaccess` auswertet –
-  bei nginx eine `location`-Regel). Die Dateiliste im Backend funktioniert weiter, sie liest über PHP.
+- **Direktaufrufe in `fileadmin/downloads/` sperren, ausser Web-Bilder** (versioniert; für den Live-Server prüfen,
+  dass Apache `.htaccess` auswertet – bei nginx `location`-Regeln). Die Dateiliste im Backend funktioniert weiter, sie liest über PHP.
+  - `public/fileadmin/downloads/.htaccess`: alles gesperrt ausser `jpg|jpeg|png|gif|webp|svg` (gross/klein egal).
+    Grund: Galerie- und Kopfbilder in Inhalten zeigen direkt auf diese Dateien (2.8), ebenso die PNG-Vorschauen
+    der Zeichnungen. `tif`/`eps` sind keine Web-Bilder und bleiben gesperrt.
+  - `public/fileadmin/downloads/3_DOWNLOADCENTER/.htaccess`: **alles** gesperrt, auch Bilder
+    (`06_PRODUKTEBILDER` ist Login-Inhalt).
+  - Download-Links in den Listen zeigen auch bei Bildern auf die Route, damit sie gezählt werden.
 - **Download-Route** (PSR-15-Middleware im Sitepackage, z.B. `/download/{fileUid}/{dateiname}`):
   1. Datei per UID laden, prüfen, dass sie unter `fileadmin/downloads/` liegt (sonst 404).
   2. Liegt sie unter `3_DOWNLOADCENTER/`: eingeloggter FE-User nötig, sonst 403 bzw. Redirect auf die Login-Seite.
@@ -255,7 +259,7 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
 
 | # | Frage | Entscheidung |
 |---|---|---|
-| 5.1 | Downloadcenter echt schützen? | **Ja**, Pflege bleibt im `fileadmin`; Direktaufrufe auf **ganz** `fileadmin/downloads/` werden gesperrt, Auslieferung nur über die Route, Login nur für `3_DOWNLOADCENTER` (4.2). |
+| 5.1 | Downloadcenter echt schützen? | **Ja**, Pflege bleibt im `fileadmin`; Direktaufrufe auf `fileadmin/downloads/` werden gesperrt, **ausser Web-Bilder** (die Redaktion nutzt sie in Inhalten, kein Kopieren); in `3_DOWNLOADCENTER` alles gesperrt. Auslieferung nur über die Route, Login nur für `3_DOWNLOADCENTER` (4.2). |
 | 5.2 | Produktseiten: Dateien wählen oder Ordner? | **Ordner automatisch** wie bisher, mit Feld Dateitypen (Default `pdf`). |
 | 5.3 | Technische Zeichnungen | **Beibehalten**, Gestaltung aus dem bestehenden Design ableiten (kein Figma). |
 | 5.4 | Statistik | **DB-Log für alle Downloads**, ohne IP, CSV-Export; alte CSVs archivieren. |
@@ -272,7 +276,7 @@ Schritte jeweils einzeln committen. «Fertig» heisst: die Prüfung in der Spalt
 | # | Schritt | Prüfung |
 |---|---|---|
 | 1 | Dateien aus `sonnentuch-old-2/public/fileadmin/downloads` übernehmen: 1:1 ohne `STATISTIKEN`, `7_EXTRANET` und Systemdateien, per Script (rsync mit Excludes), danach Dateiindex aktualisieren. Die 9 Beispieldateien, die heute direkt in `downloads/` liegen (`fara-*.pdf` …, nicht referenziert), entfernen. Die Dateien kommen nicht ins Git (5.9 GB). | 1288 Dateien, je Ordner gleich viele wie in 2.4; `sys_file` enthält alle |
-| 2 | `.htaccess` in `public/fileadmin/downloads/` + Download-Middleware (ohne Login-Prüfung, ohne Log) | Direktaufruf einer Datei → 403; über die Route → Datei mit richtigem Typ/Grösse; UID ausserhalb von `downloads/` → 404 |
+| 2 | Die zwei `.htaccess` (4.2) + Download-Middleware (ohne Login-Prüfung, ohne Log) | Direktaufruf PDF/DWG/HTML → 403; Galeriebild in `2_PRODUKTE` (auch `.JPG`) → 200; Bild in `3_DOWNLOADCENTER/06_PRODUKTEBILDER` → 403; über die Route → Datei mit richtigem Typ/Grösse; UID ausserhalb von `downloads/` → 404 |
 | 3 | Content Block «Ordner-Downloads», Modus `list` mit Dateitypen-Filter und Anzeigename-Regeln | Ausschreibungstexte zeigen dieselben Dateien wie live; Produktordner Lero zeigt nur das PDF; Test für die Namensregeln (`1_Sonnacryl`, `07_MONTAGE…`, `Z 9201-00046_Lero IV`) |
 | 4 | Modus `drawings` mit Vorschau-Lightbox und Format-Buttons | Lero (I–IV), Rocca 400, Comfort inhaltlich gleich wie live |
 | 5 | 3D-Viewer in Lightbox über die Route mit eigener CSP | Rocca 400 3D lädt und lässt sich drehen; Direktaufruf der HTML → 403; Platzhalter-`index.html` erscheinen nicht |
@@ -291,7 +295,7 @@ TYPO3-Upgrade-Wizard ist deshalb nicht nötig; die Übernahme aus `legacy` (Schr
 
 | # | Punkt |
 |---|---|
-| 7.1 | Bilder aus `downloads/` in Inhalten (2.8): beim Import nach `fileadmin/images/` kopieren, oder die Sperre auf Nicht-Bilder beschränken? Betrifft Schritt 2 und 10. (Die frühere Frage nach der richtigen Dateiquelle ist geklärt: `sonnentuch-old-2`.) |
+| 7.1 | ~~Bilder aus `downloads/` in Inhalten~~ – geklärt: nicht kopieren, Web-Bilder bleiben ausserhalb von `3_DOWNLOADCENTER` direkt abrufbar (5.1). |
 | 7.2 | Läuft auf dem neuen Live-Server Apache mit `.htaccess`, oder nginx (dann braucht es eine Regel in der Server-Konfiguration)? |
 | 7.3 | Bereich `/extern` (Fachhändlersuche) separat klären. |
 | 7.4 | Wie lange sollen die Zeilen der Download-Statistik aufbewahrt werden? |
