@@ -1,6 +1,10 @@
 # Downloadcenter – Analyse und Plan
 
-Quelle: alte Installation `sonnentuch-old` (TYPO3 11.5), Dump vom 2026-11-25, in die lokale DB `legacy` importiert.
+Quelle: Live-Installation `sonnentuch-old-2` (TYPO3 11.5, Composer, Server-Verzeichnis `typo3c/`, geklont
+2026-11-25), Dump vom 2026-11-25, in die lokale DB `legacy` importiert. `sonnentuch-old` ist eine veraltete Kopie
+aus `/httpdocs` (Stand ca. Februar 2026) und wird nicht mehr verwendet.
+
+Pfade in diesem Dokument: Webroot = `public/`, Extensions unter `packages/` (`sonnentuch_downloads`, `siteconfig`).
 
 ## 1. Kurzfassung
 
@@ -32,6 +36,8 @@ eine Route, die für den Downloadcenter den Login prüft und jeden Download in d
 | `class.t3.php` | `/_downloadmanager/` | Eigene mysqli-Verbindung mit **fest eingetragenen Zugangsdaten**, liest den FE-User über das Session-Cookie. |
 | `download.php` | Webroot | Erzwingt Download einer beliebigen Datei per `?file=`. |
 | CSS | `ext/siteconfig/Resources/Public/sass/style-downloadcenter.css` | 240 Zeilen Styling. |
+| Rewrites | `public/.htaccess` (Block «MIRKO») | Kurz-URLs `/bf.zip`, `/transportschaden.zip`, `/etpl.pdf`, `/pl.pdf` → `fileadmin/downloads/6_KUNDENDOKUMENTE/…`; jede URL auf `…R.pdf` → `download.php?file=…`. |
+| CSP | `public/fileadmin/.htaccess` (Core-Vorlage) | Setzt für alles ausser PDF/SVG `script-src 'none'` – blockiert damit die 3D-Viewer (3.2). |
 
 ### 2.2 Die vier Darstellungen
 
@@ -57,17 +63,20 @@ Abfrage, um die Liste neu zu erzeugen: siehe Anhang.
 
 ### 2.4 Dateien
 
-`fileadmin/downloads/`, **5.9 GB, ~1535 Dateien**:
+`fileadmin/downloads/` (Stand Live), **5.9 GB, 1289 Dateien** ohne `STATISTIKEN` und Systemdateien
+(42 `.DS_Store`, 1 `.htaccess`):
 
 | Ordner | Dateien | Grösse | genutzt von |
 |---|---|---|---|
-| `3_DOWNLOADCENTER` | 524 | 2.8 GB | A (Login-Bereich): Preislisten, Bestellformulare, Prospekte, Montageanleitungen, Produktbilder high/low, Logo … (5 Ebenen tief) |
-| `5_DRAWS` | 506 | 2.2 GB | C: png 164, pdf 89, dwg 84, dxf 84, html 76 (3D-Viewer) |
-| `2_PRODUKTE` | 281 | 576 MB | D (gemischt mit Galeriebildern) |
-| `1_HOMEPAGE` | 71 | 186 MB | D |
+| `3_DOWNLOADCENTER` | 390 | 2.9 GB | A (Login-Bereich), 9 Hauptordner: Preisliste 1 · Einzelteilpreisliste 1 · Stoffe/Kollektionen/Korbmarkisen 25 · Bestellformulare 43 · Prospekte 32 · Produktebilder 234 · Montageanleitungen und Infos 49 · Transportschadenformular 2 · Logo 3 |
+| `5_DRAWS` | 508 | 2.2 GB | C: png 165, pdf 90, dwg 87, dxf 87, html 77 (3D-Viewer, davon 2 leere Platzhalter), 2 SolidWorks-Dateien (`.sldasm`, `.slddrw`, ohne Button → nicht sichtbar) |
+| `2_PRODUKTE` | 284 | 490 MB | D (gemischt mit Galeriebildern, siehe 2.8) |
+| `1_HOMEPAGE` | 74 | 245 MB | D, Bilder in Inhalten (2.8) |
 | `10_AUSSCHREIBUNGSTEXTE` | 19 | 632 KB | A, B |
-| `STATISTIKEN` | 119 CSV | 11 MB | Statistik seit 2016-05 |
-| `4_GALERIEN`, `6_KUNDENDOKUMENTE`, `7_EXTRANET` | 15 | 80 MB | nicht vom Plugin (prüfen, ob woanders verlinkt) |
+| `STATISTIKEN` | 128 CSV | 12 MB | Statistik 2016-05 bis 2026-11 |
+| `4_GALERIEN` | 9 | 5 MB | nicht vom Plugin; 5 Bilder in Inhalten/Seiten-Medien (2.8) |
+| `6_KUNDENDOKUMENTE` | 4 | 78 MB | nur über die Kurz-URLs (2.1); `/transportschaden.zip` ist auf der AGB-Seite verlinkt, die anderen drei vermutlich extern (Mails, Drucksachen) |
+| `7_EXTRANET` | 1 | 8 KB | nur ein `index.html` (+ `.htaccess` mit PHP-Handler) → weglassen |
 
 Ordner und Dateinamen tragen Bedeutung (`NN_`-Präfix = Sortierung, `Name_Artikelnr` bei Zeichnungen).
 Die Redaktion pflegt also über die Ordnerstruktur – das ist der Teil, den wir erhalten müssen.
@@ -101,48 +110,58 @@ Die Redaktion pflegt also über die Ordnerstruktur – das ist der Teil, den wir
 - **Zweiter Login-Bereich `/extern`** (Seite 129): gleiches Muster mit Login-Element 603, nach Login → Seite 129.
   Inhalt: HTML-Element «Fachhändlersuche» nur für Gruppe 2, ein `<iframe src="/_standorte/index.php">`.
   Gehört nicht zum Downloadcenter, muss aber beim Login-Konzept mitbedacht werden (5.8).
+  `/_standorte/` ist live bereits überarbeitet: öffentlich nur noch Fachhändler, die Kundenkarte liegt unter
+  `/intern/` hinter HTTP-Basic-Auth, die Rohdaten (`_standorte/data/`) sind per `.htaccess` gesperrt.
 
-### 2.7 Abgleich mit der Live-Site (2026-11-25, eingeloggt)
+### 2.7 Abgleich mit der Live-Site (2026-11-25)
 
-- **Quelle der Dateien ist `sonnentuch-old`** (am 2026-11-25 vom Server heruntergeladen). Sie weicht aber
-  von dem ab, was www.sonnentuch.ch am selben Tag ausliefert:
-
-  | | www.sonnentuch.ch | `sonnentuch-old` |
-  |---|---|---|
-  | Hauptordner `3_DOWNLOADCENTER` | 9, ohne `PRODUKTVORSTELLUNGEN` | 10, mit `06_PRODUKTVORSTELLUNGEN` |
-  | Nummerierung | `07_MONTAGEANLEITUNGEN …` | `08_MONTAGEANLEITUNGEN …` |
-  | Preisliste | 2026 | 2025 |
-  | Dateien (ohne `.DS_Store`) | 390 | 474 |
-  | `download`-Attribut an den Links | ja | nicht im Code von `downloadcenter.php` |
-
-  → Vor Schritt 1 klären, von welchem Server/Verzeichnis der Download stammt (offener Punkt 7.1).
-- `custom.js` live = lokal (nur Formatierung, `escape` → `encodeURIComponent`).
-- Live-Struktur Downloadcenter: Preisliste (1) · Einzelteilpreisliste (1) · Stoffe/Kollektionen/Korbmarkisen (25,
-  5 Unterordner) · Bestellformulare (43) · Prospekte (32) · Produktebilder (234, je HIGH/LOW × ~25 Produkte) ·
-  Montageanleitungen und Infos (49) · Transportschadenformular (2) · Logo Sonnentuch (3).
-  Bestätigt: `NN_`-Präfix bleibt bei einstelligen Nummern stehen (`1_Sonnacryl …`), Dateinamen werden mit Endung angezeigt.
+- Der Klon `sonnentuch-old-2` entspricht dem, was www.sonnentuch.ch ausliefert: 9 Hauptordner im
+  Downloadcenter mit denselben Dateizahlen, Preisliste 2026, `07_MONTAGEANLEITUNGEN …`.
+- **Code live = Analyse**: `download.php`, `stats.php`, `__downloadcollection.php` sind identisch mit der alten
+  Kopie; `downloadcenter.php` und `downloadcollection.php` haben nur zusätzlich das `download`-Attribut an den
+  Links; `class.t3.php` unterscheidet sich nur in Kommentaren. Controller, FlexForm, Template, Login-Template
+  und Breadcrumb-TypoScript sind bis auf Formatierung und v11-Syntax gleich. Die Befunde in 3.1 (1–7) gelten live.
+- `custom.js` live = alte Kopie (nur Formatierung, `escape` → `encodeURIComponent`).
+- Bestätigt: `NN_`-Präfix bleibt bei einstelligen Nummern stehen (`1_Sonnacryl …`), Dateinamen werden mit Endung angezeigt.
 - **Bug**: Ein globales Skript schreibt jeden Link mit «Stoffgenerator» im Text auf die Stoffgenerator-Seite um.
   Dadurch lassen sich die beiden `Info_Stoffgenerator.pdf` im Downloadcenter nicht herunterladen.
 - Produktseite Lero bestätigt die Darstellungen: «Downloads» (D, 1 PDF), «Technische Zeichnungen» (C,
   Akkordeon Lero I–IV, je Zeichnung Vorschau + Buttons pdf/dwg/dxf, 3D-Ansichten als eigene Einträge mit Button «3d»),
   «Ausschreibungstext» (B, 1 RTF). Die Blöcke 2 und 3 sind per JS eingeklappt (`custom.js`, `frame-default` Index 1/2).
 
+### 2.8 Dateien aus `downloads/` als Bilder in Inhalten
+
+`downloads/` ist nicht nur Download-Ablage. In der legacy DB zeigen ausserhalb des Plugins 308
+FAL-Referenzen auf Dateien darin, vor allem Galerie- und Kopfbilder:
+
+| Ordner | `tt_content` images/image | `pages` media |
+|---|---|---|
+| `2_PRODUKTE` | 219 | 39 |
+| `1_HOMEPAGE` | 30 | 13 |
+| `4_GALERIEN` | 4 | 2 |
+| `10_AUSSCHREIBUNGSTEXTE` | 1 | – |
+
+Für Entscheidung 5.1 heisst das: Wird ganz `downloads/` gesperrt, dürfen diese Bilder im neuen Projekt nicht
+mehr als Original aus `downloads/` ausgeliefert werden (verkleinerte Versionen in `_processed_` sind nicht
+betroffen, die Lightbox mit dem Original schon). Offener Punkt 7.1.
+
 ## 3. Probleme
 
 ### 3.1 Sicherheit (betrifft die **laufende** Live-Site)
 
 1. **`/download.php?file=…` liest jede Datei**, die PHP lesen kann – z.B. `typo3conf/LocalConfiguration.php` mit DB-Passwort und encryptionKey. Kritisch.
+   Zusätzlich leitet die Rewrite-Regel `^(.*)R\.pdf` jede URL auf `…R.pdf` an `download.php` weiter.
 2. **SQL-Injection ohne Login**: `downloadcollection.php` übergibt das Cookie `fe_typo_user` ungeprüft an `t3_UserFromCookie()`, das es in den SQL-String klebt.
 3. **Path Traversal**: `?data=` wird an `DOCUMENT_ROOT` gehängt, `..` ist erlaubt → Verzeichnislisten beliebiger Ordner.
 4. **DB-Zugangsdaten im Klartext** in `/_downloadmanager/class.t3.php` (im Webroot).
 5. **Kein echter Zugriffsschutz**: der Login blendet nur das Element ein. `downloadcollection.php?data=/fileadmin/downloads/3_DOWNLOADCENTER/` liefert die komplette Liste ohne Login, alle Dateien sind per Direkt-URL abrufbar.
 6. **Statistik öffentlich**: `/fileadmin/downloads/STATISTIKEN/*.csv` enthält Usernamen, Namen und IP-Adressen seit 2016 und ist per URL abrufbar (DSG/DSGVO). `stats.php` nimmt beliebige Werte entgegen (CSV-Injection, Datei wächst unkontrolliert).
 7. XSS über Datei-/Ordnernamen und Parameter (alles unescaped), `eval()` im Code.
-8. **`/_standorte/` ist nicht geschützt**: Das iframe steht zwar hinter dem Login (Gruppe 2), aber `index.php`
-   prüft keinen Login, und `/_standorte/data/kunden.xml` / `fachhaendler.xml` (Firmen, Adressen,
-   Ansprechpersonen) liegen ohne `.htaccess` im Webroot. Nicht Teil des Downloadcenters, aber gleicher Befund.
+8. ~~`/_standorte/` ist nicht geschützt~~ – betraf nur die alte Kopie. Live ist das behoben (2.6): Kundendaten
+   nur unter `/intern/` mit Basic-Auth, `data/` gesperrt (geprüft: `kunden.xml` → 403).
 
-→ Unabhängig vom Relaunch: `download.php` und `/_downloadmanager/` auf der Live-Site sperren und das DB-Passwort wechseln.
+→ Unabhängig vom Relaunch: `download.php`, `/_downloadmanager/` und die `…R.pdf`-Regel auf der Live-Site sperren
+und das DB-Passwort wechseln. `sym.php` (bricht sofort mit «DEAKTIVIERT» ab) kann bei der Gelegenheit weg.
 
 ### 3.2 Funktion
 
@@ -151,7 +170,9 @@ Die Redaktion pflegt also über die Ordnerstruktur – das ist der Teil, den wir
 - Ordnerauswahl über «irgendeine Datei im Ordner wählen» – wird die Datei gelöscht/umbenannt, ist das Element kaputt (2 Fälle in der DB mit gelöschter Referenz). Der Modus hängt am Ordnernamen und am versteckten Feld `select_key`.
 - `target="_blank"` für `… R.pdf` wirkt nie (Argumente von `stristr` vertauscht).
 - `NN_`-Präfix wird nur bei zweistelligen Nummern entfernt (`1_MONTAGE…` bleibt stehen).
-- `.DS_Store` (50 Stück) und andere Systemdateien landen in Darstellung A in der Liste.
+- `.DS_Store` (42 Stück) und andere Systemdateien landen in Darstellung A in der Liste.
+- **3D-Viewer funktionieren live nicht**: `fileadmin/.htaccess` schickt für `.html` `script-src 'none'`
+  (geprüft am Rocca-400-Viewer), der eDrawings-Viewer besteht aber aus Inline-Skripten.
 - Statistik zählt nur Klicks mit JS, nicht den Download selbst.
 
 ### 3.3 Wartbarkeit
@@ -198,6 +219,8 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
   4. Datei streamen (`Content-Disposition: attachment`, ausser bei 3D-HTML, 4.4), mit korrektem
      `Content-Type` und `Content-Length`; Caching-Header: privat für geschützte Dateien.
 - Lesbarer Dateiname in der URL nur für Nutzer und Suchmaschinen, massgebend ist die UID.
+- Die vier Kurz-URLs auf `6_KUNDENDOKUMENTE` (`/bf.zip`, `/transportschaden.zip`, `/etpl.pdf`, `/pl.pdf`) bleiben
+  öffentlich erreichbar, als Redirect auf die Route (Schritt 11).
 - Login über Core-`felogin` (neu installieren) auf einer eigenen Seite, mit «Passwort vergessen» (5.8).
 - Weiterhin keine Gruppenprüfung (alle eingeloggten User dürfen alles, wie bisher). Die Gruppe ist trotzdem
   im Log, falls das später nötig wird.
@@ -237,7 +260,7 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
 | 5.3 | Technische Zeichnungen | **Beibehalten**, Gestaltung aus dem bestehenden Design ableiten (kein Figma). |
 | 5.4 | Statistik | **DB-Log für alle Downloads**, ohne IP, CSV-Export; alte CSVs archivieren. |
 | 5.5 | Upload-Weg | **SFTP und Backend** → Indexierungs-Task (4.5). |
-| 5.6 | Ordnerstruktur | **1:1 aus `sonnentuch-old`** (Stand Live-Server), ohne Systemdateien und `STATISTIKEN`. `4_GALERIEN`, `6_KUNDENDOKUMENTE`, `7_EXTRANET` auf andere Verlinkungen prüfen. |
+| 5.6 | Ordnerstruktur | **1:1 aus `sonnentuch-old-2`** (= Live), ohne Systemdateien, `STATISTIKEN` und `7_EXTRANET`. `4_GALERIEN` und `6_KUNDENDOKUMENTE` werden noch verwendet (2.4, 2.8). |
 | 5.7 | 3D-HTML | **Übernehmen**, in einer Lightbox, ausgeliefert über die Route (4.4). |
 | 5.8 | Login | **Eigene Seite mit Core-`felogin` inkl. «Passwort vergessen»**, `/login` als URL/Redirect. `/extern` (Fachhändlersuche) wird **separat** geklärt. |
 | 5.9 | 46 Klartext-Passwörter | **Beim Import mit argon2 hashen.** phpass-Hashes (12) auf v14-Unterstützung prüfen; falls nicht unterstützt, lassen sie sich nicht umrechnen → diese User setzen ihr Passwort per «Passwort vergessen» neu. |
@@ -248,7 +271,7 @@ Schritte jeweils einzeln committen. «Fertig» heisst: die Prüfung in der Spalt
 
 | # | Schritt | Prüfung |
 |---|---|---|
-| 1 | Dateien aus `sonnentuch-old/fileadmin/downloads` übernehmen (vorher 7.1 klären): 1:1 ohne `STATISTIKEN` und Systemdateien, per Script (rsync mit Excludes), danach Dateiindex aktualisieren. Die Dateien kommen nicht ins Git (5.9 GB). | Anzahl Dateien Quelle/neu je Ordner gleich; `sys_file` enthält alle |
+| 1 | Dateien aus `sonnentuch-old-2/public/fileadmin/downloads` übernehmen: 1:1 ohne `STATISTIKEN`, `7_EXTRANET` und Systemdateien, per Script (rsync mit Excludes), danach Dateiindex aktualisieren. Die 9 Beispieldateien, die heute direkt in `downloads/` liegen (`fara-*.pdf` …, nicht referenziert), entfernen. Die Dateien kommen nicht ins Git (5.9 GB). | 1288 Dateien, je Ordner gleich viele wie in 2.4; `sys_file` enthält alle |
 | 2 | `.htaccess` in `public/fileadmin/downloads/` + Download-Middleware (ohne Login-Prüfung, ohne Log) | Direktaufruf einer Datei → 403; über die Route → Datei mit richtigem Typ/Grösse; UID ausserhalb von `downloads/` → 404 |
 | 3 | Content Block «Ordner-Downloads», Modus `list` mit Dateitypen-Filter und Anzeigename-Regeln | Ausschreibungstexte zeigen dieselben Dateien wie live; Produktordner Lero zeigt nur das PDF; Test für die Namensregeln (`1_Sonnacryl`, `07_MONTAGE…`, `Z 9201-00046_Lero IV`) |
 | 4 | Modus `drawings` mit Vorschau-Lightbox und Format-Buttons | Lero (I–IV), Rocca 400, Comfort inhaltlich gleich wie live |
@@ -258,7 +281,7 @@ Schritte jeweils einzeln committen. «Fertig» heisst: die Prüfung in der Spalt
 | 8 | Statistik-Tabelle, Schreiben in der Route, Export-Befehl, Aufräum-Task | Je ein öffentlicher und ein geschützter Download erzeugen eine Zeile mit richtiger User-UID; Export enthält beide |
 | 9 | Indexierungs-Task + Cache-Lebensdauer | Datei per SFTP (bzw. `cp` im Container) ablegen → erscheint nach Task-Lauf ohne Cache leeren |
 | 10 | Inhalte anlegen: Produktseiten (Downloads, Zeichnungen, Ausschreibungstext), Firmenseiten, Downloadcenter, Ausschreibungstexte – per Import aus `legacy` (Seitenmapping aus `sonnentuch:legacy:analyze`) oder von Hand | Für jede der 81 sichtbaren Plugin-Zeilen (Anhang) gibt es ein Gegenstück oder eine bewusste Streichung (Liste) |
-| 11 | Redirects: alte Datei-URLs `/fileadmin/downloads/…` → Route (Middleware kann Pfad → UID auflösen), `/login` → Downloadcenter-Seite | Stichprobe der meistgeladenen Dateien aus der Statistik 2025 |
+| 11 | Redirects: alte Datei-URLs `/fileadmin/downloads/…` → Route (Middleware kann Pfad → UID auflösen), die vier Kurz-URLs (4.2) → Route, `/login` → Downloadcenter-Seite. Die `…R.pdf`-Regel wird nicht übernommen. | Stichprobe der meistgeladenen Dateien aus der Statistik 2025; `/transportschaden.zip` lädt |
 | 12 | Aufräumen: kein Verweis mehr auf `_downloadmanager`, `download.php`, `sonnentuch_downloads` im neuen Projekt | `grep` leer |
 
 **Migration:** Die neue Seite ist ein Neuaufbau, die Plugin-Zeilen gibt es in der neuen DB nicht. Ein
@@ -268,7 +291,7 @@ TYPO3-Upgrade-Wizard ist deshalb nicht nötig; die Übernahme aus `legacy` (Schr
 
 | # | Punkt |
 |---|---|
-| 7.1 | Der Download in `sonnentuch-old` passt nicht zu dem, was www.sonnentuch.ch ausliefert (Tabelle in 2.7). Stammt er von einem anderen Server, einem Backup oder einem anderen Verzeichnis? Bevor Schritt 1 läuft, muss die richtige Quelle feststehen. |
+| 7.1 | Bilder aus `downloads/` in Inhalten (2.8): beim Import nach `fileadmin/images/` kopieren, oder die Sperre auf Nicht-Bilder beschränken? Betrifft Schritt 2 und 10. (Die frühere Frage nach der richtigen Dateiquelle ist geklärt: `sonnentuch-old-2`.) |
 | 7.2 | Läuft auf dem neuen Live-Server Apache mit `.htaccess`, oder nginx (dann braucht es eine Regel in der Server-Konfiguration)? |
 | 7.3 | Bereich `/extern` (Fachhändlersuche) separat klären. |
 | 7.4 | Wie lange sollen die Zeilen der Download-Statistik aufbewahrt werden? |
