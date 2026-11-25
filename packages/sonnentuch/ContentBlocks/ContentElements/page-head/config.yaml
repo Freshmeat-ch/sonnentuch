@@ -1,0 +1,16 @@
+name: variabel/page-head
+typeName: variabel_pagehead
+group: default
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: header
+    useExistingField: true
+    required: true
+  - identifier: bodytext
+    useExistingField: true
+    rows: 3
+  - identifier: image
+    useExistingField: true
+    minitems: 1
+    maxitems: 1

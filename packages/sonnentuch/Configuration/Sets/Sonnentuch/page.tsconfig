@@ -35,7 +35,7 @@ TCEFORM {
   }
 }
 
-# The news and product templates render the page title as h1, the hero would add a second one.
+# The news and product templates render the page title as h1, the hero and page head would add a second one.
 [page["doktype"] in [1795525600, 1795537544]]
-  TCEFORM.tt_content.CType.removeItems := addToList(variabel_hero)
+  TCEFORM.tt_content.CType.removeItems := addToList(variabel_hero, variabel_pagehead)
 [END]

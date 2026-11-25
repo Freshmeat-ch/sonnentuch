@@ -1,0 +1,26 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Preview"/>
+
+<f:comment>Empty on purpose: suppresses the core header, the title is shown next to the image.</f:comment>
+<f:section name="Header"></f:section>
+
+<f:section name="Content">
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
+        <div style="display:grid; grid-template-columns: fit-content(400px) 1fr; grid-gap:16px;">
+            <f:image image="{data.image.0}" width="200c" height="200c" style="border-radius:50%; object-fit:cover;"/>
+            <div>
+                <p style="margin:0; font-weight:bold;">{data.header}</p>
+                <f:if condition="{data.bodytext}">
+                    <p style="margin:8px 0 0; font-size:12px; color:#6b7280;">{data.bodytext -> f:format.crop(maxCharacters: 120, append: '…')}</p>
+                </f:if>
+            </div>
+        </div>
+    </be:link.editRecord>
+</f:section>
+
+</html>

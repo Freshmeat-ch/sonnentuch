@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/page-head">
+    <body>
+      <trans-unit id="title">
+        <source>Page head</source>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Page title with lead text and photo in the circle (sub pages)</source>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+      </trans-unit>
+      <trans-unit id="bodytext.label">
+        <source>Lead text</source>
+      </trans-unit>
+      <trans-unit id="image.label">
+        <source>Image</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
