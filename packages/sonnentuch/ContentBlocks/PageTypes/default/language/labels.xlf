@@ -6,7 +6,19 @@
         <source>Standard</source>
       </trans-unit>
       <trans-unit id="tabs.page_image">
+        <source>Overview</source>
+      </trans-unit>
+      <trans-unit id="media.label">
         <source>Image</source>
+      </trans-unit>
+      <trans-unit id="media.description">
+        <source>Tile in category overviews and sliders.</source>
+      </trans-unit>
+      <trans-unit id="overview_text.label">
+        <source>Short text</source>
+      </trans-unit>
+      <trans-unit id="overview_text.description">
+        <source>Below the tile in the products overview.</source>
       </trans-unit>
       <trans-unit id="tabs.display">
         <source>Display</source>
@@ -16,6 +28,9 @@
       </trans-unit>
       <trans-unit id="breadcrumb.description">
         <source>Path above the content, on the background of the first element (white or sand). Product and news pages always have one.</source>
+      </trans-unit>
+      <trans-unit id="preview.no_overview_text">
+        <source>No short text</source>
       </trans-unit>
     </body>
   </file>

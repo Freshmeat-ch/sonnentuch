@@ -1,6 +1,7 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 
@@ -9,9 +10,22 @@
     <f:render partial="Backend/BreadcrumbPill" arguments="{title: data.title, editUid: data.uid}" />
 </f:if>
 
-<f:if condition="{data.media}">
-    <be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="media">
-        <f:image image="{data.media.0}" width="200c" height="200c" style="display:block; margin-bottom:1rem; border-radius:12px; object-fit:cover;"/>
+<f:comment>Image and short text of the tile in overviews, laid out like the product and news previews.</f:comment>
+<f:if condition="{data.media} || {data.overview_text}">
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="media,variabel_default_overview_text">
+        <div style="display:grid; grid-template-columns: fit-content(400px) 1fr; grid-gap:16px; margin-bottom:1rem;">
+            <f:if condition="{data.media}">
+                <f:then><f:image image="{data.media.0}" width="200c" height="200c" style="border-radius:12px; object-fit:cover;"/></f:then>
+                <f:else><span style="display:block; width:200px; height:200px; border-radius:12px; background:#f3f4f6;"></span></f:else>
+            </f:if>
+            <div>
+                <p style="margin:0; font-size:12px; font-weight:bold; text-transform:uppercase;"><f:translate key="{cb:languagePath()}:tabs.page_image"/></p>
+                <f:if condition="{data.overview_text}">
+                    <f:then><p style="margin:8px 0 0;">{data.overview_text -> f:format.nl2br()}</p></f:then>
+                    <f:else><p style="margin:8px 0 0; color:#9ca3af;"><f:translate key="{cb:languagePath()}:preview.no_overview_text"/></p></f:else>
+                </f:if>
+            </div>
+        </div>
     </be:link.editRecord>
 </f:if>
 

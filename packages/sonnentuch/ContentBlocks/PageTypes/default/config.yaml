@@ -7,6 +7,10 @@ fields:
     useExistingField: true
     maxitems: 1
     allowed: common-image-types
+  # Text below the tile in the products overview. Not the abstract: that turns a category into a teaser in the megamenu.
+  - identifier: overview_text
+    type: Textarea
+    rows: 3
   - identifier: display
     type: Tab
   - identifier: breadcrumb

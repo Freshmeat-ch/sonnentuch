@@ -7,8 +7,24 @@
         <target>Standard</target>
       </trans-unit>
       <trans-unit id="tabs.page_image">
+        <source>Overview</source>
+        <target>Übersicht</target>
+      </trans-unit>
+      <trans-unit id="media.label">
         <source>Image</source>
         <target>Bild</target>
+      </trans-unit>
+      <trans-unit id="media.description">
+        <source>Tile in category overviews and sliders.</source>
+        <target>Kachel in Kategorie-Übersichten und Slidern.</target>
+      </trans-unit>
+      <trans-unit id="overview_text.label">
+        <source>Short text</source>
+        <target>Kurztext</target>
+      </trans-unit>
+      <trans-unit id="overview_text.description">
+        <source>Below the tile in the products overview.</source>
+        <target>Unter der Kachel in der Produktübersicht.</target>
       </trans-unit>
       <trans-unit id="tabs.display">
         <source>Display</source>
@@ -21,6 +37,10 @@
       <trans-unit id="breadcrumb.description">
         <source>Path above the content, on the background of the first element (white or sand). Product and news pages always have one.</source>
         <target>Pfad über dem Inhalt, auf dem Hintergrund des ersten Elements (weiss oder sand). Produkt- und News-Seiten haben immer einen.</target>
+      </trans-unit>
+      <trans-unit id="preview.no_overview_text">
+        <source>No short text</source>
+        <target>Kein Kurztext</target>
       </trans-unit>
     </body>
   </file>
