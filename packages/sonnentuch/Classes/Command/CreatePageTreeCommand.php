@@ -127,6 +127,7 @@ final class CreatePageTreeCommand extends Command
             ['title' => 'Fachhändlerbereich', 'shortcut' => 'fachhaendlerbereich'],
         ]],
         ['key' => 'suchindex', 'title' => 'Suchindex', 'doktype' => PageRepository::DOKTYPE_SYSFOLDER],
+        ['key' => 'farben', 'title' => 'Farben', 'doktype' => PageRepository::DOKTYPE_SYSFOLDER],
     ];
 
     /** @var array<string, string> page key => NEW id */

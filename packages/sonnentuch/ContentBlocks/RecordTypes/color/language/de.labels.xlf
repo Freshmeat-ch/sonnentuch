@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/color">
+    <body>
+      <trans-unit id="title">
+        <source>Colour</source>
+        <target>Farbe</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Colour of metal parts, selectable in technical data</source>
+        <target>Farbe der Metallteile, auswählbar in den technischen Daten</target>
+      </trans-unit>
+      <trans-unit id="name.label">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="note.label">
+        <source>Note</source>
+        <target>Hinweis</target>
+      </trans-unit>
+      <trans-unit id="note.description">
+        <source>E.g. «RAL 9016» or «on request»</source>
+        <target>Z. B. «RAL 9016» oder «auf Anfrage»</target>
+      </trans-unit>
+      <trans-unit id="color.label">
+        <source>Colour</source>
+        <target>Farbe</target>
+      </trans-unit>
+      <trans-unit id="color.description">
+        <source>Empty shows a multicoloured circle, e.g. for «Sonderfarbe».</source>
+        <target>Leer zeigt einen mehrfarbigen Kreis, z. B. für «Sonderfarbe».</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

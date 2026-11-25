@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/color">
+    <body>
+      <trans-unit id="title">
+        <source>Colour</source>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Colour of metal parts, selectable in technical data</source>
+      </trans-unit>
+      <trans-unit id="name.label">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="note.label">
+        <source>Note</source>
+      </trans-unit>
+      <trans-unit id="note.description">
+        <source>E.g. «RAL 9016» or «on request»</source>
+      </trans-unit>
+      <trans-unit id="color.label">
+        <source>Colour</source>
+      </trans-unit>
+      <trans-unit id="color.description">
+        <source>Empty shows a multicoloured circle, e.g. for «Sonderfarbe».</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

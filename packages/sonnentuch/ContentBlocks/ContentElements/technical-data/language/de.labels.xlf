@@ -66,21 +66,9 @@
         <source>Colours</source>
         <target>Farben</target>
       </trans-unit>
-      <trans-unit id="entries.colors.name.label">
-        <source>Name</source>
-        <target>Name</target>
-      </trans-unit>
-      <trans-unit id="entries.colors.note.label">
-        <source>Note</source>
-        <target>Hinweis</target>
-      </trans-unit>
-      <trans-unit id="entries.colors.color.label">
-        <source>Colour</source>
-        <target>Farbe</target>
-      </trans-unit>
-      <trans-unit id="entries.colors.color.description">
-        <source>Empty shows a multicoloured circle, e.g. for «Sonderfarbe».</source>
-        <target>Leer zeigt einen mehrfarbigen Kreis, z. B. für «Sonderfarbe».</target>
+      <trans-unit id="entries.colors.description">
+        <source>Colours are maintained in the folder «Farben».</source>
+        <target>Die Farben werden im Ordner «Farben» gepflegt.</target>
       </trans-unit>
     </body>
   </file>

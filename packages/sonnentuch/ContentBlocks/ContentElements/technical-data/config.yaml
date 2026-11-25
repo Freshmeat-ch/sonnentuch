@@ -41,6 +41,19 @@ fields:
           - identifier: label
             type: Text
             required: true
+            # Suggestions only: the labels depend on the product category and stay editable.
+            valuePicker:
+              items:
+                - label: 'min. Breite/Höhe'
+                  value: 'min. Breite/Höhe'
+                - label: 'max. Breite/Höhe'
+                  value: 'max. Breite/Höhe'
+                - label: 'min. Breite/Ausladung'
+                  value: 'min. Breite/Ausladung'
+                - label: 'max. Breite/Ausladung'
+                  value: 'max. Breite/Ausladung'
+                - label: 'Neigung'
+                  value: 'Neigung'
           - identifier: value
             type: Text
             required: true
@@ -53,19 +66,31 @@ fields:
           - identifier: text
             type: Text
             required: true
+            # Recurring lines of «Lieferumfang» and «Optional erhältlich» on the current site; copied, not linked.
+            valuePicker:
+              items:
+                - label: 'Stoff aus Sonnentuch-Kollektionen'
+                  value: 'Stoff aus Sonnentuch-Kollektionen'
+                - label: 'Walzenrohr'
+                  value: 'Walzenrohr'
+                - label: 'Gelenkarme'
+                  value: 'Gelenkarme'
+                - label: 'Markisenkurbel bis 1600 mm'
+                  value: 'Markisenkurbel bis 1600 mm'
+                - label: 'Elektroantriebe'
+                  value: 'Elektroantriebe'
+                - label: 'Wandtaster, Funkmotoren, Funksender, Sonnen-, Wind- und Regensensoren'
+                  value: 'Wandtaster, Funkmotoren, Funksender, Sonnen-, Wind- und Regensensoren'
+                - label: 'Volant'
+                  value: 'Volant'
+                - label: 'Schutzdach'
+                  value: 'Schutzdach'
+                - label: 'Mechanisch gekuppelte Anlage'
+                  value: 'Mechanisch gekuppelte Anlage'
       - identifier: colors
-        type: Collection
-        table: variabel_technicaldata_colors
+        type: Select
+        renderType: selectMultipleSideBySide
         displayCond: 'FIELD:entry_type:=:colors'
-        labelField:
-          - name
-          - note
-        fields:
-          - identifier: name
-            type: Text
-            required: true
-          - identifier: note
-            type: Text
-          # Empty shows the multicoloured gradient of a special colour (Figma «Sonderfarbe»).
-          - identifier: color
-            type: Color
+        foreign_table: tx_sonnentuch_color
+        foreign_table_where: 'AND {#tx_sonnentuch_color}.{#sys_language_uid} IN (-1, 0) ORDER BY tx_sonnentuch_color.sorting'
+        minitems: 1

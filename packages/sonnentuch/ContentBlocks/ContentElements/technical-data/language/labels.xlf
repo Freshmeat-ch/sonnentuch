@@ -50,17 +50,8 @@
       <trans-unit id="entries.colors.label">
         <source>Colours</source>
       </trans-unit>
-      <trans-unit id="entries.colors.name.label">
-        <source>Name</source>
-      </trans-unit>
-      <trans-unit id="entries.colors.note.label">
-        <source>Note</source>
-      </trans-unit>
-      <trans-unit id="entries.colors.color.label">
-        <source>Colour</source>
-      </trans-unit>
-      <trans-unit id="entries.colors.color.description">
-        <source>Empty shows a multicoloured circle, e.g. for «Sonderfarbe».</source>
+      <trans-unit id="entries.colors.description">
+        <source>Colours are maintained in the folder «Farben».</source>
       </trans-unit>
     </body>
   </file>

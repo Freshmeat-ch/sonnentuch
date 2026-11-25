@@ -1,0 +1,14 @@
+name: variabel/color
+table: tx_sonnentuch_color
+labelField:
+  - name
+  - note
+fields:
+  - identifier: name
+    type: Text
+    required: true
+  - identifier: note
+    type: Text
+  # Empty shows the multicoloured gradient of a special colour (Figma «Sonderfarbe»).
+  - identifier: color
+    type: Color
