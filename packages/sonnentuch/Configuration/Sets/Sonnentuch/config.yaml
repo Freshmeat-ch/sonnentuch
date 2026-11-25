@@ -1,5 +1,6 @@
 name: variabel/sonnentuch
 label: Sonnentuch Template
 dependencies:
+  - variabel/download
   - typo3/seo-sitemap
   - tpwd/ke_search

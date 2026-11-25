@@ -1,0 +1,2 @@
+# Shared partials of the download Content Blocks; above the sitepackage (0), below a block's own (20).
+lib.contentBlock.partialRootPaths.5 = EXT:download/Resources/Private/Templates/Partials/

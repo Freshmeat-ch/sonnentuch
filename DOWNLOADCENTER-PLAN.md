@@ -194,7 +194,8 @@ Namespace `Variabel\Download`): Route, ViewHelper, Namensregel und die Content B
 - Rendering serverseitig über FAL (`Folder::getSubfolders()` / `getFiles()`), Unterordner rekursiv.
   Gecacht mit kurzer Lebensdauer, damit per SFTP hochgeladene Dateien nach der Indexierung (4.5) erscheinen.
 - Darstellung im bestehenden Design: das Akkordeon (`details[data-accordion]`) und die Dateizeilen aus
-  `variabel_downloads` übernommen; ein gemeinsames Partial erst beim dritten Verwender (Zeichnungen).
+  `variabel_downloads` übernommen; die Dateizeile ist ein gemeinsames Partial (`Download/File`) der Extension,
+  registriert über ihr Site Set `variabel/download`.
 - Anzeigename (`DownloadName`): Datei-Titel aus den Metadaten, sonst Name ohne Sortierpräfix
   (1–2 Ziffern mit `_` oder Leerzeichen, ein Grossbuchstabe mit `_`) und `_` → Leerzeichen. Gilt für Dateien und
   Ordner. Die alte Regel «alles vor dem ersten `_` weg» zerstörte Namen wie `TYP_S` oder `Columbus_B92`.

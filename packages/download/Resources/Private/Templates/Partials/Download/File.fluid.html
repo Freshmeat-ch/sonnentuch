@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>File row of the download lists (Figma «Downloads»). Params: href, title, extension.
+    Hover: light-yellow row like the megamenu rows.</f:comment>
+<li>
+    <a class="flex items-center gap-3.5 px-4 py-3 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" href="{href}" download>
+        <svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4v11M8 10.5l4.5 4.5 4.5-4.5M5 19h14"/></svg>
+        <span class="flex-1">{title}</span>
+        <span class="text-caption text-slate uppercase">{extension}</span>
+    </a>
+</li>
+</html>
