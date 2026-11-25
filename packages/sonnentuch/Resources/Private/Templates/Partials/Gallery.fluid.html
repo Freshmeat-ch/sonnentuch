@@ -2,16 +2,23 @@
 <f:comment>
     Images of product and news pages. gallery.js turns both strips into endless carousels: arrows, thumbnails, swiping and trackpad
     move them one image at a time, never back across all images (Figma note «Bilderslider»).
-    A single image needs no carousel and shows on its own. Params: images
+    A single image needs no carousel and shows on its own. Params: images, lightbox (the large images open the lightbox,
+    like the gallery element; lightbox.js skips the copies the carousel makes)
 </f:comment>
 <f:variable name="count" value="{images -> f:count()}" />
 <f:if condition="{count} > 1">
     <f:then>
         <div class="flex min-w-0 flex-col gap-2 sm:gap-4 xl:flex-1" data-gallery>
             <div class="relative aspect-4/3 overflow-hidden bg-line">
-                <ul class="gallery-track h-full" data-gallery-track>
+                <ul class="gallery-track h-full" data-gallery-track{f:if(condition: lightbox, then: ' data-lightbox-group')}>
                     <f:for each="{images}" as="image" iteration="iteration">
-                        <li><f:image image="{image}" width="1360c" height="1020c" loading="{f:if(condition: iteration.isFirst, then: 'eager', else: 'lazy')}" class="pointer-events-none size-full object-cover" /></li>
+                        <f:variable name="slide"><f:image image="{image}" width="1360c" height="1020c" loading="{f:if(condition: iteration.isFirst, then: 'eager', else: 'lazy')}" class="pointer-events-none size-full object-cover" /></f:variable>
+                        <li>
+                            <f:if condition="{lightbox}">
+                                <f:then><a class="block size-full" href="{f:uri.image(image: image, maxWidth: 1920, maxHeight: 1920)}" draggable="false" aria-haspopup="dialog" data-lightbox data-caption="{image.description}">{slide -> f:format.raw()}</a></f:then>
+                                <f:else>{slide -> f:format.raw()}</f:else>
+                            </f:if>
+                        </li>
                     </f:for>
                 </ul>
                 <button class="gallery-arrow left-3 sm:left-5" type="button" data-gallery-prev aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:gallery.previous')}">
@@ -35,7 +42,11 @@
         <f:comment>Without image the grey area stays, like the product cards (photos are still missing for some products).</f:comment>
         <div class="aspect-4/3 overflow-hidden bg-line xl:flex-1">
             <f:if condition="{images.0}">
-                <f:image image="{images.0}" width="1360c" height="1020c" class="size-full object-cover" />
+                <f:variable name="single"><f:image image="{images.0}" width="1360c" height="1020c" class="size-full object-cover" /></f:variable>
+                <f:if condition="{lightbox}">
+                    <f:then><a class="block size-full" href="{f:uri.image(image: images.0, maxWidth: 1920, maxHeight: 1920)}" draggable="false" aria-haspopup="dialog" data-lightbox data-caption="{images.0.description}">{single -> f:format.raw()}</a></f:then>
+                    <f:else>{single -> f:format.raw()}</f:else>
+                </f:if>
             </f:if>
         </div>
     </f:else>

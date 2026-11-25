@@ -111,11 +111,12 @@ function initGallery(gallery) {
     go(0);
   });
 
-  // A drag that ends on a thumbnail must not also count as a click on it.
+  // A drag that ends on a thumbnail or a lightbox link must not also count as a click on it.
   gallery.addEventListener('click', (event) => {
     if (!dragged) return;
     dragged = false;
     event.stopPropagation();
+    event.preventDefault();
   }, true);
 
   // Trackpads send a stream of wheel events per gesture (plus inertia); one gesture moves one image.

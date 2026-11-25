@@ -34,8 +34,13 @@ export function initLightbox() {
     if (!link) return;
     event.preventDefault();
     const group = link.closest('[data-lightbox-group]');
-    links = group ? [...group.querySelectorAll('a[data-lightbox]')] : [link];
-    show(links.indexOf(link));
+    // The product/news gallery copies its slides for the endless carousel; each image counts once.
+    const unique = new Map();
+    (group ? [...group.querySelectorAll('a[data-lightbox]')] : [link]).forEach((item) => {
+      if (!unique.has(item.href)) unique.set(item.href, item);
+    });
+    links = [...unique.values()];
+    show(links.findIndex((item) => item.href === link.href));
     dialog.showModal();
   });
 
