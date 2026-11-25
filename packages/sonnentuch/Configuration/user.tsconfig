@@ -3,3 +3,6 @@ setup {
   override.contextualRecordEdit = 0
   fields.contextualRecordEdit.disabled = 1
 }
+
+# Page ids in the page tree, to match pages with TSconfig, links and logs.
+options.pageTree.showPageIdWithTitle = 1
