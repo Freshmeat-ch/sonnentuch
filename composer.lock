@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a57707f0a2a726409f4741fe36967340",
+    "content-hash": "3c5e4ba55d9ffc1e7fa22cfcccee9c47",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -8117,6 +8117,44 @@
             "published-time": "2026-08-31T07:22:53+00:00"
         },
         {
+            "name": "variabel/download",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "./packages/download",
+                "reference": "d7cfef53c9f5a32cdcc9b715d0b3974335df0f6d"
+            },
+            "require": {
+                "friendsoftypo3/content-blocks": "^2.4",
+                "typo3/cms-core": "^14.3",
+                "typo3/cms-frontend": "^14.3"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "download"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Variabel\\Download\\": "Classes"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Cornel Widmer",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Downloads from fileadmin/downloads: protected delivery, folder listings, download center",
+            "transport-options": {
+                "relative": true
+            }
+        },
+        {
             "name": "variabel/sonnentuch",
             "version": "dev-main",
             "dist": {
@@ -9745,6 +9783,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
+        "variabel/download": 20,
         "variabel/sonnentuch": 20
     },
     "prefer-stable": false,

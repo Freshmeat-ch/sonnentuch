@@ -1,0 +1,63 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:dl="http://typo3.org/ns/Variabel/Download/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>Folder downloads: layout and rows as in «Downloads» (Figma «Downloads»). Files of the folder itself
+    come first as a plain list, each subfolder is an accordion entry, nested as deep as the folders go.
+    The first top entry starts open.</f:comment>
+<dl:folderDownloads folder="{data.folder}" fileTypes="{data.file_types}" as="tree">
+    <f:if condition="{tree}">
+        <section class="py-section" aria-labelledby="c{data.uid}-title">
+            <div class="container-page flex flex-col gap-8 lg:flex-row lg:gap-12 xl:gap-20">
+                <div class="flex flex-col gap-4 lg:w-90 lg:shrink-0">
+                    <h2 id="c{data.uid}-title">{data.header}</h2>
+                    <f:if condition="{data.bodytext}">
+                        <p class="text-secondary">{data.bodytext -> f:format.nl2br()}</p>
+                    </f:if>
+                </div>
+
+                <div class="min-w-0 flex-1">
+                    <f:render section="Content" arguments="{node: tree, group: '{data.uid}-{tree.key}', openFirst: 1}"/>
+                </div>
+            </div>
+        </section>
+    </f:if>
+</dl:folderDownloads>
+
+<f:section name="Content">
+    <f:if condition="{node.files}">
+        <ul class="pt-1">
+            <f:for each="{node.files}" as="entry">
+                <f:comment>Hover: light-yellow row like the megamenu rows.</f:comment>
+                <li>
+                    <a class="flex items-center gap-3.5 px-4 py-3 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" href="{dl:downloadUri(file: entry.file)}" download>
+                        <svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4v11M8 10.5l4.5 4.5 4.5-4.5M5 19h14"/></svg>
+                        <span class="flex-1">{entry.title}</span>
+                        <span class="text-caption text-slate uppercase">{entry.extension}</span>
+                    </a>
+                </li>
+            </f:for>
+        </ul>
+    </f:if>
+    <f:for each="{node.folders}" as="folder" iteration="iteration">
+        <f:comment>Open: grey head (Figma #CECDCA, here the line grey). Entries of one level share a name,
+            so only one of them is open at a time.</f:comment>
+        <details class="group/accordion border-t border-line last:border-b" data-accordion name="downloads-{group}"{f:if(condition: '{openFirst} && {iteration.isFirst}', then: ' open')}>
+            <summary class="flex cursor-pointer items-center justify-between gap-6 px-4 py-3.5 text-lead transition-colors group-open/accordion:bg-line">
+                {folder.title}
+                <svg class="size-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M3 10h14"/>
+                    <path class="group-open/accordion:hidden" d="M10 3v14"/>
+                </svg>
+            </summary>
+            <f:comment>Padding on the inner box: accordion.js animates the outer height to 0. Nested levels are indented.</f:comment>
+            <div>
+                <div class="{f:if(condition: folder.folders, then: 'pb-4 ')}pl-4">
+                    <f:render section="Content" arguments="{node: folder, group: '{group}-{folder.key}', openFirst: 0}"/>
+                </div>
+            </div>
+        </details>
+    </f:for>
+</f:section>
+</html>

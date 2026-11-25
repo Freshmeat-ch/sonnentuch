@@ -1,0 +1,27 @@
+{
+	"name": "variabel/download",
+	"type": "typo3-cms-extension",
+	"description": "Downloads from fileadmin/downloads: protected delivery, folder listings, download center",
+	"license": "proprietary",
+	"require": {
+		"typo3/cms-core": "^14.3",
+		"typo3/cms-frontend": "^14.3",
+		"friendsoftypo3/content-blocks": "^2.4"
+	},
+	"authors": [
+		{
+			"name": "Cornel Widmer",
+			"role": "Developer"
+		}
+	],
+	"autoload": {
+		"psr-4": {
+			"Variabel\\Download\\": "Classes"
+		}
+	},
+	"extra": {
+		"typo3/cms": {
+			"extension-key": "download"
+		}
+	}
+}

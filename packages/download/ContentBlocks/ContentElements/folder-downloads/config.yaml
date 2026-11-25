@@ -1,0 +1,25 @@
+name: variabel/folder-downloads
+typeName: variabel_folderdownloads
+group: sonnentuch_product
+prefixFields: true
+prefixType: full
+# Shows a folder of fileadmin/downloads/ as it is: editors add, rename and sort files there
+# (also by SFTP), the element follows. Subfolders become accordion entries.
+fields:
+  - identifier: header
+    useExistingField: true
+    required: true
+  - identifier: bodytext
+    useExistingField: true
+    rows: 2
+  - identifier: folder
+    type: Folder
+    relationship: manyToOne
+    minitems: 1
+    maxitems: 1
+    elementBrowserEntryPoints:
+      _default: '1:/downloads/'
+  - identifier: file_types
+    type: Text
+    default: pdf
+    size: 20

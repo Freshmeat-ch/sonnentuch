@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Variabel\Sonnentuch\Middleware;
+namespace Variabel\Download\Middleware;
 
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -10,6 +10,8 @@ use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use TYPO3\CMS\Core\Resource\Exception\FileDoesNotExistException;
 use TYPO3\CMS\Core\Resource\File;
+use TYPO3\CMS\Core\Resource\FileInterface;
+use TYPO3\CMS\Core\Resource\FileReference;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
 use TYPO3\CMS\Frontend\Controller\ErrorController;
 
@@ -28,6 +30,18 @@ final readonly class DownloadRoute implements MiddlewareInterface
         private ResourceFactory $resourceFactory,
         private ErrorController $errorController,
     ) {}
+
+    public static function uriFor(FileInterface $file): string
+    {
+        // A file reference has its own uid, the route needs the file's.
+        if ($file instanceof FileReference) {
+            $file = $file->getOriginalFile();
+        }
+        if (!$file instanceof File || !self::isDownload($file)) {
+            return (string)$file->getPublicUrl();
+        }
+        return '/download/' . $file->getUid() . '/' . rawurlencode($file->getName());
+    }
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
@@ -51,12 +65,15 @@ final readonly class DownloadRoute implements MiddlewareInterface
             return null;
         }
         // Any other uid would turn the route into a reader for the whole fileadmin.
-        if ($file->getStorage()->getUid() !== self::STORAGE_UID
-            || !str_starts_with($file->getIdentifier(), self::FOLDER)
-            || $file->isMissing()
-        ) {
+        if (!self::isDownload($file) || $file->isMissing()) {
             return null;
         }
         return $file;
+    }
+
+    private static function isDownload(File $file): bool
+    {
+        return $file->getStorage()->getUid() === self::STORAGE_UID
+            && str_starts_with($file->getIdentifier(), self::FOLDER);
     }
 }

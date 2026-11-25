@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/folder-downloads">
+    <body>
+      <trans-unit id="title">
+        <source>Folder downloads</source>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>All files of a folder in fileadmin/downloads, subfolders in an accordion</source>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+      </trans-unit>
+      <trans-unit id="bodytext.label">
+        <source>Text</source>
+      </trans-unit>
+      <trans-unit id="folder.label">
+        <source>Folder</source>
+      </trans-unit>
+      <trans-unit id="folder.description">
+        <source>New, renamed or deleted files in the folder appear automatically. A leading number or capital with «_» (07_, A_) only sorts and is not shown.</source>
+      </trans-unit>
+      <trans-unit id="file_types.label">
+        <source>File types</source>
+      </trans-unit>
+      <trans-unit id="file_types.description">
+        <source>Comma-separated, e.g. «pdf» or «pdf,rtf». Empty shows all files.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

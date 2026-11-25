@@ -1,4 +1,8 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:dl="http://typo3.org/ns/Variabel/Download/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
 <f:comment>Downloads (Figma «Downloads»). Only one group is open at a time (Figma note, the shared name does it),
     the first starts open.</f:comment>
 <section class="py-section" aria-labelledby="c{data.uid}-title">
@@ -28,7 +32,7 @@
                             <f:for each="{group.files}" as="file">
                                 <f:comment>Hover: light-yellow row like the megamenu rows.</f:comment>
                                 <li>
-                                    <a class="flex items-center gap-3.5 px-4 py-3 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" href="{file.publicUrl}" download>
+                                    <a class="flex items-center gap-3.5 px-4 py-3 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" href="{dl:downloadUri(file: file)}" download>
                                         <svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4v11M8 10.5l4.5 4.5 4.5-4.5M5 19h14"/></svg>
                                         <span class="flex-1">{f:if(condition: file.title, then: file.title, else: file.nameWithoutExtension)}</span>
                                         <span class="text-caption text-slate uppercase">{file.extension}</span>

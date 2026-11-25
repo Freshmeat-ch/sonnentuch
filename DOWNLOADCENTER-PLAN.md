@@ -183,18 +183,23 @@ und das DB-Passwort wechseln. `sym.php` (bricht sofort mit «DEAKTIVIERT» ab) k
 
 ### 4.1 Ein Content Block «Ordner-Downloads»
 
-`variabel/folder-downloads` (Name offen) im Sitepackage, analog zu den bestehenden Content Blocks:
+Alles rund um Downloads liegt in der eigenen Extension **`download`** (`packages/download`, `variabel/download`,
+Namespace `Variabel\Download`): Route, ViewHelper, Namensregel und die Content Blocks «Ordner-Downloads»
+(`variabel/folder-downloads`) und «Downloads» (`variabel/downloads`, aus dem Sitepackage umgezogen).
 
 - Feld **Ordner** (`type: Folder`, ein Ordner) statt «irgendeine Datei».
 - Feld **Darstellung** (Select): `list` (Dateiliste, Unterordner als Akkordeon) / `drawings` (technische
-  Zeichnungen, 4.4). Ersetzt die Pfad-Magie.
+  Zeichnungen, 4.4). Ersetzt die Pfad-Magie. Kommt erst mit Schritt 4, solange es nur `list` gibt, fehlt das Feld.
 - Feld **Dateitypen** (Text, Default `pdf`): Filter für die gemischten Produktordner. Leer = alle Dateien.
 - Rendering serverseitig über FAL (`Folder::getSubfolders()` / `getFiles()`), Unterordner rekursiv.
   Gecacht mit kurzer Lebensdauer, damit per SFTP hochgeladene Dateien nach der Indexierung (4.5) erscheinen.
 - Darstellung im bestehenden Design: das Akkordeon (`details[data-accordion]`) und die Dateizeilen aus
-  `variabel_downloads` wiederverwenden (Partial, sobald es zwei Verwender gibt).
-- Anzeigename: Datei-Titel aus den Metadaten, sonst Dateiname mit den bestehenden Regeln
-  (`N_`/`NN_` weg, auch einstellig; `_` → Leerzeichen) – einmal sauber in einer Klasse.
+  `variabel_downloads` übernommen; ein gemeinsames Partial erst beim dritten Verwender (Zeichnungen).
+- Anzeigename (`DownloadName`): Datei-Titel aus den Metadaten, sonst Name ohne Sortierpräfix
+  (1–2 Ziffern mit `_` oder Leerzeichen, ein Grossbuchstabe mit `_`) und `_` → Leerzeichen. Gilt für Dateien und
+  Ordner. Die alte Regel «alles vor dem ersten `_` weg» zerstörte Namen wie `TYP_S` oder `Columbus_B92`.
+- Reihenfolge wie live: Dateien natürlich (`natsort`), Ordner Zeichen für Zeichen, Grossbuchstaben zuerst
+  (über alle 193 Ordner gegen den alten Code geprüft: keine Abweichung).
 - Systemdateien (`.*`, `Thumbs.db`) ausblenden.
 - Alle Links zeigen auf die Download-Route (4.2), nie direkt auf `/fileadmin/downloads/…`.
 
@@ -219,7 +224,7 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
   - Lokal (ddev, Apache + PHP-FPM) fehlt in allen PHP-Antworten der `Content-Length`-Header, auch ohne TYPO3.
     Beim Deployment auf dem Live-Server mit `curl -I` auf eine Download-URL prüfen.
   - Download-Links in den Listen zeigen auch bei Bildern auf die Route, damit sie gezählt werden.
-- **Download-Route** (PSR-15-Middleware im Sitepackage, z.B. `/download/{fileUid}/{dateiname}`):
+- **Download-Route** (PSR-15-Middleware in der Extension `download`, z.B. `/download/{fileUid}/{dateiname}`):
   1. Datei per UID laden, prüfen, dass sie unter `fileadmin/downloads/` liegt (sonst 404).
   2. Liegt sie unter `3_DOWNLOADCENTER/`: eingeloggter FE-User nötig, sonst 403 bzw. Redirect auf die Login-Seite.
   3. Statistik-Zeile schreiben (4.3).

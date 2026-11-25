@@ -4,5 +4,7 @@ includes:
 parameters:
 	level: 8
 	paths:
+		- packages/download/Classes
+		- packages/download/Configuration
 		- packages/sonnentuch/Classes
 		- packages/sonnentuch/Configuration
