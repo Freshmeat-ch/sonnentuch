@@ -227,7 +227,8 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
   - Download-Links in den Listen zeigen auch bei Bildern auf die Route, damit sie gezählt werden.
 - **Download-Route** (PSR-15-Middleware in der Extension `download`, z.B. `/download/{fileUid}/{dateiname}`):
   1. Datei per UID laden, prüfen, dass sie unter `fileadmin/downloads/` liegt (sonst 404).
-  2. Liegt sie unter `3_DOWNLOADCENTER/`: eingeloggter FE-User nötig, sonst 403 bzw. Redirect auf die Login-Seite.
+  2. Liegt sie unter `3_DOWNLOADCENTER/`: eingeloggter FE-User nötig, sonst 303 auf die Login-Seite (Site-Setting
+     `download.loginPage`). Die Prüfung kommt vor allem anderen, auch vor der 3D-Ansicht.
   3. Statistik-Zeile schreiben (4.3).
   4. Datei streamen (`Content-Disposition: attachment`, ausser bei 3D-HTML, 4.4), mit korrektem
      `Content-Type` und `Content-Length`; Caching-Header: privat für geschützte Dateien.

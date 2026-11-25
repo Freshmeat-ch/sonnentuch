@@ -56,6 +56,9 @@
       <trans-unit id="lightbox.previous">
         <source>Previous image</source>
       </trans-unit>
+      <trans-unit id="login.welcome">
+        <source>Welcome to the download center</source>
+      </trans-unit>
       <trans-unit id="lightbox.next">
         <source>Next image</source>
       </trans-unit>

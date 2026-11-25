@@ -74,6 +74,10 @@
         <source>Previous image</source>
         <target>Vorheriges Bild</target>
       </trans-unit>
+      <trans-unit id="login.welcome">
+        <source>Welcome to the download center</source>
+        <target>Willkommen im Downloadcenter</target>
+      </trans-unit>
       <trans-unit id="lightbox.next">
         <source>Next image</source>
         <target>Nächstes Bild</target>

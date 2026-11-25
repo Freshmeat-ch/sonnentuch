@@ -8,23 +8,28 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
+use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Resource\Exception\FileDoesNotExistException;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\FileInterface;
 use TYPO3\CMS\Core\Resource\FileReference;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
+use TYPO3\CMS\Core\Site\Entity\Site;
+use TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication;
 use TYPO3\CMS\Frontend\Controller\ErrorController;
 
 /**
  * Serves files from fileadmin/downloads/ at /download/{uid}/{name}. The web server blocks direct
  * access to that folder (public/.htaccess), so this is the only way in. The name in the URL is
- * for people and search engines, the uid decides.
+ * for people and search engines, the uid decides. The download center needs a logged-in frontend
+ * user (any group, as on the old site).
  */
 final readonly class DownloadRoute implements MiddlewareInterface
 {
     private const PATH_PATTERN = '#^/download/(\d+)(?:/[^/]*)?$#';
     private const STORAGE_UID = 1;
     private const FOLDER = '/downloads/';
+    private const PROTECTED_FOLDER = '/downloads/3_DOWNLOADCENTER/';
     /**
      * 3D views are eDrawings exports: one HTML file with inline scripts, workers and data URIs, opened
      * in an iframe. The sandbox gives them an origin of their own, so even opened directly they cannot
@@ -64,11 +69,41 @@ final readonly class DownloadRoute implements MiddlewareInterface
             return $this->errorController->pageNotFoundAction($request, 'Download not found');
         }
 
-        if (strtolower($file->getExtension()) === self::VIEWER_EXTENSION) {
-            return $file->getStorage()->streamFile($file, false)
-                ->withHeader('Content-Security-Policy', self::VIEWER_POLICY);
+        $protected = self::isProtected($file);
+        if ($protected && !$this->isLoggedIn($request)) {
+            return $this->redirectToLogin($request);
         }
-        return $file->getStorage()->streamFile($file, true);
+
+        if (strtolower($file->getExtension()) === self::VIEWER_EXTENSION) {
+            $response = $file->getStorage()->streamFile($file, false)
+                ->withHeader('Content-Security-Policy', self::VIEWER_POLICY);
+        } else {
+            $response = $file->getStorage()->streamFile($file, true);
+        }
+        // Only the logged-in user may keep a copy, no shared cache.
+        return $protected ? $response->withHeader('Cache-Control', 'private, no-store') : $response;
+    }
+
+    private static function isProtected(File $file): bool
+    {
+        // FAL identifiers keep the case of the file system, the folder is matched as written there.
+        return str_starts_with($file->getIdentifier(), self::PROTECTED_FOLDER);
+    }
+
+    private function isLoggedIn(ServerRequestInterface $request): bool
+    {
+        $user = $request->getAttribute('frontend.user');
+        return $user instanceof FrontendUserAuthentication && is_array($user->user);
+    }
+
+    private function redirectToLogin(ServerRequestInterface $request): ResponseInterface
+    {
+        $site = $request->getAttribute('site');
+        if (!$site instanceof Site) {
+            return $this->errorController->accessDeniedAction($request, 'Download needs a login');
+        }
+        $loginPage = (int)$site->getSettings()->get('download.loginPage');
+        return new RedirectResponse((string)$site->getRouter()->generateUri($loginPage), 303);
     }
 
     private function findDownload(int $uid): ?File

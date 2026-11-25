@@ -6,6 +6,8 @@ sonnentuch:
     fabricGenerator: 46
     search: 66
     news: 64
+download:
+  loginPage: 65
 felogin:
   # Storage folder «Website-Benutzer», filled by sonnentuch:legacy:import-fe-users.
   pid: '93'

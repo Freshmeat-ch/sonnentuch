@@ -2,7 +2,8 @@
 <f:layout name="Felogin"/>
 
 <f:section name="Intro">
-    <h2><f:render partial="RenderLabelOrMessage" arguments="{key: 'success_header'}"/></h2>
+    <f:comment>Shown on every visit while logged in, so not felogin's «Login successful».</f:comment>
+    <h2><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:login.welcome"/></h2>
     <p class="text-secondary">
         <f:translate domain="felogin.messages" key="login_user_info" arguments="{0: user.username}"/>
     </p>

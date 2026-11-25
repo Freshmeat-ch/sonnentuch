@@ -1,0 +1,11 @@
+categories:
+  download:
+    label: 'Downloads'
+
+settings:
+  download.loginPage:
+    label: 'Login-Seite Downloadcenter'
+    description: 'Dateien in downloads/3_DOWNLOADCENTER/ gibt es nur mit Login; ohne Login leitet der Download hierhin.'
+    category: download
+    type: int
+    default: 0
