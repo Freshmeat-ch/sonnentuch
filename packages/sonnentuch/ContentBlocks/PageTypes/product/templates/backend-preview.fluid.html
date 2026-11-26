@@ -1,7 +1,6 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
-    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 
@@ -10,14 +9,7 @@
 <be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="variabel_product_product_type,abstract,variabel_product_advantages,media">
     <div style="display:grid; grid-template-columns: fit-content(400px) 1fr; grid-gap:16px; margin-bottom:1rem;">
         <f:if condition="{data.media}">
-            <f:comment>Only the first image is shown; the badge tells how many more the gallery has.</f:comment>
-            <f:variable name="imageCount" value="{data.media -> f:count()}" />
-            <span style="position:relative; display:inline-block;">
-                <f:image image="{data.media.0}" width="200c" height="200c" style="display:block; border-radius:12px; object-fit:cover;"/>
-                <f:if condition="{imageCount} > 1">
-                    <span style="position:absolute; right:8px; bottom:8px; display:flex; align-items:center; gap:5px; padding:3px 8px; border-radius:999px; background:rgb(26 23 27 / 80%); color:#fff; font-size:12px; font-weight:bold;"><core:icon identifier="actions-image" size="small" />+{imageCount - 1}</span>
-                </f:if>
-            </span>
+            <f:render partial="Backend/ImagePreview" arguments="{images: data.media}" />
         </f:if>
         <div>
             <p style="margin:0; font-size:12px; font-weight:bold; text-transform:uppercase;">{data.product_type}</p>

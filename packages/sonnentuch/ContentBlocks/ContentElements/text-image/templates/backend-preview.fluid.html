@@ -1,6 +1,7 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 
@@ -9,10 +10,19 @@
 <f:section name="Content">
     <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
         <div style="display:flex; gap:16px; align-items:flex-start;{f:if(condition: '{data.image_position} == left', then: ' flex-direction:row-reverse; justify-content:flex-end;')}">
-            <p style="margin:0; flex:1; font-size:12px; color:#6b7280;">{data.bodytext -> f:format.stripTags() -> f:format.crop(maxCharacters: 200, append: '…')}</p>
-            <f:image image="{data.image.0}" width="200" style="border-radius:12px;"/>
+            <f:comment>Line breaks and paragraph ends become spaces, otherwise stripTags glues the words together.</f:comment>
+            <p style="margin:0; flex:1; font-size:12px; color:#6b7280;">{data.bodytext -> f:replace(search: {0: '<br />', 1: '</p>'}, replace: {0: ' ', 1: ' '}) -> f:format.stripTags() -> f:format.crop(maxCharacters: 200, append: '…')}</p>
+            <f:render partial="Backend/ImagePreview" arguments="{images: data.image}" />
         </div>
     </be:link.editRecord>
+</f:section>
+
+<f:section name="Footer">
+    <f:comment>Elements from before the field have no image width; the frontend shows them as 1/2.</f:comment>
+    <f:variable name="imageWidth" value="{f:if(condition: data.image_width, then: data.image_width, else: '50')}" />
+    <f:translate key="{cb:languagePath()}:image_width.label"/>: <f:translate key="{cb:languagePath()}:image_width.items.{imageWidth}.label"/>
+    <f:if condition="{data.slider}"> &nbsp;|&nbsp; <f:translate key="{cb:languagePath()}:slider.label"/></f:if>
+    <f:if condition="{data.lightbox}"> &nbsp;|&nbsp; <f:translate key="{cb:languagePath()}:lightbox.label"/></f:if>
 </f:section>
 
 </html>

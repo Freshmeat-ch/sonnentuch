@@ -1,10 +1,34 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>Side by side from lg, 50/50; on small screens the image follows the text.</f:comment>
-<div class="container-page grid gap-10 py-section lg:grid-cols-2 lg:items-start xl:gap-18">
-    <div>
+<f:comment>Side by side from lg, the image takes 1/3, 1/2 or 2/3; on small screens the images follow the text. Several
+    images stand one below the other, or form the carousel of the product pages (Partials/Gallery) with «Slider».
+    Full class names per option, Tailwind only generates classes it finds in the source.</f:comment>
+<f:switch expression="{data.image_width}">
+    <f:case value="33"><f:variable name="grid" value="lg:grid-cols-3" /><f:variable name="textSpan" value="lg:col-span-2" /><f:variable name="imageSpan" value="" /></f:case>
+    <f:case value="66"><f:variable name="grid" value="lg:grid-cols-3" /><f:variable name="textSpan" value="" /><f:variable name="imageSpan" value=" lg:col-span-2" /></f:case>
+    <f:defaultCase><f:variable name="grid" value="lg:grid-cols-2" /><f:variable name="textSpan" value="" /><f:variable name="imageSpan" value="" /></f:defaultCase>
+</f:switch>
+<div class="container-page grid gap-10 py-section {grid} lg:items-start xl:gap-18">
+    <div class="{textSpan}">
         <f:render partial="ContentHeader" arguments="{data: data, class: 'mb-8 lg:mb-12'}" />
         <div class="rte">{data.bodytext -> f:format.html()}</div>
     </div>
-    <f:image image="{data.image.0}" width="1360" loading="lazy" class="w-full{f:if(condition: '{data.image_position} == left', then: ' lg:order-first')}" />
+    <div class="min-w-0{imageSpan}{f:if(condition: '{data.image_position} == left', then: ' lg:order-first')}">
+        <f:if condition="{data.slider} && {data.image -> f:count()} > 1">
+            <f:then>
+                <f:render partial="Gallery" arguments="{images: data.image, lightbox: data.lightbox}" />
+            </f:then>
+            <f:else>
+                <div class="flex flex-col gap-5 lg:gap-8"{f:if(condition: data.lightbox, then: ' data-lightbox-group')}>
+                    <f:for each="{data.image}" as="image">
+                        <f:variable name="picture"><f:image image="{image}" width="1360" loading="lazy" class="w-full" /></f:variable>
+                        <f:if condition="{data.lightbox}">
+                            <f:then><a class="block outline-offset-2 outline-charcoal focus-visible:outline-2" href="{f:uri.image(image: image, maxWidth: 1920, maxHeight: 1920)}" aria-haspopup="dialog" data-lightbox data-caption="{image.description}">{picture -> f:format.raw()}</a></f:then>
+                            <f:else>{picture -> f:format.raw()}</f:else>
+                        </f:if>
+                    </f:for>
+                </div>
+            </f:else>
+        </f:if>
+    </div>
 </div>
 </html>
