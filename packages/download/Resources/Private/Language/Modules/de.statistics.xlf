@@ -8,12 +8,12 @@
 				<target>Download-Statistik</target>
 			</trans-unit>
 			<trans-unit id="short_description">
-				<source>Downloads per period as CSV</source>
-				<target>Downloads pro Zeitraum als CSV</target>
+				<source>Downloads per period, searchable, as CSV</source>
+				<target>Downloads pro Zeitraum, durchsuchbar, als CSV</target>
 			</trans-unit>
 			<trans-unit id="description">
-				<source>Export the logged downloads of a period as CSV file. Entries older than one year are deleted.</source>
-				<target>Die protokollierten Downloads eines Zeitraums als CSV-Datei exportieren. Einträge, die älter als ein Jahr sind, werden gelöscht.</target>
+				<source>List and search the logged downloads of a period and export them as CSV file. Entries older than one year are deleted.</source>
+				<target>Die protokollierten Downloads eines Zeitraums auflisten, durchsuchen und als CSV-Datei exportieren. Einträge, die älter als ein Jahr sind, werden gelöscht.</target>
 			</trans-unit>
 			<trans-unit id="intro">
 				<source>Every download from fileadmin/downloads is logged, without IP address. Entries older than one year are deleted.</source>
@@ -27,6 +27,14 @@
 				<source>To (included)</source>
 				<target>Bis (inklusive)</target>
 			</trans-unit>
+			<trans-unit id="search">
+				<source>Search</source>
+				<target>Suche</target>
+			</trans-unit>
+			<trans-unit id="search.placeholder">
+				<source>File, page, username, name or company</source>
+				<target>Datei, Seite, Username, Name oder Firma</target>
+			</trans-unit>
 			<trans-unit id="show">
 				<source>Show</source>
 				<target>Anzeigen</target>
@@ -36,12 +44,48 @@
 				<target>CSV herunterladen</target>
 			</trans-unit>
 			<trans-unit id="count">
-				<source>Downloads from %2$s to %3$s: %1$d</source>
-				<target>Downloads vom %2$s bis %3$s: %1$d</target>
+				<source>%1$d downloads</source>
+				<target>%1$d Downloads</target>
 			</trans-unit>
 			<trans-unit id="invalid_range">
 				<source>Please enter both days as date.</source>
 				<target>Bitte beide Tage als Datum eingeben.</target>
+			</trans-unit>
+			<trans-unit id="column.date">
+				<source>Date</source>
+				<target>Datum</target>
+			</trans-unit>
+			<trans-unit id="column.file">
+				<source>File</source>
+				<target>Datei</target>
+			</trans-unit>
+			<trans-unit id="column.user">
+				<source>User</source>
+				<target>Benutzer</target>
+			</trans-unit>
+			<trans-unit id="column.page">
+				<source>Page</source>
+				<target>Seite</target>
+			</trans-unit>
+			<trans-unit id="pagination.first">
+				<source>First page</source>
+				<target>Erste Seite</target>
+			</trans-unit>
+			<trans-unit id="pagination.previous">
+				<source>Previous page</source>
+				<target>Vorherige Seite</target>
+			</trans-unit>
+			<trans-unit id="pagination.next">
+				<source>Next page</source>
+				<target>Nächste Seite</target>
+			</trans-unit>
+			<trans-unit id="pagination.last">
+				<source>Last page</source>
+				<target>Letzte Seite</target>
+			</trans-unit>
+			<trans-unit id="pagination.status">
+				<source>%1$d–%2$d, page %3$d of %4$d</source>
+				<target>%1$d–%2$d, Seite %3$d von %4$d</target>
 			</trans-unit>
 		</body>
 	</file>
