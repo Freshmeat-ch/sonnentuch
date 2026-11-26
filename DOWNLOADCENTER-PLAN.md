@@ -283,7 +283,8 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
 
 - Scheduler-Task «Dateiindex aktualisieren» (Core, `FileStorageIndexingTask`) alle 15 Minuten. Er indexiert
   den ganzen Speicher `fileadmin` (ein Ordner lässt sich nicht wählen), dauert aber nur rund 1 s. Neue Dateien
-  bekommen einen `sys_file`-Eintrag, gelöschte werden als «missing» markiert (die Route liefert dann 404).
+  bekommen einen `sys_file`-Eintrag (das macht FAL auch selbst beim Auflisten des Ordners), gelöschte werden als
+  «missing» markiert (die Route liefert dann 404); dafür ist der Task nötig.
   Der Task liegt nur in der DB und muss beim Go-live angelegt werden.
 - Seiten mit einem Ordner-Element werden höchstens 15 Minuten gecacht (`FolderDownloadsViewHelper`,
   `restrictMaximumLifetime(900)`), andere Seiten behalten die normale Cache-Dauer. Eine neue Datei erscheint
