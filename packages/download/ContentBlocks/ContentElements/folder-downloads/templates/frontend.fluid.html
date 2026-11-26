@@ -16,7 +16,10 @@
                     </f:if>
                 </div>
 
-                <div class="min-w-0 flex-1">
+                <div class="min-w-0 flex-1"{f:if(condition: data.search, then: ' data-download-filter')}>
+                    <f:if condition="{data.search}">
+                        <f:render partial="Download/Filter" arguments="{id: data.uid}"/>
+                    </f:if>
                     <f:render partial="Download/Folder" arguments="{node: tree, group: '{data.uid}-{tree.key}', openFirst: 1}"/>
                 </div>
             </div>

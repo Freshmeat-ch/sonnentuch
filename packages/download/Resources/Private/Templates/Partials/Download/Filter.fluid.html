@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Search field above a download list (download-filter.js), a pill like the search field of the mobile
+    navigation. It filters while typing and opens the folders with hits. Hidden without JS, where it could do nothing.
+    Params: id (unique, for the label).</f:comment>
+<div class="mb-6" data-download-filter-field hidden>
+    <label class="flex h-12 items-center gap-3 rounded-full border border-line px-5 focus-within:border-charcoal">
+        <f:render partial="Icon/Search" arguments="{class: 'size-5 shrink-0'}"/>
+        <span class="sr-only"><f:translate key="LLL:EXT:download/Resources/Private/Language/locallang.xlf:filter.label"/></span>
+        <input id="download-filter-{id}" class="w-full min-w-0 bg-transparent text-body outline-none placeholder:text-slate" type="search" autocomplete="off"
+            placeholder="{f:translate(key: 'LLL:EXT:download/Resources/Private/Language/locallang.xlf:filter.placeholder')}" data-download-filter-input>
+    </label>
+    <p class="mt-6 text-secondary" role="status" data-download-filter-empty hidden><f:translate key="LLL:EXT:download/Resources/Private/Language/locallang.xlf:filter.empty"/></p>
+</div>
+</html>

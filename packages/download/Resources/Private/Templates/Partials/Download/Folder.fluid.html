@@ -46,7 +46,7 @@
         in the lightbox too, without JS on its own.</f:comment>
     <ul data-lightbox-group>
         <f:for each="{drawings}" as="drawing">
-            <li class="flex items-start gap-4 border-b border-line px-4 py-4 last:border-b-0 sm:gap-6">
+            <li class="flex items-start gap-4 border-b border-line px-4 py-4 last:border-b-0 sm:gap-6" data-download-item>
                 <f:if condition="{drawing.preview}">
                     <a class="group block w-28 shrink-0 overflow-hidden border border-line bg-white outline-offset-2 outline-charcoal focus-visible:outline-2 sm:w-40" href="{f:uri.image(image: drawing.preview, maxWidth: 1920, maxHeight: 1920)}" aria-haspopup="dialog" data-lightbox data-caption="{drawing.title}">
                         <f:image image="{drawing.preview}" maxWidth="320" maxHeight="240" alt="{drawing.title}" loading="lazy" class="aspect-4/3 w-full object-contain transition-transform duration-500 ease-out group-hover:scale-110 group-focus-visible:scale-110"/>

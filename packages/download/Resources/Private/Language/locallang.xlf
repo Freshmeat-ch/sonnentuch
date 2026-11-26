@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:download/Resources/Private/Language/locallang.xlf" product-name="download">
+		<header/>
+		<body>
+			<trans-unit id="filter.label">
+				<source>Filter downloads</source>
+			</trans-unit>
+			<trans-unit id="filter.placeholder">
+				<source>Search downloads</source>
+			</trans-unit>
+			<trans-unit id="filter.empty">
+				<source>No downloads match the search.</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

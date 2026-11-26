@@ -13,6 +13,10 @@ fields:
   - identifier: bodytext
     useExistingField: true
     rows: 2
+  - identifier: search
+    type: Checkbox
+    renderType: checkboxToggle
+    default: 0
   - identifier: folder
     type: Folder
     relationship: manyToOne

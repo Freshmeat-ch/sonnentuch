@@ -74,6 +74,14 @@
         <source>Comma-separated, e.g. «pdf» or «pdf,rtf». Empty shows all files.</source>
         <target>Mit Komma getrennt, z.B. «pdf» oder «pdf,rtf». Leer zeigt alle Dateien.</target>
       </trans-unit>
+      <trans-unit id="search.label">
+        <source>Search field</source>
+        <target>Suchfeld</target>
+      </trans-unit>
+      <trans-unit id="search.description">
+        <source>Shows a field above the list that filters the files while typing.</source>
+        <target>Zeigt über der Liste ein Feld, das die Dateien beim Tippen filtert.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -15,7 +15,10 @@
             </f:if>
         </div>
 
-        <div class="min-w-0 flex-1">
+        <div class="min-w-0 flex-1"{f:if(condition: data.search, then: ' data-download-filter')}>
+            <f:if condition="{data.search}">
+                <f:render partial="Download/Filter" arguments="{id: data.uid}"/>
+            </f:if>
             <f:for each="{data.groups}" as="group" iteration="iteration">
                 <f:if condition="{group.source} == 'folder'">
                     <f:then>

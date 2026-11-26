@@ -12,6 +12,10 @@ fields:
   - identifier: bodytext
     useExistingField: true
     rows: 2
+  - identifier: search
+    type: Checkbox
+    renderType: checkboxToggle
+    default: 0
   - identifier: groups
     type: Collection
     table: variabel_downloads_groups

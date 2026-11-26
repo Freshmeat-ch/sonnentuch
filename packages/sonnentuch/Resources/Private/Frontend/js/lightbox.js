@@ -50,7 +50,8 @@ export function initLightbox() {
     const unique = new Map();
     const framed = link.dataset.lightbox === 'iframe';
     const items = group && !framed ? group.querySelectorAll('a[data-lightbox]:not([data-lightbox="iframe"])') : [link];
-    [...items].forEach((item) => {
+    // Entries hidden by the download filter are left out.
+    [...items].filter((item) => !item.closest('[hidden]')).forEach((item) => {
       if (!unique.has(item.href)) unique.set(item.href, item);
     });
     links = [...unique.values()];

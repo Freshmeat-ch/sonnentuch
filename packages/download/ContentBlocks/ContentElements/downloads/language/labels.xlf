@@ -56,6 +56,12 @@
       <trans-unit id="groups.file_types.description">
         <source>Comma-separated, e.g. «pdf» or «pdf,rtf». Empty shows all files.</source>
       </trans-unit>
+      <trans-unit id="search.label">
+        <source>Search field</source>
+      </trans-unit>
+      <trans-unit id="search.description">
+        <source>Shows a field above the list that filters the files while typing.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
