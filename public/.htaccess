@@ -301,10 +301,11 @@ AddDefaultCharset utf-8
 	RewriteRule (?:typo3conf/ext|typo3/sysext|typo3/ext)/[^/]+/(?:Configuration|Resources/Private|Tests?|Documentation|docs?)/ - [F]
 
 	# Short URLs of the old website for customer documents (mails, print), on to the download route.
-	RewriteRule ^bf\.zip$ /fileadmin/downloads/6_KUNDENDOKUMENTE/bf.zip [R=301,L]
-	RewriteRule ^transportschaden\.zip$ /fileadmin/downloads/6_KUNDENDOKUMENTE/transportschaden.zip [R=301,L]
-	RewriteRule ^etpl\.pdf$ /fileadmin/downloads/6_KUNDENDOKUMENTE/etpl.pdf [R=301,L]
-	RewriteRule ^pl\.pdf$ /fileadmin/downloads/6_KUNDENDOKUMENTE/pl.pdf [R=301,L]
+	# The site is HTTPS only; behind a proxy Apache would build the redirect with http.
+	RewriteRule ^bf\.zip$ https://%{HTTP_HOST}/fileadmin/downloads/6_KUNDENDOKUMENTE/bf.zip [R=301,L]
+	RewriteRule ^transportschaden\.zip$ https://%{HTTP_HOST}/fileadmin/downloads/6_KUNDENDOKUMENTE/transportschaden.zip [R=301,L]
+	RewriteRule ^etpl\.pdf$ https://%{HTTP_HOST}/fileadmin/downloads/6_KUNDENDOKUMENTE/etpl.pdf [R=301,L]
+	RewriteRule ^pl\.pdf$ https://%{HTTP_HOST}/fileadmin/downloads/6_KUNDENDOKUMENTE/pl.pdf [R=301,L]
 
 	# Downloads are served by the download route only: TYPO3 redirects old file URLs to it.
 	# Web images stay public because content references them directly, except in the login area.

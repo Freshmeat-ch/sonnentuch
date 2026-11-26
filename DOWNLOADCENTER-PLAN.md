@@ -235,6 +235,14 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
 - Lesbarer Dateiname in der URL nur für Nutzer und Suchmaschinen, massgebend ist die UID.
 - Die vier Kurz-URLs auf `6_KUNDENDOKUMENTE` (`/bf.zip`, `/transportschaden.zip`, `/etpl.pdf`, `/pl.pdf`) bleiben
   öffentlich erreichbar, als Redirect auf die Route (Schritt 11).
+- **Alte Datei-URLs** (Schritt 11): `public/.htaccess` gibt `/fileadmin/downloads/…` (ausser den öffentlichen
+  Bildern) an TYPO3 statt 403; die Route löst den Pfad auf und leitet mit 301 auf `/download/{uid}/{name}` um
+  (dort gilt die Login-Prüfung). Unbekannte Pfade und `..` → 404. Die Kurz-URLs leiten in der `.htaccess` per 301
+  auf ihren alten Pfad (also zwei Sprünge bis zur Datei). Die `…R.pdf`-Regel entfällt.
+- `/login` → Fachhändlerbereich als Eintrag im Redirect-Modul (Ziel `t3://page?uid=65`, übersteht Umbenennen);
+  liegt nur in der DB.
+- Lokal (macOS-Mount, Gross-/Kleinschreibung egal) findet die Route auch `…Prospekt.PDF` und legt dafür einen
+  zweiten `sys_file`-Eintrag an; auf dem Linux-Server gibt es dort 404.
 - Login über Core-`felogin` auf der Seite «Fachhändlerbereich» (`/fachhaendlerbereich`), mit «Passwort vergessen» (5.8):
   ausgeloggt das Formular, eingeloggt Begrüssung und Abmelden, darunter der Downloadcenter (Schritt 7).
   Templates im Sitepackage (`Templates/Felogin/`), Mails von noreply@sonnentuch.ch.
