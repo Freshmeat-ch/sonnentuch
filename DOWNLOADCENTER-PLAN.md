@@ -349,6 +349,12 @@ Schritte jeweils einzeln committen. «Fertig» heisst: die Prüfung in der Spalt
 | 11 | Redirects: alte Datei-URLs `/fileadmin/downloads/…` → Route (Middleware kann Pfad → UID auflösen), die vier Kurz-URLs (4.2) → Route, `/login` → Downloadcenter-Seite. Die `…R.pdf`-Regel wird nicht übernommen. | Stichprobe der meistgeladenen Dateien aus der Statistik 2025; `/transportschaden.zip` lädt |
 | 12 | Aufräumen: kein Verweis mehr auf `_downloadmanager`, `download.php`, `sonnentuch_downloads` im neuen Projekt | `grep` leer |
 
+**Schritt 12 erledigt (2026-11-26):** `grep` nach `_downloadmanager`, `download.php`, `sonnentuch_downloads` und der
+`R.pdf`-Regel findet nur noch diesen Plan (Beschreibung der alten Lösung) und `sonnentuch:legacy:import-downloads`
+(liest die alten Plugins aus `legacy`). Beide bleiben bewusst: der Plan als Doku, die Import-Befehle bis zum Go-live
+(Wiederholung gegen den frischen Dump). Kein `_downloadmanager/`, kein `download.php` im Webroot; in der neuen DB keine
+Verweise in Inhalten, TypoScript, TSconfig oder Redirects.
+
 **Migration:** Die neue Seite ist ein Neuaufbau, die Plugin-Zeilen gibt es in der neuen DB nicht. Ein
 TYPO3-Upgrade-Wizard ist deshalb nicht nötig; die Übernahme aus `legacy` (Schritt 10) ist ein einmaliger Import.
 
