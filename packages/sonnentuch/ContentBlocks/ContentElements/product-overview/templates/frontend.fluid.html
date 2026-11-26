@@ -12,7 +12,7 @@
 </f:for>
 
 <f:if condition="{hasGroups}">
-    <nav class="sticky top-18 z-30 border-b border-line bg-white xl:top-24" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:jumpNav.label')}" data-jump-nav>
+    <nav class="sticky top-18 z-30 border-b border-line bg-white xl:top-33.75" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:jumpNav.label')}" data-jump-nav>
         <div class="container-page flex h-16.5 items-center gap-10 overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:none]" data-jump-nav-row>
             <p class="shrink-0 text-caption text-slate" data-jump-nav-label><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:jumpNav.label" /></p>
             <ul class="flex h-full gap-3">
@@ -46,7 +46,7 @@
                 <f:if condition="{group.products}">
                     <f:variable name="anchor" value="{group.data.slug -> f:split(separator: '/') -> f:last()}" />
                     <f:comment>The scroll margin keeps the title clear of the sticky header and jump navigation.</f:comment>
-                    <section id="{anchor}" class="scroll-mt-44 xl:scroll-mt-50" aria-labelledby="{anchor}-title">
+                    <section id="{anchor}" class="scroll-mt-44 xl:scroll-mt-59.75" aria-labelledby="{anchor}-title">
                         <div class="flex max-w-175 flex-col gap-4">
                             <h2 id="{anchor}-title">{group.title}</h2>
                             <f:if condition="{group.data.abstract}">

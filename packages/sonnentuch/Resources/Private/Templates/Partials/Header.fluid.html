@@ -1,9 +1,8 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
     Desktop navigation from xl (1280px), compact until the design width (1440px). Below xl: menu button.
-    Sticky with a negative top equal to the service bar height: the service bar scrolls away, the main bar stays.
 </f:comment>
-<header class="sticky top-0 z-40 bg-white shadow-header xl:-top-9.75">
+<header class="sticky top-0 z-40 bg-white shadow-header">
     <nav class="hidden bg-slate xl:block" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:nav.service')}">
         <ul class="mx-auto flex h-9.75 max-w-header justify-end gap-7 px-header-gutter pt-3 text-label-s text-inverse uppercase">
             <f:for each="{serviceNavigation}" as="item">
