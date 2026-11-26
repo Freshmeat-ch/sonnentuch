@@ -143,6 +143,13 @@ ddev exec vendor/bin/typo3 sonnentuch:legacy:analyze
 - `var/legacy/pages.csv` – Mapping-Vorlage alte Seite → neue Seite (`new_uid`
   von Hand ausfüllen)
 
+`sonnentuch:legacy:import-content` (einmalig, `--dry-run` zeigt die Liste) übernimmt
+Texte und Bilder der Inhaltsseiten (Antriebe, Sonnentuch AG, Chronik, Rechtliches
+u. a.; Zuordnung wie bei den Downloads): Seitenkopf mit dem ersten Bannerbild, Text,
+Galerie bzw. Text mit Bild, Google-Maps-Karten als HTML-Element. Die Platzhalter auf
+«Überzeugung & Qualität» werden ersetzt. Bilder aus `fileadmin/user_upload` müssen
+vorher von der alten Website kopiert sein; fehlende listet der Command auf.
+
 Nächste Schritte (noch nicht gebaut, hängen vom Inventar ab): Inhalte pro CType
 in die Content Blocks übernehmen, `fileadmin` kopieren und FAL-Referenzen
 übertragen, Redirects alte URL → neue Seite aus `pages.csv` erzeugen.

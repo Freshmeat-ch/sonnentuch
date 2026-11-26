@@ -67,6 +67,10 @@ page {
 }
 
 tt_content {
+  # Without fluid_styled_content the core element HTML has no rendering of its own.
+  html =< lib.contentElement
+  html.templateName = Html
+
   # The button target is a site setting, not a field: editors don't pick it per element.
   variabel_dealersearch.settings.dealerSearchPage = {$sonnentuch.pages.dealerSearch}
 
