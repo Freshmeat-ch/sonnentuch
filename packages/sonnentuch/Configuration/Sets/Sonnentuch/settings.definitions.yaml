@@ -49,7 +49,7 @@ settings:
     label: 'Adobe Fonts Kit'
     category: sonnentuch
     type: string
-    default: 'ues7pls'
+    default: 'bzh4bcs'
   sonnentuch.contact.company:
     label: 'Firma'
     category: sonnentuch.contact
