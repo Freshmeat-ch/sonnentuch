@@ -192,7 +192,7 @@ Namespace `Variabel\Download`): Route, ViewHelper, Namensregel und die Content B
   Zeichnungen, 4.4). Ersetzt die Pfad-Magie. Bei `drawings` ist das Feld Dateitypen ausgeblendet.
 - Feld **Dateitypen** (Text, Default `pdf`): Filter für die gemischten Produktordner. Leer = alle Dateien.
 - Rendering serverseitig über FAL (`Folder::getSubfolders()` / `getFiles()`), Unterordner rekursiv.
-  Gecacht mit kurzer Lebensdauer, damit per SFTP hochgeladene Dateien nach der Indexierung (4.5) erscheinen.
+  Gecacht mit kurzer Lebensdauer (15 Minuten), damit per SFTP hochgeladene Dateien nach der Indexierung (4.5) erscheinen.
 - Darstellung im bestehenden Design: das Akkordeon (`details[data-accordion]`) und die Dateizeilen aus
   `variabel_downloads` übernommen; die Dateizeile ist ein gemeinsames Partial (`Download/File`) der Extension,
   registriert über ihr Site Set `variabel/download`.
@@ -281,8 +281,13 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
 
 ### 4.5 Upload per SFTP und Backend
 
-- Scheduler-Task «Dateiindex aktualisieren» (Core) für `fileadmin/downloads/`, z.B. alle 15 Minuten.
-- Cache-Lebensdauer der Ordner-Elemente auf denselben Takt.
+- Scheduler-Task «Dateiindex aktualisieren» (Core, `FileStorageIndexingTask`) alle 15 Minuten. Er indexiert
+  den ganzen Speicher `fileadmin` (ein Ordner lässt sich nicht wählen), dauert aber nur rund 1 s. Neue Dateien
+  bekommen einen `sys_file`-Eintrag, gelöschte werden als «missing» markiert (die Route liefert dann 404).
+  Der Task liegt nur in der DB und muss beim Go-live angelegt werden.
+- Seiten mit einem Ordner-Element werden höchstens 15 Minuten gecacht (`FolderDownloadsViewHelper`,
+  `restrictMaximumLifetime(900)`), andere Seiten behalten die normale Cache-Dauer. Eine neue Datei erscheint
+  also spätestens nach rund 30 Minuten ohne Cache leeren.
 
 ## 5. Entscheidungen (geklärt 2026-11-25)
 

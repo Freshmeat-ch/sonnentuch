@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Variabel\Download\ViewHelpers;
 
+use Psr\Http\Message\ServerRequestInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
+use TYPO3\CMS\Core\Cache\CacheDataCollector;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\Folder;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
@@ -31,6 +33,11 @@ final class FolderDownloadsViewHelper extends AbstractViewHelper
     /** Extension => button label, in button order; other files of a drawing (.sldasm …) have no button. */
     private const DRAWING_FORMATS = ['pdf' => 'pdf', 'dwg' => 'dwg', 'dxf' => 'dxf', 'html' => '3d'];
     private const DRAWING_PREVIEW = 'png';
+    /**
+     * Files uploaded by SFTP appear once the page cache runs out; the same rhythm as the scheduler task
+     * that indexes fileadmin.
+     */
+    private const CACHE_LIFETIME = 900;
 
     protected $escapeOutput = false;
 
@@ -50,6 +57,11 @@ final class FolderDownloadsViewHelper extends AbstractViewHelper
 
         // Fluid sets the context before render(), the property is only nullable for construction.
         assert($this->renderingContext !== null);
+        $request = $this->renderingContext->getAttribute(ServerRequestInterface::class);
+        $cacheCollector = $request->getAttribute('frontend.cache.collector');
+        if ($cacheCollector instanceof CacheDataCollector) {
+            $cacheCollector->restrictMaximumLifetime(self::CACHE_LIFETIME);
+        }
         $variables = $this->renderingContext->getVariableProvider();
         $variables->add($this->arguments['as'], $tree);
         $content = (string)$this->renderChildren();
