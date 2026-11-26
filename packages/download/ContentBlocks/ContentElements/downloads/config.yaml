@@ -4,7 +4,8 @@ group: sonnentuch_product
 prefixFields: true
 prefixType: full
 # One accordion entry per group (Figma «Downloads» on product pages). A group shows either chosen files or
-# a folder of fileadmin/downloads/ as in «Folder downloads»: its subfolders become nested accordion entries.
+# a folder of fileadmin/downloads/: its subfolders become nested accordion entries. A group without an entry of
+# its own («flat») shows its content directly, so a folder's subfolders become the top entries (download center).
 fields:
   - identifier: header
     useExistingField: true
@@ -42,6 +43,10 @@ fields:
               value: 'Bedienungsanleitung'
             - label: 'Pflege- und Garantiebestimmungen'
               value: 'Pflege- und Garantiebestimmungen'
+      - identifier: flat
+        type: Checkbox
+        renderType: checkboxToggle
+        default: 0
       - identifier: source
         type: Select
         renderType: selectSingle

@@ -183,6 +183,12 @@ und das DB-Passwort wechseln. `sym.php` (bricht sofort mit «DEAKTIVIERT» ab) k
 
 ### 4.1 Ein Content Block «Ordner-Downloads»
 
+> **Später zusammengeführt (2026-11-26):** «Ordner-Downloads» ist im Element «Downloads» aufgegangen. Eine Gruppe
+> zeigt Dateien oder einen Ordner; mit dem Schalter «Ohne eigenen Eintrag» erscheint ihr Inhalt direkt, die
+> Unterordner werden zu den obersten Einträgen (Downloadcenter, Ausschreibungstexte). Die 12 Elemente wurden
+> umgewandelt (Links und Struktur vorher/nachher identisch), die alten Spalten heissen jetzt `zzz_deleted_…`.
+> Was unten zu «Ordner-Downloads» steht, gilt für diese Ordner-Gruppen.
+
 Alles rund um Downloads liegt in der eigenen Extension **`download`** (`packages/download`, `variabel/download`,
 Namespace `Variabel\Download`): Route, ViewHelper, Namensregel und die Content Blocks «Ordner-Downloads»
 (`variabel/folder-downloads`) und «Downloads» (`variabel/downloads`, aus dem Sitepackage umgezogen).
@@ -308,7 +314,7 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
   «Lero I» als verschachteltes Akkordeon) und «Ausschreibungstext» (die eine RTF als Dateireferenz).
   Eine Gruppe kann dafür Dateien **oder** einen Ordner zeigen (Darstellung wie «Ordner-Downloads»);
   ein Ordner ohne passende Dateien blendet seine Gruppe aus (Getrieberoller: Ordner zurzeit leer).
-- **Andere Seiten** bekommen je ein Element «Ordner-Downloads».
+- **Andere Seiten** bekommen je ein Element «Downloads» mit einer Ordner-Gruppe ohne eigenen Eintrag.
 - Fara und Lerotec zeigen neu ihre Zeichnungen (Fara I–IV …): alt war nur der leere Platzhalter gewählt.
 - Import per `sonnentuch:legacy:import-downloads` (läuft nur einmal, `--dry-run` zeigt die Liste). Zuordnung
   mit dem Kunden geklärt (2026-11-26): Stoff-Seiten gestrichen, Firmen-PDFs auf Sonnentuch AG / Überzeugung &
@@ -386,7 +392,7 @@ ORDER BY c.pid, c.sorting;
 ## Anhang: Übernahme der Plugins (Schritt 10)
 
 Ausgabe von `sonnentuch:legacy:import-downloads --dry-run`: 94 Plugins, davon 81 sichtbar. 65 → Produkt-Downloads,
-10 → Ordner-Downloads, 2 schon vorhanden, 1 doppelt, 3 gestrichen (Stoffe), 13 versteckt.
+10 → Ordner-Downloads (heute: «Downloads» mit Ordner-Gruppe ohne eigenen Eintrag), 2 schon vorhanden, 1 doppelt, 3 gestrichen (Stoffe), 13 versteckt.
 
 | Alt uid | Alte Seite | Titel | Neu |
 |---|---|---|---|

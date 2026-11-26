@@ -4,8 +4,9 @@
     data-namespace-typo3-fluid="true"
 >
 <f:comment>Downloads (Figma «Downloads»). Only one group is open at a time (Figma note, the shared name does it),
-    the first starts open. A folder group shows the folder as in «Folder downloads», its subfolders as nested
-    accordion entries; a folder without matching files leaves its group out.</f:comment>
+    the first starts open. A folder group shows the folder with its subfolders as nested accordion entries; a folder
+    without matching files leaves its group out. A flat group shows its content without an entry of its own, so
+    the subfolders of its folder become top entries (download center).</f:comment>
 <section class="py-section" aria-labelledby="c{data.uid}-title">
     <div class="container-page flex flex-col gap-8 lg:flex-row lg:gap-12 xl:gap-20">
         <div class="flex flex-col gap-4 lg:w-90 lg:shrink-0">
@@ -24,26 +25,45 @@
                     <f:then>
                         <dl:folderDownloads folder="{group.folder}" fileTypes="{group.file_types}" drawings="{group.display} == 'drawings'" as="tree">
                             <f:if condition="{tree}">
-                                <f:render section="Group" arguments="{group: group, open: iteration.isFirst, name: data.uid, nested: tree.folders}" contentAs="content">
-                                    <f:render partial="Download/Folder" arguments="{node: tree, group: '{data.uid}-{group.uid}', openFirst: 0, nested: 1}"/>
-                                </f:render>
+                                <f:if condition="{group.flat}">
+                                    <f:then>
+                                        <f:comment>The subfolders are top entries, sharing the name of the groups.</f:comment>
+                                        <f:render partial="Download/Folder" arguments="{node: tree, group: data.uid, openFirst: iteration.isFirst}"/>
+                                    </f:then>
+                                    <f:else>
+                                        <f:render section="Group" arguments="{group: group, open: iteration.isFirst, name: data.uid, nested: tree.folders}" contentAs="content">
+                                            <f:render partial="Download/Folder" arguments="{node: tree, group: '{data.uid}-{group.uid}', openFirst: 0, nested: 1}"/>
+                                        </f:render>
+                                    </f:else>
+                                </f:if>
                             </f:if>
                         </dl:folderDownloads>
                     </f:then>
                     <f:else>
-                        <f:render section="Group" arguments="{group: group, open: iteration.isFirst, name: data.uid}" contentAs="content">
-                            <ul class="pt-1">
-                                <f:for each="{group.files}" as="file">
-                                    <f:render partial="Download/File" arguments="{href: '{dl:downloadUri(file: file)}', title: '{f:if(condition: file.title, then: file.title, else: file.nameWithoutExtension)}', extension: file.extension, size: file.size}"/>
-                                </f:for>
-                            </ul>
-                        </f:render>
+                        <f:if condition="{group.flat}">
+                            <f:then>
+                                <f:render section="Files" arguments="{files: group.files}"/>
+                            </f:then>
+                            <f:else>
+                                <f:render section="Group" arguments="{group: group, open: iteration.isFirst, name: data.uid}" contentAs="content">
+                                    <f:render section="Files" arguments="{files: group.files}"/>
+                                </f:render>
+                            </f:else>
+                        </f:if>
                     </f:else>
                 </f:if>
             </f:for>
         </div>
     </div>
 </section>
+
+<f:section name="Files">
+    <ul class="pt-1">
+        <f:for each="{files}" as="file">
+            <f:render partial="Download/File" arguments="{href: '{dl:downloadUri(file: file)}', title: '{f:if(condition: file.title, then: file.title, else: file.nameWithoutExtension)}', extension: file.extension, size: file.size}"/>
+        </f:for>
+    </ul>
+</f:section>
 
 <f:section name="Group">
     <f:comment>Download group (Figma «Toggle …»): accordion entry in the list style of the downloads.

@@ -14,14 +14,14 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 use Variabel\Download\DownloadName;
 
 /**
- * Reads a folder below fileadmin/downloads/ as a tree for the folder downloads element: the files of
+ * Reads a folder below fileadmin/downloads/ as a tree for the folder groups of «Downloads»: the files of
  * the folder and its subfolders, each with its files and subfolders. Editors maintain the downloads
  * through the folder structure, so the tree mirrors it. Folders without matching files are left out.
  *
  * With drawings, the files of one drawing («Z 9201-00046_Lero IV.pdf/.dwg/.dxf/.png», «… 3d.html»)
  * become one entry with the PNG as preview, as in fileadmin/downloads/5_DRAWS/.
  *
- * <dl:folderDownloads folder="{data.folder}" fileTypes="{data.file_types}" drawings="0" as="tree">…</dl:folderDownloads>
+ * <dl:folderDownloads folder="{group.folder}" fileTypes="{group.file_types}" drawings="0" as="tree">…</dl:folderDownloads>
  *
  * @phpstan-type Entry array{file: File, title: string, extension: string}
  * @phpstan-type Drawing array{title: string, preview: File|null, formats: array<string, File>}

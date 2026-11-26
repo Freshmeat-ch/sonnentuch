@@ -7,8 +7,8 @@
         <target>Downloads</target>
       </trans-unit>
       <trans-unit id="description">
-        <source>File groups or folders in an accordion (product pages)</source>
-        <target>Dateigruppen oder Ordner im Akkordeon (Produktseiten)</target>
+        <source>Files and folders in an accordion</source>
+        <target>Dateien und Ordner im Akkordeon</target>
       </trans-unit>
       <trans-unit id="header.label">
         <source>Title</source>
@@ -81,6 +81,14 @@
       <trans-unit id="search.description">
         <source>Shows a field above the list that filters the files while typing.</source>
         <target>Zeigt über der Liste ein Feld, das die Dateien beim Tippen filtert.</target>
+      </trans-unit>
+      <trans-unit id="groups.flat.label">
+        <source>Without an entry of its own</source>
+        <target>Ohne eigenen Eintrag</target>
+      </trans-unit>
+      <trans-unit id="groups.flat.description">
+        <source>The content is shown directly instead of in an accordion entry with this title; the subfolders of a folder become the top entries. The title is then only used in the backend.</source>
+        <target>Der Inhalt erscheint direkt statt in einem Akkordeon-Eintrag mit diesem Titel; die Unterordner eines Ordners werden zu den obersten Einträgen. Der Titel dient dann nur im Backend.</target>
       </trans-unit>
     </body>
   </file>

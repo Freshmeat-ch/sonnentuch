@@ -24,8 +24,8 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  * every old plugin what became of it.
  *
  * Product pages get one element «Downloads» with the groups of Figma: the PDFs of the product folder,
- * the technical drawings and the tender text. Other pages get an element «Folder downloads» per old
- * plugin. The page mapping and what is left out were decided with the client (2026-11-26).
+ * the technical drawings and the tender text. Other pages get one element «Downloads» per old plugin,
+ * with the folder as a group without an entry of its own. The page mapping and what is left out were decided with the client (2026-11-26).
  */
 #[AsCommand(
     name: 'sonnentuch:legacy:import-downloads',
@@ -39,7 +39,7 @@ final class LegacyImportDownloadsCommand extends Command
         50 => 18, 52 => 89, 54 => 85, 55 => 90, 56 => 91, 57 => 30, 58 => 31, 59 => 32, 78 => 5, 79 => 8,
         97 => 12, 98 => 13, 122 => 15, 131 => 6, 143 => 11,
     ];
-    /** Old page => new page, one «Folder downloads» per plugin. */
+    /** Old page => new page, one «Downloads» with a flat folder group per plugin. */
     private const FOLDER_PAGES = [
         39 => 41, 40 => 42, 41 => 43, 86 => 61, 88 => 61, 89 => 62, 91 => 63, 119 => 75, 124 => 59, 125 => 49,
     ];
@@ -103,17 +103,25 @@ final class LegacyImportDownloadsCommand extends Command
                 $newPage = self::FOLDER_PAGES[$oldPage];
                 $folder = dirname((string)$plugin['identifier']) . '/';
                 $id = 'NEW' . $plugin['uid'];
+                $header = $this->header((string)$plugin['header']);
                 $dataMap['tt_content'][$id] = [
                     'pid' => isset($lastOnPage[$newPage]) ? '-' . $lastOnPage[$newPage] : $this->positionAtEnd($newPage),
-                    'CType' => 'variabel_folderdownloads',
+                    'CType' => 'variabel_downloads',
                     'colPos' => 0,
-                    'header' => $this->header((string)$plugin['header']),
-                    'variabel_folderdownloads_folder' => '1:' . $folder,
-                    'variabel_folderdownloads_display' => 'list',
-                    'variabel_folderdownloads_file_types' => 'pdf',
+                    'header' => $header,
+                    'variabel_downloads_groups' => 'NEWflat' . $plugin['uid'],
+                ];
+                $dataMap['variabel_downloads_groups']['NEWflat' . $plugin['uid']] = [
+                    'pid' => $newPage,
+                    'title' => $header,
+                    'flat' => 1,
+                    'source' => 'folder',
+                    'folder' => '1:' . $folder,
+                    'display' => 'list',
+                    'file_types' => 'pdf',
                 ];
                 $lastOnPage[$newPage] = $id;
-                $report[] = [$label, sprintf('Ordner-Downloads auf Seite %d: %s', $newPage, $folder)];
+                $report[] = [$label, sprintf('Downloads (Ordner ohne eigenen Eintrag) auf Seite %d: %s', $newPage, $folder)];
             } else {
                 $report[] = [$label, 'NICHT ZUGEORDNET'];
             }
