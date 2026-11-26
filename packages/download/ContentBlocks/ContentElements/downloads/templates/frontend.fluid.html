@@ -22,7 +22,7 @@
                         <dl:folderDownloads folder="{group.folder}" fileTypes="{group.file_types}" drawings="{group.display} == 'drawings'" as="tree">
                             <f:if condition="{tree}">
                                 <f:render section="Group" arguments="{group: group, open: iteration.isFirst, name: data.uid, nested: tree.folders}" contentAs="content">
-                                    <f:render partial="Download/Folder" arguments="{node: tree, group: '{data.uid}-{group.uid}', openFirst: 0}"/>
+                                    <f:render partial="Download/Folder" arguments="{node: tree, group: '{data.uid}-{group.uid}', openFirst: 0, nested: 1}"/>
                                 </f:render>
                             </f:if>
                         </dl:folderDownloads>
@@ -31,7 +31,7 @@
                         <f:render section="Group" arguments="{group: group, open: iteration.isFirst, name: data.uid}" contentAs="content">
                             <ul class="pt-1">
                                 <f:for each="{group.files}" as="file">
-                                    <f:render partial="Download/File" arguments="{href: '{dl:downloadUri(file: file)}', title: '{f:if(condition: file.title, then: file.title, else: file.nameWithoutExtension)}', extension: file.extension}"/>
+                                    <f:render partial="Download/File" arguments="{href: '{dl:downloadUri(file: file)}', title: '{f:if(condition: file.title, then: file.title, else: file.nameWithoutExtension)}', extension: file.extension, size: file.size}"/>
                                 </f:for>
                             </ul>
                         </f:render>
