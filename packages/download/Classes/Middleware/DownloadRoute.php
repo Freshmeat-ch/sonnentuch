@@ -10,11 +10,14 @@ use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 use TYPO3\CMS\Core\Http\RedirectResponse;
 use TYPO3\CMS\Core\Resource\Exception\FileDoesNotExistException;
+use TYPO3\CMS\Core\Resource\Exception\InvalidPathException;
 use TYPO3\CMS\Core\Resource\File;
 use TYPO3\CMS\Core\Resource\FileInterface;
 use TYPO3\CMS\Core\Resource\FileReference;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
+use TYPO3\CMS\Core\Resource\StorageRepository;
 use TYPO3\CMS\Core\Site\Entity\Site;
+use TYPO3\CMS\Core\Utility\PathUtility;
 use TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication;
 use TYPO3\CMS\Frontend\Controller\ErrorController;
 use Variabel\Download\DownloadLog;
@@ -24,10 +27,14 @@ use Variabel\Download\DownloadLog;
  * access to that folder (public/.htaccess), so this is the only way in. The name in the URL is
  * for people and search engines, the uid decides. The download center needs a logged-in frontend
  * user (any group, as on the old site). Every delivery is counted in the download log.
+ *
+ * Old links to /fileadmin/downloads/… reach TYPO3 through public/.htaccess and are redirected here
+ * permanently, so bookmarks, mails and search results keep working.
  */
 final readonly class DownloadRoute implements MiddlewareInterface
 {
     private const PATH_PATTERN = '#^/download/(\d+)(?:/[^/]*)?$#';
+    private const LEGACY_PREFIX = '/fileadmin';
     private const STORAGE_UID = 1;
     private const FOLDER = '/downloads/';
     private const PROTECTED_FOLDER = '/downloads/3_DOWNLOADCENTER/';
@@ -44,6 +51,7 @@ final readonly class DownloadRoute implements MiddlewareInterface
 
     public function __construct(
         private ResourceFactory $resourceFactory,
+        private StorageRepository $storageRepository,
         private ErrorController $errorController,
         private DownloadLog $downloadLog,
     ) {}
@@ -62,7 +70,11 @@ final readonly class DownloadRoute implements MiddlewareInterface
 
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
-        if (preg_match(self::PATH_PATTERN, $request->getUri()->getPath(), $matches) !== 1) {
+        $path = $request->getUri()->getPath();
+        if (str_starts_with($path, self::LEGACY_PREFIX . self::FOLDER)) {
+            return $this->redirectLegacyPath($request, rawurldecode(substr($path, strlen(self::LEGACY_PREFIX))));
+        }
+        if (preg_match(self::PATH_PATTERN, $path, $matches) !== 1) {
             return $handler->handle($request);
         }
 
@@ -88,6 +100,25 @@ final readonly class DownloadRoute implements MiddlewareInterface
         }
         // Only the logged-in user may keep a copy, no shared cache.
         return $protected ? $response->withHeader('Cache-Control', 'private, no-store') : $response;
+    }
+
+    private function redirectLegacyPath(ServerRequestInterface $request, string $identifier): ResponseInterface
+    {
+        $file = null;
+        // «..» could leave the downloads folder, the canonical path must still start with it.
+        if (str_starts_with(PathUtility::getCanonicalPath($identifier), self::FOLDER)) {
+            $storage = $this->storageRepository->getStorageObject(self::STORAGE_UID);
+            try {
+                // The local driver throws a plain InvalidArgumentException for unknown files, so ask first.
+                $file = $storage->hasFile($identifier) ? $storage->getFileByIdentifier($identifier) : null;
+            } catch (FileDoesNotExistException|InvalidPathException) {
+                // Answered with 404 below, as any unknown path.
+            }
+        }
+        if (!$file instanceof File || !self::isDownload($file) || $file->isMissing()) {
+            return $this->errorController->pageNotFoundAction($request, 'Download not found');
+        }
+        return new RedirectResponse(self::uriFor($file), 301);
     }
 
     private static function isProtected(File $file): bool
