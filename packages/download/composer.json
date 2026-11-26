@@ -4,6 +4,7 @@
 	"description": "Downloads from fileadmin/downloads: protected delivery, folder listings, download center",
 	"license": "proprietary",
 	"require": {
+		"typo3/cms-backend": "^14.3",
 		"typo3/cms-core": "^14.3",
 		"typo3/cms-frontend": "^14.3",
 		"typo3/cms-scheduler": "^14.3",

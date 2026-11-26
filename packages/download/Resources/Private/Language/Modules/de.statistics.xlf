@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+	<file source-language="en" target-language="de" datatype="plaintext" original="EXT:download/Resources/Private/Language/Modules/statistics.xlf" product-name="download">
+		<header/>
+		<body>
+			<trans-unit id="title">
+				<source>Download statistics</source>
+				<target>Download-Statistik</target>
+			</trans-unit>
+			<trans-unit id="short_description">
+				<source>Downloads per period as CSV</source>
+				<target>Downloads pro Zeitraum als CSV</target>
+			</trans-unit>
+			<trans-unit id="description">
+				<source>Export the logged downloads of a period as CSV file. Entries older than one year are deleted.</source>
+				<target>Die protokollierten Downloads eines Zeitraums als CSV-Datei exportieren. Einträge, die älter als ein Jahr sind, werden gelöscht.</target>
+			</trans-unit>
+			<trans-unit id="intro">
+				<source>Every download from fileadmin/downloads is logged, without IP address. Entries older than one year are deleted.</source>
+				<target>Jeder Download aus fileadmin/downloads wird protokolliert, ohne IP-Adresse. Einträge, die älter als ein Jahr sind, werden gelöscht.</target>
+			</trans-unit>
+			<trans-unit id="from">
+				<source>From</source>
+				<target>Von</target>
+			</trans-unit>
+			<trans-unit id="to">
+				<source>To (included)</source>
+				<target>Bis (inklusive)</target>
+			</trans-unit>
+			<trans-unit id="show">
+				<source>Show</source>
+				<target>Anzeigen</target>
+			</trans-unit>
+			<trans-unit id="export">
+				<source>Download CSV</source>
+				<target>CSV herunterladen</target>
+			</trans-unit>
+			<trans-unit id="count">
+				<source>Downloads from %2$s to %3$s: %1$d</source>
+				<target>Downloads vom %2$s bis %3$s: %1$d</target>
+			</trans-unit>
+			<trans-unit id="invalid_range">
+				<source>Please enter both days as date.</source>
+				<target>Bitte beide Tage als Datum eingeben.</target>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

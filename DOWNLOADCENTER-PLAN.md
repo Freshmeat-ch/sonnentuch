@@ -252,7 +252,8 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
 - Keine IP-Adresse.
 - Auswertung: CSV-Export per Konsolenbefehl `download:export --from=JJJJ-MM-TT --to=JJJJ-MM-TT > datei.csv`
   (Spalten wie die alten Monatsdateien: Datum; Datei; Username; Benutzer; Firma; Seite – UTF-8 mit BOM für Excel),
-  optional später ein Backend-Modul.
+  Dasselbe im Backend-Modul **Medien › Download-Statistik** (Zeitraum wählen, Anzahl sehen, «CSV herunterladen»);
+  für Redakteure über die Modul-Berechtigung ihrer Backend-Gruppe freischalten.
 - **Aufbewahrung 1 Jahr**, gelöst über den Core-Scheduler-Task «Tabellen-Müllabfuhr» (Table garbage collection):
   Tabelle in `Configuration/TCA/Overrides/tx_scheduler_task.php` mit `dateField: crdate` und `expirePeriod: 365`
   registriert (v14: `taskOptions` im TCA statt `SC_OPTIONS`). Die Tage lassen sich im Scheduler-Backend am Task

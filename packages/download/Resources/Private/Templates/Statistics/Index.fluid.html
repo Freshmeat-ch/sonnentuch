@@ -1,0 +1,39 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <h1><f:translate id="title" domain="download.modules.statistics"/></h1>
+    <p><f:translate id="intro" domain="download.modules.statistics"/></p>
+
+    <f:if condition="{invalid}">
+        <f:be.infobox state="{f:constant(name: 'TYPO3\CMS\Core\Type\ContextualFeedbackSeverity::ERROR')}">
+            <f:translate id="invalid_range" domain="download.modules.statistics"/>
+        </f:be.infobox>
+    </f:if>
+
+    <form method="post" action="{f:be.uri(route: 'download_statistics')}">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="download-statistics-from" class="form-label"><f:translate id="from" domain="download.modules.statistics"/></label>
+                <input type="date" id="download-statistics-from" name="from" value="{from}" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="download-statistics-to" class="form-label"><f:translate id="to" domain="download.modules.statistics"/></label>
+                <input type="date" id="download-statistics-to" name="to" value="{to}" class="form-control" required>
+            </div>
+            <div class="form-group align-self-end">
+                <button type="submit" class="btn btn-default"><f:translate id="show" domain="download.modules.statistics"/></button>
+                <button type="submit" class="btn btn-primary" formaction="{f:be.uri(route: 'download_statistics.export')}">
+                    <f:translate id="export" domain="download.modules.statistics"/>
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <p><f:translate id="count" domain="download.modules.statistics" arguments="{0: count, 1: from, 2: to}"/></p>
+</f:section>
+</html>
