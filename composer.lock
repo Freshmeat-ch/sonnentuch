@@ -8190,12 +8190,13 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/download",
-                "reference": "d7cfef53c9f5a32cdcc9b715d0b3974335df0f6d"
+                "reference": "2d694af518fed69fc2cb2a639d4d118d5beaee6f"
             },
             "require": {
                 "friendsoftypo3/content-blocks": "^2.4",
                 "typo3/cms-core": "^14.3",
-                "typo3/cms-frontend": "^14.3"
+                "typo3/cms-frontend": "^14.3",
+                "typo3/cms-scheduler": "^14.3"
             },
             "type": "typo3-cms-extension",
             "extra": {

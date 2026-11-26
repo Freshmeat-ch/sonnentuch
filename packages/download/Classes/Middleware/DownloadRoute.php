@@ -17,12 +17,13 @@ use TYPO3\CMS\Core\Resource\ResourceFactory;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication;
 use TYPO3\CMS\Frontend\Controller\ErrorController;
+use Variabel\Download\DownloadLog;
 
 /**
  * Serves files from fileadmin/downloads/ at /download/{uid}/{name}. The web server blocks direct
  * access to that folder (public/.htaccess), so this is the only way in. The name in the URL is
  * for people and search engines, the uid decides. The download center needs a logged-in frontend
- * user (any group, as on the old site).
+ * user (any group, as on the old site). Every delivery is counted in the download log.
  */
 final readonly class DownloadRoute implements MiddlewareInterface
 {
@@ -44,6 +45,7 @@ final readonly class DownloadRoute implements MiddlewareInterface
     public function __construct(
         private ResourceFactory $resourceFactory,
         private ErrorController $errorController,
+        private DownloadLog $downloadLog,
     ) {}
 
     public static function uriFor(FileInterface $file): string
@@ -72,6 +74,10 @@ final readonly class DownloadRoute implements MiddlewareInterface
         $protected = self::isProtected($file);
         if ($protected && !$this->isLoggedIn($request)) {
             return $this->redirectToLogin($request);
+        }
+        // HEAD only asks whether the file is there, nothing is downloaded.
+        if ($request->getMethod() !== 'HEAD') {
+            $this->downloadLog->add($file, $request);
         }
 
         if (strtolower($file->getExtension()) === self::VIEWER_EXTENSION) {

@@ -246,13 +246,17 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
 
 ### 4.3 Statistik
 
-- Tabelle `tx_sonnentuch_download_log`: Zeit, Datei-UID, Pfad zum Zeitpunkt des Downloads, FE-User-UID
-  (oder 0), Seite. **Alle** Downloads, öffentliche und geschützte (Entscheidung 5.4).
+- Tabelle `tx_download_log` (Extension `download`): Zeit, Datei-UID, Pfad zum Zeitpunkt des Downloads, FE-User-UID
+  (oder 0), Seite als Pfad aus dem `Referer` (nur vom eigenen Host, sonst leer). **Alle** Downloads, öffentliche
+  und geschützte (Entscheidung 5.4); `HEAD`-Anfragen und Weiterleitungen auf den Login zählen nicht.
 - Keine IP-Adresse.
-- Auswertung: CSV-Export per Konsolenbefehl (`sonnentuch:downloads:export --from --to`), optional später ein Backend-Modul.
+- Auswertung: CSV-Export per Konsolenbefehl `download:export --from=JJJJ-MM-TT --to=JJJJ-MM-TT > datei.csv`
+  (Spalten wie die alten Monatsdateien: Datum; Datei; Username; Benutzer; Firma; Seite – UTF-8 mit BOM für Excel),
+  optional später ein Backend-Modul.
 - **Aufbewahrung 1 Jahr**, gelöst über den Core-Scheduler-Task «Tabellen-Müllabfuhr» (Table garbage collection):
-  Tabelle in `ext_localconf.php` mit `dateField: crdate` und `expirePeriod: 365` registrieren. Die Tage lassen
-  sich im Scheduler-Backend am Task ändern, eigener Code ist nicht nötig. Task täglich.
+  Tabelle in `Configuration/TCA/Overrides/tx_scheduler_task.php` mit `dateField: crdate` und `expirePeriod: 365`
+  registriert (v14: `taskOptions` im TCA statt `SC_OPTIONS`). Die Tage lassen sich im Scheduler-Backend am Task
+  ändern, eigener Code ist nicht nötig. Task täglich 04:30; er liegt nur in der DB und muss beim Go-live angelegt werden.
 - Die alten CSVs (2016–2026) werden nicht übernommen, sondern dem Kunden übergeben/archiviert.
 
 ### 4.4 Technische Zeichnungen und 3D
