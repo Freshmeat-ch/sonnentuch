@@ -21,6 +21,23 @@ fields:
       - identifier: title
         type: Text
         required: true
+        # Group titles of the product pages (Figma «Downloads»); the values are the German content.
+        valuePicker:
+          items:
+            - label: 'Prospekt'
+              value: 'Prospekt'
+            - label: 'Prospekte'
+              value: 'Prospekte'
+            - label: 'Dokumente'
+              value: 'Dokumente'
+            - label: 'Technische Zeichnungen'
+              value: 'Technische Zeichnungen'
+            - label: 'Ausschreibungstext'
+              value: 'Ausschreibungstext'
+            - label: 'Bedienungsanleitung'
+              value: 'Bedienungsanleitung'
+            - label: 'Pflege- und Garantiebestimmungen'
+              value: 'Pflege- und Garantiebestimmungen'
       - identifier: source
         type: Select
         renderType: selectSingle
