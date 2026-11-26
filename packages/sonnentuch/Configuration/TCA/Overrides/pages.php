@@ -7,15 +7,15 @@ defined('TYPO3') or die();
 $ll = 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:';
 
 $pictograms = [
-    'gelenkarmmarkisen' => 'Gelenkarmmarkisen',
-    'terrassen-wintergartenmarkisen' => 'Terrassen- & Wintergartenmarkisen',
-    'seitenbeschattungen' => 'Seitenbeschattungen',
-    'sonnenschirme' => 'Sonnenschirme',
-    'fassadenmarkisen' => 'Fassadenmarkisen',
-    'rollos' => 'Rollos',
-    'korbmarkisen' => 'Korbmarkisen',
-    'wandklappschirm' => 'Wandklappschirm',
-    'sonn-roll' => 'Sonn-Roll',
+    'pikto_gelenkarmmarkise' => 'Gelenkarmmarkise',
+    'pikto_terrassenmarkise' => 'Terrassenmarkise',
+    'pikto_wintergartenmarkise' => 'Wintergartenmarkise',
+    'pikto_sonnenschirm' => 'Sonnenschirm',
+    'pikto_fassadenmarkise' => 'Fassadenmarkise',
+    'pikto_rollo' => 'Rollo',
+    'pikto_korbmarkise' => 'Korbmarkise',
+    'pikto_seitenbeschattung_wandklappschirm' => 'Seitenbeschattung Wandklappschirm',
+    'pikto_seitenbeschattung_sonnroll_sicht_windwand' => 'Seitenbeschattung Sonn-Roll / Sicht- und Windwand',
 ];
 $iconItems = [['label' => '', 'value' => '']];
 foreach ($pictograms as $value => $label) {

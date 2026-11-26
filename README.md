@@ -181,9 +181,13 @@ Am 23.11.2026 durchgegangen.
 - Link «Made in St.Gallen» fehlt (Site-Setting `sonnentuch.contact.madeInSg`,
   heute `#`).
 - Stoffgenerator: iframe-URL fehlt, Overlay zeigt den Platzhalter.
-- Produkte: Piktogramm für Kassettenmarkisen fehlt (Megamenü zeigt einen leeren
-  Kreis). Noch nicht zugeordnet: Stoffe (Sonnacryl, Sonnplus), Beschriftungen,
-  Kontaktseite; unklar, ob Seitenbeschattungen einem alten Produkt entspricht.
+- Produkte: Piktogramme für Kassettenmarkisen und Seitenbeschattungen fehlen
+  (Megamenü zeigt einen leeren Kreis). Noch nicht zugeordnet: Stoffe (Sonnacryl,
+  Sonnplus), Beschriftungen, Kontaktseite; unklar, ob Seitenbeschattungen einem
+  alten Produkt entspricht.
+- Produkte: «Terrassen- & Wintergartenmarkisen» in zwei Seiten aufteilen
+  (Piktogramme `pikto_terrassenmarkise` und `pikto_wintergartenmarkise`); bis
+  dahin zeigt die Seite das Terrassenmarkisen-Piktogramm.
 - Ungenutzte Bilder aus dem Template, z. B.
   `Resources/Public/Images/logo-negative.svg`.
 - Datenmigration: Dump bzw. SSH-Zugang des alten Servers.

@@ -36,7 +36,7 @@ final class CreatePageTreeCommand extends Command
     private const TREE = [
         ['key' => 'produkte', 'title' => 'Produkte', 'overview' => 'Alle Produkte im Überblick', 'children' => [
             ['key' => 'terrasse-balkon', 'title' => 'Terrasse & Balkon', 'children' => [
-                ['key' => 'gelenkarmmarkisen', 'title' => 'Gelenkarmmarkisen', 'icon' => 'gelenkarmmarkisen', 'children' => [
+                ['key' => 'gelenkarmmarkisen', 'title' => 'Gelenkarmmarkisen', 'icon' => 'pikto_gelenkarmmarkise', 'children' => [
                     ['title' => 'Normara', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Wandara', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Comfort', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
@@ -50,19 +50,19 @@ final class CreatePageTreeCommand extends Command
                     ['title' => 'Excellino', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Releva', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
-                ['key' => 'terrassenmarkisen', 'title' => 'Terrassen- & Wintergartenmarkisen', 'icon' => 'terrassen-wintergartenmarkisen', 'children' => [
+                ['key' => 'terrassenmarkisen', 'title' => 'Terrassen- & Wintergartenmarkisen', 'icon' => 'pikto_terrassenmarkise', 'children' => [
                     ['title' => 'Sonnara 2000', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Sonnara 2600', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
-                ['key' => 'seitenbeschattungen', 'title' => 'Seitenbeschattungen', 'icon' => 'seitenbeschattungen', 'children' => [
+                ['key' => 'seitenbeschattungen', 'title' => 'Seitenbeschattungen', 'children' => [
                     ['title' => 'Seitenbeschattungen', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
-                ['key' => 'sonnenschirme', 'title' => 'Sonnenschirme', 'icon' => 'sonnenschirme', 'children' => [
+                ['key' => 'sonnenschirme', 'title' => 'Sonnenschirme', 'icon' => 'pikto_sonnenschirm', 'children' => [
                     ['title' => 'Sonnenschirme', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
             ]],
             ['key' => 'fenster-fassade', 'title' => 'Fenster & Fassade', 'children' => [
-                ['key' => 'fassadenmarkisen', 'title' => 'Fassadenmarkisen', 'icon' => 'fassadenmarkisen', 'children' => [
+                ['key' => 'fassadenmarkisen', 'title' => 'Fassadenmarkisen', 'icon' => 'pikto_fassadenmarkise', 'children' => [
                     ['key' => 'fara', 'title' => 'Fara', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Lero', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Lero Zip 130 II', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
@@ -70,24 +70,24 @@ final class CreatePageTreeCommand extends Command
                     ['title' => 'Typ S', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Typ F', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
-                ['key' => 'rollos', 'title' => 'Rollos', 'icon' => 'rollos', 'children' => [
+                ['key' => 'rollos', 'title' => 'Rollos', 'icon' => 'pikto_rollo', 'children' => [
                     ['title' => 'Alu-Springrollo', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Getrieberoller', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Motorroller', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
-                ['key' => 'korbmarkisen', 'title' => 'Korbmarkisen', 'icon' => 'korbmarkisen', 'children' => [
+                ['key' => 'korbmarkisen', 'title' => 'Korbmarkisen', 'icon' => 'pikto_korbmarkise', 'children' => [
                     ['title' => 'Korbmarkisen', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
             ]],
             ['key' => 'sonderloesungen', 'title' => 'Sonderlösungen', 'children' => [
-                ['title' => 'Korbmarkisen', 'icon' => 'korbmarkisen', 'shortcut' => 'korbmarkisen'],
-                ['key' => 'wandklappschirm', 'title' => 'Wandklappschirm', 'icon' => 'wandklappschirm', 'children' => [
+                ['title' => 'Korbmarkisen', 'icon' => 'pikto_korbmarkise', 'shortcut' => 'korbmarkisen'],
+                ['key' => 'wandklappschirm', 'title' => 'Wandklappschirm', 'icon' => 'pikto_seitenbeschattung_wandklappschirm', 'children' => [
                     ['title' => 'Wandklappschirm', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
-                ['key' => 'sicht-windwand', 'title' => 'Sicht- und Windwand', 'icon' => 'sonn-roll', 'children' => [
+                ['key' => 'sicht-windwand', 'title' => 'Sicht- und Windwand', 'icon' => 'pikto_seitenbeschattung_sonnroll_sicht_windwand', 'children' => [
                     ['title' => 'Sonn-Roll', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
-                ['title' => 'Rollos', 'icon' => 'rollos', 'shortcut' => 'rollos'],
+                ['title' => 'Rollos', 'icon' => 'pikto_rollo', 'shortcut' => 'rollos'],
             ]],
             ['key' => 'tuchersatz', 'title' => 'Tuchersatz', 'secondary' => true, 'abstract' => 'Neues Tuch für Ihre bestehende Markise – massgefertigt in Gossau SG.', 'linkLabel' => 'Zum Tuchersatz'],
             ['key' => 'smart-home', 'title' => 'Smart Home', 'secondary' => true, 'abstract' => 'Markisen bequem per App, Sensor oder Sprachsteuerung bedienen.', 'linkLabel' => 'Smart Home entdecken', 'children' => [
