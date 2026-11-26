@@ -292,6 +292,22 @@ Die Redaktion pflegt weiter alles im normalen `fileadmin` (Dateiliste oder SFTP)
   `restrictMaximumLifetime(900)`), andere Seiten behalten die normale Cache-Dauer. Eine neue Datei erscheint
   also spätestens nach rund 30 Minuten ohne Cache leeren.
 
+### 4.6 Inhalte (Schritt 10)
+
+- **Produktseiten** bekommen wie in Figma (`fara.html`) **ein** Element «Downloads» nach «Technische Daten», mit
+  den Gruppen der alten Plugins: «Prospekt» (bzw. «Prospekte»/«Dokumente», wenn der Ordner mehr als Prospekte
+  enthält; Ordner wie D, nur PDF), «Technische Zeichnungen» (Ordner `5_DRAWS/<Produkt>/`, Unterordner wie
+  «Lero I» als verschachteltes Akkordeon) und «Ausschreibungstext» (die eine RTF als Dateireferenz).
+  Eine Gruppe kann dafür Dateien **oder** einen Ordner zeigen (Darstellung wie «Ordner-Downloads»);
+  ein Ordner ohne passende Dateien blendet seine Gruppe aus (Getrieberoller: Ordner zurzeit leer).
+- **Andere Seiten** bekommen je ein Element «Ordner-Downloads».
+- Fara und Lerotec zeigen neu ihre Zeichnungen (Fara I–IV …): alt war nur der leere Platzhalter gewählt.
+- Import per `sonnentuch:legacy:import-downloads` (läuft nur einmal, `--dry-run` zeigt die Liste). Zuordnung
+  mit dem Kunden geklärt (2026-11-26): Stoff-Seiten gestrichen, Firmen-PDFs auf Sonnentuch AG / Überzeugung &
+  Qualität / Chronik, Stelleninserat auf «Wir suchen», Bedienungsanleitung auf «Gebrauchs- & Pflegehinweise».
+  Ergebnis: Anhang «Übernahme der Plugins».
+- Die Elemente liegen nur in der DB und werden mit ihr deployt.
+
 ## 5. Entscheidungen (geklärt 2026-11-25)
 
 | # | Frage | Entscheidung |
@@ -352,3 +368,105 @@ LEFT JOIN sys_file f ON f.uid = r.uid_local
 WHERE c.list_type LIKE 'sonnentuchdownloads%' AND c.deleted = 0
 ORDER BY c.pid, c.sorting;
 ```
+
+## Anhang: Übernahme der Plugins (Schritt 10)
+
+Ausgabe von `sonnentuch:legacy:import-downloads --dry-run`: 94 Plugins, davon 81 sichtbar. 65 → Produkt-Downloads,
+10 → Ordner-Downloads, 2 schon vorhanden, 1 doppelt, 3 gestrichen (Stoffe), 13 versteckt.
+
+| Alt uid | Alte Seite | Titel | Neu |
+|---|---|---|---|
+| 75 | Downloadcenter |  | schon vorhanden: Downloadcenter auf Fachhändlerbereich (65) |
+| 389 | Beschriftungen | Downloads | gestrichen: Stoff-Seiten gibt es neu nicht |
+| 423 | Kettzugroller | Technische Zeichnungen (für Fachpersonen) | gestrichen: auf der alten Seite versteckt |
+| 390 | Kettzugroller | Downloads | gestrichen: auf der alten Seite versteckt |
+| 395 | SONNFLEX Vertikallamellen | Downloads | gestrichen: auf der alten Seite versteckt |
+| 400 | Plissée | Downloads | gestrichen: auf der alten Seite versteckt |
+| 274 | Somfy | Downloads | Ordner-Downloads auf Seite 41: /downloads/2_PRODUKTE/7_Antriebe und Steuerungen/SOMFY/ |
+| 421 | Somfy | Anschlussschemata (für Fachpersonen) | gestrichen: auf der alten Seite versteckt |
+| 278 | Somfy io-Homecontrol® | Downloads | Ordner-Downloads auf Seite 42: /downloads/2_PRODUKTE/7_Antriebe und Steuerungen/SOMFYIO/ |
+| 313 | Elero | Downloads | Ordner-Downloads auf Seite 43: /downloads/2_PRODUKTE/7_Antriebe und Steuerungen/ELERO/ |
+| 482 | Typ F | Ausschreibungstext | gestrichen: auf der alten Seite versteckt |
+| 242 | Outdoorvorhänge | Downloads | gestrichen: auf der alten Seite versteckt |
+| 372 | Sonnacryl | Downloads | gestrichen: Stoff-Seiten gibt es neu nicht |
+| 377 | Sonnplus | Downloads | gestrichen: Stoff-Seiten gibt es neu nicht |
+| 383 | UV-Schutz | Downloads | gestrichen: auf der alten Seite versteckt |
+| 625 | Über uns | Downloads | Ordner-Downloads auf Seite 61: /downloads/1_HOMEPAGE/2_Firma/3_Ueber uns/ |
+| 648 | Kontakt und Anfahrt | Download Anfahrt beide Standorte | Ordner-Downloads auf Seite 61: /downloads/1_HOMEPAGE/2_Firma/1_Kontakt und Anfahrt/ |
+| 454 | Fertigung | Downloads | Ordner-Downloads auf Seite 62: /downloads/1_HOMEPAGE/2_Firma/2_Fertigung/ |
+| 649 | Chronik | Downloads | Ordner-Downloads auf Seite 63: /downloads/1_HOMEPAGE/2_Firma/2_Fertigung/ |
+| 463 | Ausschreibungstexte |  | schon vorhanden: Ausschreibungstexte auf Service › Infocenter › Downloads (50) |
+| 511 | Näherin Industrie oder Konfektion | Inserat Download | gestrichen: auf der alten Seite versteckt |
+| 520 | Sachbearbeiter m/w 80-100% | Inserat Download | gestrichen: auf der alten Seite versteckt |
+| 524 | Maschinenführer oder Maschinenmechaniker | Inserat Download | gestrichen: auf der alten Seite versteckt |
+| 551 | AGB | Downloads | Ordner-Downloads auf Seite 75: /downloads/1_HOMEPAGE/4_Metanavigation/4_DisclaimerAGB/ |
+| 557 | Handwerker/Allrounder m/w 80–100% | Inserat Download | gestrichen: auf der alten Seite versteckt |
+| 563 | Aktuelle Infos Covid-19 | Downloads | gestrichen: auf der alten Seite versteckt |
+| 579 | Betriebsmitarbeiter 80–100% | Inserat Download | Ordner-Downloads auf Seite 59: /downloads/1_HOMEPAGE/3_NewsStellen/Stelle Produktionsmitarbeiter/ |
+| 585 | Bitte lesen | Downloads | Ordner-Downloads auf Seite 49: /downloads/2_PRODUKTE/5_Stoffe Dessins Zubehoer/Bedienungsanleitung/ |
+| 644 | Made in St.Gallen | Downloads | gleicher Ordner wie «Über uns», schon auf Sonnentuch AG (61) |
+| 43 | Comfort | Downloads | Downloads auf Seite 7, Gruppe «Prospekt»: /downloads/2_PRODUKTE/1_Gelenkarmmarkisen/COMFORT/ |
+| 40 | Comfort | Technische Zeichnungen | Downloads auf Seite 7, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Comfort_10.0501/ |
+| 456 | Comfort | Ausschreibungstext | Downloads auf Seite 7, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/02 GELENKARMMARKISEN MIT TRAGROHR/Comfort_Ausschreibung.rtf |
+| 103 | Varietta | Downloads | Downloads auf Seite 9, Gruppe «Prospekt»: /downloads/2_PRODUKTE/1_Gelenkarmmarkisen/VARIETTA/ |
+| 104 | Varietta | Technische Zeichnungen | Downloads auf Seite 9, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Varietta_10.0503/ |
+| 468 | Varietta | Ausschreibungstext | Downloads auf Seite 9, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/02 GELENKARMMARKISEN MIT TRAGROHR/Varietta_Ausschreibung.rtf |
+| 122 | Excellino | Downloads | Downloads auf Seite 14, Gruppe «Prospekt»: /downloads/2_PRODUKTE/2_Huelsen-Kassettenmarkisen/EXCELLINO/ |
+| 123 | Excellino | Technische Zeichnungen | Downloads auf Seite 14, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Excellino_10.0700/ |
+| 474 | Excellino | Ausschreibungstext | Downloads auf Seite 14, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/03 KASSETTEN- UND HUELSENMARKISEN/Excellino_Ausschreibung.rtf |
+| 161 | Fara | Downloads | Downloads auf Seite 23, Gruppe «Prospekt»: /downloads/2_PRODUKTE/3_Fassadenmarkisen/FARA/ |
+| 162 | Fara | Technische Zeichnungen | Downloads auf Seite 23, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Fara/ |
+| 477 | Fara | Ausschreibungstext | Downloads auf Seite 23, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/04 FASSADENMARKISEN/Fara_Ausschreibung.rtf |
+| 172 | Lero | Downloads | Downloads auf Seite 24, Gruppe «Prospekt»: /downloads/2_PRODUKTE/3_Fassadenmarkisen/LERO/ |
+| 173 | Lero | Technische Zeichnungen | Downloads auf Seite 24, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Lero/ |
+| 478 | Lero | Ausschreibungstext | Downloads auf Seite 24, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/04 FASSADENMARKISEN/Lero_Ausschreibung.rtf |
+| 175 | Lero Zip 130 II | Downloads | Downloads auf Seite 25, Gruppe «Prospekt»: /downloads/2_PRODUKTE/3_Fassadenmarkisen/LERO_ZIP/ |
+| 176 | Lero Zip 130 II | Technische Zeichnungen | Downloads auf Seite 25, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Lero Zip 130_10.0907/ |
+| 479 | Lero Zip 130 II | Ausschreibungstext | Downloads auf Seite 25, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/04 FASSADENMARKISEN/Lero_Zip_130_II_Ausschreibung.rtf |
+| 45 | Lerotec | DOWNLOADS | Downloads auf Seite 26, Gruppe «Prospekt»: /downloads/2_PRODUKTE/3_Fassadenmarkisen/LEROTEC/ |
+| 47 | Lerotec | Technische Zeichnungen | Downloads auf Seite 26, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Lerotec/ |
+| 480 | Lerotec | Ausschreibungstext | Downloads auf Seite 26, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/04 FASSADENMARKISEN/Lerotec_Ausschreibung.rtf |
+| 48 | Typ S | Downloads | Downloads auf Seite 27, Gruppe «Prospekt»: /downloads/2_PRODUKTE/3_Fassadenmarkisen/TYP S/ |
+| 49 | Typ S | Technische Zeichnungen | Downloads auf Seite 27, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Typ S/ |
+| 481 | Typ S | Ausschreibungstext | Downloads auf Seite 27, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/04 FASSADENMARKISEN/Typ_S_Ausschreibung.rtf |
+| 52 | Typ F | Downloads | Downloads auf Seite 28, Gruppe «Prospekt»: /downloads/2_PRODUKTE/3_Fassadenmarkisen/TYP F/ |
+| 53 | Typ F | Technische Zeichnungen | Downloads auf Seite 28, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Typ F/ |
+| 255 | Sonnara 2000 | Downloads | Downloads auf Seite 17, Gruppe «Prospekt»: /downloads/2_PRODUKTE/4_Wintergaerten und Terrassen/SONNARA 2000 Wintergartenmarkise/ |
+| 256 | Sonnara 2000 | Technische Zeichnungen | Downloads auf Seite 17, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Sonn 2000_10.1402.1/ |
+| 483 | Sonnara 2000 | Ausschreibungstext | Downloads auf Seite 17, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/05 WINTERGARTEN - UND TERRASSEN/Sonnara_2000_Ausschreibung.rtf |
+| 261 | Sonnara 2600 | Downloads | Downloads auf Seite 18, Gruppe «Prospekt»: /downloads/2_PRODUKTE/4_Wintergaerten und Terrassen/SONNARA 2600 Terrassenmarkise/ |
+| 262 | Sonnara 2600 | Technische Zeichnungen | Downloads auf Seite 18, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Sonn 2600_10.1406/ |
+| 484 | Sonnara 2600 | Ausschreibungstext | Downloads auf Seite 18, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/05 WINTERGARTEN - UND TERRASSEN/Sonnara_2600_Ausschreibung.rtf |
+| 240 | Sonn-Roll | Downloads | Downloads auf Seite 89, Gruppe «Prospekt»: /downloads/2_PRODUKTE/6_Spezialprodukte Schirme/SONN-ROLL Sicht- und Windwand/ |
+| 241 | Sonn-Roll | Technische Zeichnungen | Downloads auf Seite 89, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Sonnroll_10.16002/ |
+| 290 | Korbmarkisen | Downloads | Downloads auf Seite 85, Gruppe «Dokumente»: /downloads/2_PRODUKTE/6_Spezialprodukte Schirme/Korbmarkisen/ |
+| 294 | Sonnenschirme | Downloads | Downloads auf Seite 90, Gruppe «Prospekte»: /downloads/2_PRODUKTE/6_Spezialprodukte Schirme/GLATZ Sonnenschirme/ |
+| 298 | Wandklappschirm | Downloads | Downloads auf Seite 91, Gruppe «Prospekt»: /downloads/2_PRODUKTE/6_Spezialprodukte Schirme/WKS Wandklappschirme/ |
+| 567 | Wandklappschirm | Technische Zeichnungen | Downloads auf Seite 91, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/WKS_10.1603/ |
+| 302 | Alu-Springrollo | Downloads | Downloads auf Seite 30, Gruppe «Dokumente»: /downloads/2_PRODUKTE/6_Spezialprodukte Schirme/Alu-Spring-Rollo/ |
+| 303 | Alu-Springrollo | Technische Zeichnungen | Downloads auf Seite 30, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Alu-Spring_10.1001/ |
+| 451 | Getrieberoller | Downloads | Downloads auf Seite 31, Gruppe «Dokumente»: /downloads/2_PRODUKTE/6_Spezialprodukte Schirme/Getrieberoller/ (zurzeit leer, ausgeblendet) |
+| 564 | Getrieberoller | Technische Zeichnungen | Downloads auf Seite 31, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Getrieberoll_10.1003/ |
+| 307 | Motorroller | Downloads | Downloads auf Seite 32, Gruppe «Dokumente»: /downloads/2_PRODUKTE/6_Spezialprodukte Schirme/Motorroller/ |
+| 566 | Motorroller | Technische Zeichnungen | Downloads auf Seite 32, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Motorroller_10.1005/ |
+| 105 | Normara | Downloads | Downloads auf Seite 5, Gruppe «Prospekt»: /downloads/2_PRODUKTE/1_Gelenkarmmarkisen/NORMARA/ |
+| 106 | Normara | Technische Zeichnungen | Downloads auf Seite 5, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Normara_10.0401/ |
+| 466 | Normara | Ausschreibungstext | Downloads auf Seite 5, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/01 GELENKARMMARKISEN OHNE TRAGROHR/Normara_Ausschreibung.rtf |
+| 107 | Comfort Duo (Sitzplatz) | Downloads | Downloads auf Seite 8, Gruppe «Prospekt»: /downloads/2_PRODUKTE/1_Gelenkarmmarkisen/COMFORT DUO/ |
+| 108 | Comfort Duo (Sitzplatz) | Technische Zeichnungen | Downloads auf Seite 8, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Comfort DUO_10.0501/ |
+| 465 | Comfort Duo (Sitzplatz) | Ausschreibungstext | Downloads auf Seite 8, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/02 GELENKARMMARKISEN MIT TRAGROHR/Comfort_Duo_Ausschreibung.rtf |
+| 440 | Rocca 300 | Downloads | Downloads auf Seite 12, Gruppe «Prospekt»: /downloads/2_PRODUKTE/2_Huelsen-Kassettenmarkisen/ROCCA 300/ |
+| 442 | Rocca 300 | Technische Zeichnungen | Downloads auf Seite 12, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Rocca 300_10.0706/ |
+| 470 | Rocca 300 | Ausschreibungstext | Downloads auf Seite 12, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/03 KASSETTEN- UND HUELSENMARKISEN/Rocca_300_Ausschreibung.rtf |
+| 441 | Rocca 400 | Downloads | Downloads auf Seite 13, Gruppe «Prospekt»: /downloads/2_PRODUKTE/2_Huelsen-Kassettenmarkisen/ROCCA 400/ |
+| 444 | Rocca 400 | Technische Zeichnungen | Downloads auf Seite 13, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Rocca 400_10.0707/ |
+| 471 | Rocca 400 | Ausschreibungstext | Downloads auf Seite 13, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/03 KASSETTEN- UND HUELSENMARKISEN/Rocca_400_Ausschreibung.rtf |
+| 572 | Releva | Downloads | Downloads auf Seite 15, Gruppe «Prospekt»: /downloads/2_PRODUKTE/2_Huelsen-Kassettenmarkisen/RELEVA/ |
+| 571 | Releva | Technische Zeichnungen | Downloads auf Seite 15, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Releva_10.0602/ |
+| 570 | Releva | Ausschreibungstext | Downloads auf Seite 15, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/03 KASSETTEN- UND HUELSENMARKISEN/Releva_Ausschreibung.rtf |
+| 614 | Wandara | Downloads | Downloads auf Seite 6, Gruppe «Prospekt»: /downloads/2_PRODUKTE/1_Gelenkarmmarkisen/WANDARA/ |
+| 613 | Wandara | Technische Zeichnungen | Downloads auf Seite 6, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Wandara_10.0401/ |
+| 612 | Wandara | Ausschreibungstext | Downloads auf Seite 6, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/01 GELENKARMMARKISEN OHNE TRAGROHR/Wandara_Ausschreibung.rtf |
+| 631 | Calmina 250 | Downloads | Downloads auf Seite 11, Gruppe «Prospekt»: /downloads/2_PRODUKTE/2_Huelsen-Kassettenmarkisen/CALMINA 250/ |
+| 633 | Calmina 250 | Technische Zeichnungen | Downloads auf Seite 11, Gruppe «Technische Zeichnungen»: /downloads/5_DRAWS/Calmina 250_10.0703/ |
+| 632 | Calmina 250 | Ausschreibungstext | Downloads auf Seite 11, Gruppe «Ausschreibungstext»: /downloads/10_AUSSCHREIBUNGSTEXTE/03 KASSETTEN- UND HUELSENMARKISEN/Calmina_250_Ausschreibung.rtf |

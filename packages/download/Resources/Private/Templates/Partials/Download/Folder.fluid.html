@@ -1,0 +1,79 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:dl="http://typo3.org/ns/Variabel/Download/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>A folder tree from dl:folderDownloads, for «Folder downloads» and the folder groups of «Downloads».
+    Files of the folder itself come first as a plain list, each subfolder is an accordion entry, nested as deep as
+    the folders go. Technical drawings show one entry per drawing instead of a file row.
+    Arguments: node (the tree), group (unique name prefix of the accordion levels), openFirst.</f:comment>
+
+<f:if condition="{node.files}">
+    <ul class="pt-1">
+        <f:for each="{node.files}" as="entry">
+            <f:render partial="Download/File" arguments="{href: '{dl:downloadUri(file: entry.file)}', title: entry.title, extension: entry.extension}"/>
+        </f:for>
+    </ul>
+</f:if>
+<f:if condition="{node.drawings}">
+    <f:render section="Drawings" arguments="{drawings: node.drawings}"/>
+</f:if>
+<f:for each="{node.folders}" as="folder" iteration="iteration">
+    <f:comment>Open: grey head (Figma #CECDCA, here the line grey). The open state is taken from the own
+        details only (not group-open, which also matches an open outer level). Entries of one level share a name,
+        so only one of them is open at a time.</f:comment>
+    <details class="group/accordion border-t border-line last:border-b" data-accordion name="downloads-{group}"{f:if(condition: '{openFirst} && {iteration.isFirst}', then: ' open')}>
+        <summary class="flex cursor-pointer items-center justify-between gap-6 px-4 py-3.5 text-lead transition-colors [[open]>&]:bg-line">
+            {folder.title}
+            <svg class="size-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M3 10h14"/>
+                <path class="[[open]>summary_&]:hidden" d="M10 3v14"/>
+            </svg>
+        </summary>
+        <f:comment>Padding on the inner box: accordion.js animates the outer height to 0. Nested levels are indented.</f:comment>
+        <div>
+            <div class="{f:if(condition: folder.folders, then: 'pb-4 ')}pl-4">
+                <f:render partial="Download/Folder" arguments="{node: folder, group: '{group}-{folder.key}', openFirst: 0}"/>
+            </div>
+        </div>
+    </details>
+</f:for>
+
+<f:section name="Drawings">
+    <f:comment>Not in Figma, derived from the file rows. The preview opens in the lightbox (lightbox.js), the arrows
+        step through the drawings of this folder; without JS the link leads to the large image. The 3D view opens
+        in the lightbox too, without JS on its own.</f:comment>
+    <ul data-lightbox-group>
+        <f:for each="{drawings}" as="drawing">
+            <li class="flex items-start gap-4 border-b border-line px-4 py-4 last:border-b-0 sm:gap-6">
+                <f:if condition="{drawing.preview}">
+                    <a class="group block w-28 shrink-0 overflow-hidden border border-line bg-white outline-offset-2 outline-charcoal focus-visible:outline-2 sm:w-40" href="{f:uri.image(image: drawing.preview, maxWidth: 1920, maxHeight: 1920)}" aria-haspopup="dialog" data-lightbox data-caption="{drawing.title}">
+                        <f:image image="{drawing.preview}" maxWidth="320" maxHeight="240" alt="{drawing.title}" loading="lazy" class="aspect-4/3 w-full object-contain transition-transform duration-500 ease-out group-hover:scale-110 group-focus-visible:scale-110"/>
+                    </a>
+                </f:if>
+                <div class="flex min-w-0 flex-col gap-3">
+                    <p class="text-body-s font-bold">{drawing.title}</p>
+                    <ul class="flex flex-wrap gap-2">
+                        <f:for each="{drawing.formats}" as="file" key="label">
+                            <li>
+                                <f:if condition="{label} == '3d'">
+                                    <f:then>
+                                        <a class="btn btn-secondary" href="{dl:downloadUri(file: file)}" aria-haspopup="dialog" data-lightbox="iframe" data-caption="{drawing.title}">
+                                            <span class="sr-only">{drawing.title}, </span>{label}
+                                        </a>
+                                    </f:then>
+                                    <f:else>
+                                        <a class="btn btn-secondary" href="{dl:downloadUri(file: file)}" download>
+                                            <span class="sr-only">{drawing.title}, </span>{label}
+                                        </a>
+                                    </f:else>
+                                </f:if>
+                            </li>
+                        </f:for>
+                    </ul>
+                </div>
+            </li>
+        </f:for>
+    </ul>
+</f:section>
+</html>

@@ -6,7 +6,7 @@
         <source>Downloads</source>
       </trans-unit>
       <trans-unit id="description">
-        <source>File groups in an accordion (product pages)</source>
+        <source>File groups or folders in an accordion (product pages)</source>
       </trans-unit>
       <trans-unit id="header.label">
         <source>Title</source>
@@ -25,6 +25,36 @@
       </trans-unit>
       <trans-unit id="groups.files.description">
         <source>The title of the file is shown, otherwise its name.</source>
+      </trans-unit>
+      <trans-unit id="groups.source.label">
+        <source>Source</source>
+      </trans-unit>
+      <trans-unit id="groups.source.items.files.label">
+        <source>Files</source>
+      </trans-unit>
+      <trans-unit id="groups.source.items.folder.label">
+        <source>Folder</source>
+      </trans-unit>
+      <trans-unit id="groups.folder.label">
+        <source>Folder</source>
+      </trans-unit>
+      <trans-unit id="groups.folder.description">
+        <source>New, renamed or deleted files in the folder appear automatically, subfolders become nested accordion entries.</source>
+      </trans-unit>
+      <trans-unit id="groups.display.label">
+        <source>Display</source>
+      </trans-unit>
+      <trans-unit id="groups.display.items.list.label">
+        <source>File list</source>
+      </trans-unit>
+      <trans-unit id="groups.display.items.drawings.label">
+        <source>Technical drawings</source>
+      </trans-unit>
+      <trans-unit id="groups.file_types.label">
+        <source>File types</source>
+      </trans-unit>
+      <trans-unit id="groups.file_types.description">
+        <source>Comma-separated, e.g. «pdf» or «pdf,rtf». Empty shows all files.</source>
       </trans-unit>
     </body>
   </file>

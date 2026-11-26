@@ -9,7 +9,13 @@
 <f:section name="Content">
     <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
         <f:for each="{data.groups}" as="group">
-            <p style="margin:0 0 4px; font-size:12px;">+ {group.title} ({group.files -> f:count()})</p>
+            <p style="margin:0 0 4px; font-size:12px;">
+                + {group.title}
+                <f:if condition="{group.source} == 'folder'">
+                    <f:then>({f:if(condition: group.folder, then: group.folder.identifier, else: '–')}<f:if condition="{group.display} == 'drawings'">, technische Zeichnungen</f:if>)</f:then>
+                    <f:else>({group.files -> f:count()})</f:else>
+                </f:if>
+            </p>
         </f:for>
     </be:link.editRecord>
 </f:section>

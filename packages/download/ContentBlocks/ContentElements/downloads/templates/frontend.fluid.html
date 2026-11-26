@@ -4,7 +4,8 @@
     data-namespace-typo3-fluid="true"
 >
 <f:comment>Downloads (Figma «Downloads»). Only one group is open at a time (Figma note, the shared name does it),
-    the first starts open.</f:comment>
+    the first starts open. A folder group shows the folder as in «Folder downloads», its subfolders as nested
+    accordion entries; a folder without matching files leaves its group out.</f:comment>
 <section class="py-section" aria-labelledby="c{data.uid}-title">
     <div class="container-page flex flex-col gap-8 lg:flex-row lg:gap-12 xl:gap-20">
         <div class="flex flex-col gap-4 lg:w-90 lg:shrink-0">
@@ -16,27 +17,48 @@
 
         <div class="min-w-0 flex-1">
             <f:for each="{data.groups}" as="group" iteration="iteration">
-                <f:comment>Download group (Figma «Toggle …»): accordion entry in the list style of the downloads.
-                    Open: grey head (Figma #CECDCA, here the line grey).</f:comment>
-                <details class="group/accordion border-t border-line last:border-b" data-accordion name="downloads-{data.uid}"{f:if(condition: iteration.isFirst, then: ' open')}>
-                    <summary class="flex cursor-pointer items-center justify-between gap-6 px-4 py-3.5 text-lead transition-colors group-open/accordion:bg-line">
-                        {group.title}
-                        <svg class="size-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                            <path d="M3 10h14"/>
-                            <path class="group-open/accordion:hidden" d="M10 3v14"/>
-                        </svg>
-                    </summary>
-                    <f:comment>Padding on the inner box: accordion.js animates the outer height to 0.</f:comment>
-                    <div>
-                        <ul class="pt-1">
-                            <f:for each="{group.files}" as="file">
-                                <f:render partial="Download/File" arguments="{href: '{dl:downloadUri(file: file)}', title: '{f:if(condition: file.title, then: file.title, else: file.nameWithoutExtension)}', extension: file.extension}"/>
-                            </f:for>
-                        </ul>
-                    </div>
-                </details>
+                <f:if condition="{group.source} == 'folder'">
+                    <f:then>
+                        <dl:folderDownloads folder="{group.folder}" fileTypes="{group.file_types}" drawings="{group.display} == 'drawings'" as="tree">
+                            <f:if condition="{tree}">
+                                <f:render section="Group" arguments="{group: group, open: iteration.isFirst, name: data.uid, nested: tree.folders}" contentAs="content">
+                                    <f:render partial="Download/Folder" arguments="{node: tree, group: '{data.uid}-{group.uid}', openFirst: 0}"/>
+                                </f:render>
+                            </f:if>
+                        </dl:folderDownloads>
+                    </f:then>
+                    <f:else>
+                        <f:render section="Group" arguments="{group: group, open: iteration.isFirst, name: data.uid}" contentAs="content">
+                            <ul class="pt-1">
+                                <f:for each="{group.files}" as="file">
+                                    <f:render partial="Download/File" arguments="{href: '{dl:downloadUri(file: file)}', title: '{f:if(condition: file.title, then: file.title, else: file.nameWithoutExtension)}', extension: file.extension}"/>
+                                </f:for>
+                            </ul>
+                        </f:render>
+                    </f:else>
+                </f:if>
             </f:for>
         </div>
     </div>
 </section>
+
+<f:section name="Group">
+    <f:comment>Download group (Figma «Toggle …»): accordion entry in the list style of the downloads.
+        Open: grey head (Figma #CECDCA, here the line grey). The open state is taken from the own
+        details only (not group-open, which also matches an open outer level).</f:comment>
+    <details class="group/accordion border-t border-line last:border-b" data-accordion name="downloads-{name}"{f:if(condition: open, then: ' open')}>
+        <summary class="flex cursor-pointer items-center justify-between gap-6 px-4 py-3.5 text-lead transition-colors [[open]>&]:bg-line">
+            {group.title}
+            <svg class="size-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M3 10h14"/>
+                <path class="[[open]>summary_&]:hidden" d="M10 3v14"/>
+            </svg>
+        </summary>
+        <f:comment>Padding on the inner box: accordion.js animates the outer height to 0. Nested levels are indented
+            as in Download/Folder.</f:comment>
+        <div>
+            <div class="{f:if(condition: nested, then: 'pb-4 pl-4')}">{content -> f:format.raw()}</div>
+        </div>
+    </details>
+</f:section>
 </html>
