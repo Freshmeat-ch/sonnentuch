@@ -1,11 +1,27 @@
-# Only what the design can display: paragraphs, H2/H3, bold, italic, links and lists.
+# Only what the design can display: paragraphs, H2/H3, bold, italic, links (optionally as button) and lists.
 imports:
   - { resource: 'EXT:rte_ckeditor/Configuration/RTE/Processing.yaml' }
   - { resource: 'EXT:rte_ckeditor/Configuration/RTE/Editor/Base.yaml' }
   - { resource: 'EXT:rte_ckeditor/Configuration/RTE/Editor/Plugins.yaml' }
 
+# Link styles in the link browser (field «CSS class»), the light-background buttons of css/components/button.css.
+classes:
+  'btn btn-primary': { name: 'Button dunkel' }
+  'btn btn-secondary': { name: 'Button mit Rahmen' }
+  'btn btn-yellow': { name: 'Button gelb' }
+
+buttons:
+  link:
+    properties:
+      class:
+        allowedClasses: 'btn btn-primary, btn btn-secondary, btn btn-yellow'
+
 editor:
   config:
+    # Added to the core contents.css of Base.yaml.
+    contentsCss:
+      - 'EXT:sonnentuch/Resources/Public/Css/rte.css'
+
     heading:
       options:
         - { model: 'paragraph', title: 'Paragraph' }

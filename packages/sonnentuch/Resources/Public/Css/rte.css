@@ -1,0 +1,32 @@
+/* Link buttons in the backend editor (Configuration/RTE/Sonnentuch.yaml), so editors see the chosen style.
+   Only the look of css/components/button.css, without hover; the editor cannot load the Tailwind build.
+   The backend has its own .btn-primary/.btn-secondary, so their background, border and size are reset here. */
+a.btn {
+    display: inline-block;
+    border: 0;
+    background: transparent;
+    font-size: inherit;
+    line-height: inherit;
+    vertical-align: baseline;
+    padding: 0.4em 1.5em 0.3em;
+    border-radius: 9999px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+a.btn-primary {
+    background: #4a494e;
+    color: #ffffff;
+}
+
+a.btn-secondary {
+    box-shadow: inset 0 0 0 1.5px #4a494e;
+    color: #1a171b;
+}
+
+a.btn-yellow {
+    background: #ffd400;
+    color: #1a171b;
+}

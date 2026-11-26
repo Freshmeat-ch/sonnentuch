@@ -1,7 +1,7 @@
 @layer components {
     /* Rich text from the editor (Configuration/RTE/Sonnentuch.yaml). Not in Figma: spacing as in the sections
-       (24px between blocks, 48px above a heading like title → content), lists like .list-dot, links underlined
-       with the light-yellow hover of .link-pill. */
+       (24px between blocks, 48px above a heading like title → content), lists like .list-dot, links with a light underline
+       or as button. */
     .rte {
         & > * + * {
             @apply mt-6;
@@ -30,9 +30,11 @@
             @apply flex list-decimal flex-col gap-5 pl-4.5 marker:font-bold;
         }
 
-        /* box-decoration-clone keeps the rounded pill on every line of a wrapped link. */
-        & a {
-            @apply -mx-1 box-decoration-clone rounded-sm px-1 underline underline-offset-4 transition-colors;
+        /* Links as in the footer (.link-pill: pill on hover), plus a light grey underline so they stand out in running
+           text without hover (WCAG 1.4.1); buttons are chosen in the link browser. box-decoration-clone keeps the pill
+           rounded on every line of a wrapped link. */
+        & a:not(.btn) {
+            @apply -mx-3 box-decoration-clone rounded-full px-3 py-1 underline decoration-gray decoration-1 underline-offset-4 transition-colors;
             @apply hover:bg-yellow-light focus-visible:bg-yellow-light;
         }
     }
