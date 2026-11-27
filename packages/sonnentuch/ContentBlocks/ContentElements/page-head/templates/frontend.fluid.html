@@ -7,9 +7,12 @@
             <p class="max-w-126.25 text-lead">{data.bodytext -> f:format.nl2br()}</p>
         </f:if>
     </div>
-    <div class="page-head-image">
-        <f:image image="{data.image.0}" width="1600" class="size-full object-cover" />
-        <div class="page-head-ring" aria-hidden="true"></div>
-    </div>
+    <f:comment>The image is required, but a record can still lack it (e.g. an import that attaches it later): then text only.</f:comment>
+    <f:if condition="{data.image.0}">
+        <div class="page-head-image">
+            <f:image image="{data.image.0}" width="1600" class="size-full object-cover" />
+            <div class="page-head-ring" aria-hidden="true"></div>
+        </div>
+    </f:if>
 </section>
 </html>
