@@ -1,0 +1,110 @@
+name: Deploy to Staging
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: staging-deploy
+  cancel-in-progress: false # never cancel a running deploy
+
+env:
+  PHP_VERSION: '8.4'
+  PHP_EXTENSIONS: mbstring, xml, curl, intl, openssl, pdo, pdo_mysql, exif, gd, json, mysqli
+
+jobs:
+  # ── Build the deployable artifact entirely in CI ──────────────────────────────
+  # composer --no-dev + Vite. The finished vendor/ + public/ tree is zipped and
+  # handed to the deploy job. The server never runs git or composer.
+  build:
+    name: Build artifact (TYPO3 14 LTS)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      # ── Node.js + Vite build ──────────────────────────────────────────────────
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      # ── PHP 8.4 + Composer (production install) ───────────────────────────────
+      # Must run before the Vite build: vite-plugin-typo3 reads
+      # vendor/composer/installed.json to discover TYPO3 extensions.
+      - name: Setup PHP ${{ env.PHP_VERSION }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          tools: composer:v2
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          ini-values: memory_limit=512M
+          coverage: none
+
+      - name: Install Composer dependencies (production, no-dev)
+        # deployer/deployer is a normal (non-dev) require, so vendor/bin/dep is
+        # present in this --no-dev build and used by the deploy job.
+        run: composer install --no-interaction --prefer-dist --no-dev --optimize-autoloader
+
+      - name: Build frontend assets (Vite + Tailwind CSS)
+        run: npm run build
+
+      # ── Package the build ─────────────────────────────────────────────────────
+      # --symlinks preserves composer's public/typo3 symlinks. Only the built,
+      # gitignored trees are packaged; everything else comes from the deploy job's
+      # own checkout.
+      - name: Package build artifact
+        run: zip --symlinks -r -q artifact.zip vendor public
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: application-build
+          retention-days: 1
+          path: artifact.zip
+
+  # ── Deploy the artifact to the server via Deployer (rsync) ────────────────────
+  deploy:
+    name: Deploy to staging
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup PHP ${{ env.PHP_VERSION }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          coverage: none
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: application-build
+
+      - name: Unpack build artifact
+        run: unzip -oqq artifact.zip && rm artifact.zip
+
+      # ── SSH ───────────────────────────────────────────────────────────────────
+      - name: Configure SSH key and known hosts
+        uses: shimataro/ssh-key-action@v2
+        with:
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          known_hosts: ${{ secrets.SSH_KNOWN_HOSTS }}
+          if_key_exists: replace
+
+      # ── Deploy ────────────────────────────────────────────────────────────────
+      # Host details (hostname, user, port, deploy_path) come from hosts.yml.
+      # The `rsync` task pushes this CI workspace into the server release dir.
+      - name: Deploy to staging via Deployer
+        run: ./vendor/bin/dep deploy staging --no-interaction -vvv

@@ -1,0 +1,37 @@
+<?php
+
+// ─── Staging context overlay TEMPLATE (context "Production/Staging") ────────────
+//
+// This file is a Deployer `shared_file`: the REAL copy lives only on the STAGING
+// server under
+//   {{deploy_path}}/shared/config/additionalConfiguration/Production/StagingContext.php
+// and is git-ignored. Copy this template there and fill in the real secrets.
+//
+// For context "Production/Staging", config/system/additional.php `require`s
+// ProductionContext.php FIRST, then this file on top. It writes onto
+// $GLOBALS['TYPO3_CONF_VARS'] for its side effects — so it has NO `return`.
+// (Do NOT put a `return [...]` here; settings.php is the only file that returns
+// an array.)
+
+// Live preset - turn off debug output and set logging to warnings and errors only.
+$GLOBALS['TYPO3_CONF_VARS']['BE']['debug'] = false;
+$GLOBALS['TYPO3_CONF_VARS']['FE']['debug'] = false;
+$GLOBALS['TYPO3_CONF_VARS']['LOG']['TYPO3']['CMS']['deprecations']['writerConfiguration']['notice']['TYPO3\CMS\Core\Log\Writer\FileWriter']['disabled'] = true;
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['transport_smtp_encrypt'] = '';
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['devIPmask'] = '';
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['displayErrors'] = 0;
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['exceptionalErrors'] = 4096;
+
+// DB — staging credentials (fill in real values on the server).
+$GLOBALS['TYPO3_CONF_VARS']['DB']['Connections']['Default']['dbname'] = 'CHANGME_dbname';
+$GLOBALS['TYPO3_CONF_VARS']['DB']['Connections']['Default']['host'] = 'CHANGME_host';
+$GLOBALS['TYPO3_CONF_VARS']['DB']['Connections']['Default']['password'] = 'CHANGME_password';
+$GLOBALS['TYPO3_CONF_VARS']['DB']['Connections']['Default']['user'] = 'CHANGME_user';
+
+// GFX
+$GLOBALS['TYPO3_CONF_VARS']['GFX']['processor'] = 'ImageMagick';
+$GLOBALS['TYPO3_CONF_VARS']['GFX']['processor_path'] = '/usr/local/bin/';
+$GLOBALS['TYPO3_CONF_VARS']['GFX']['processor_path_lzw'] = '/usr/local/bin/';
+
+// EXTENSIONS
+$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['vite_asset_collector']['useDevServer'] = false;

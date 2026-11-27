@@ -25,3 +25,8 @@ CLAUDE.md
 
 # Environment secrets
 .env
+
+# Server-only context configs (Deployer shared_files) — hold DB credentials.
+# Real files live in {{deploy_path}}/shared/... ; only the .example templates are committed.
+/config/additionalConfiguration/ProductionContext.php
+/config/additionalConfiguration/Production/StagingContext.php

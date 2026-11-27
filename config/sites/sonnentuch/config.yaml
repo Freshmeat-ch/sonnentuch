@@ -1,6 +1,9 @@
 base: 'https://www.sonnentuch.ch/'
 baseVariants:
   -
+    base: 'https://sonnentuch.pixelarium.ch/'
+    condition: 'applicationContext == "Production/Staging"'
+  -
     base: 'https://sonnentuch.ddev.site/'
     condition: 'applicationContext == "Development/DDEV"'
 contentSecurityPolicies: {  }

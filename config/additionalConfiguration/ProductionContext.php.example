@@ -1,0 +1,37 @@
+<?php
+
+// ─── Production context overlay TEMPLATE ───────────────────────────────────────
+//
+// This file is a Deployer `shared_file`: the REAL copy lives only on the server
+// under {{deploy_path}}/shared/config/additionalConfiguration/ProductionContext.php
+// and is git-ignored. Copy this template there and fill in the real secrets.
+//
+// It is `require`d for its SIDE EFFECTS by config/system/additional.php following
+// the TYPO3_CONTEXT hierarchy (context "Production" and any child like
+// "Production/Staging"). It writes onto $GLOBALS['TYPO3_CONF_VARS'], layered on
+// top of config/system/settings.php — so it intentionally has NO `return`.
+// (Do NOT put a `return [...]` here; and do NOT paste these $GLOBALS lines into
+// settings.php, which must return an array.)
+
+// Live preset - turn off debug output and set logging to warnings and errors only.
+$GLOBALS['TYPO3_CONF_VARS']['BE']['debug'] = false;
+$GLOBALS['TYPO3_CONF_VARS']['FE']['debug'] = false;
+$GLOBALS['TYPO3_CONF_VARS']['LOG']['TYPO3']['CMS']['deprecations']['writerConfiguration']['notice']['TYPO3\CMS\Core\Log\Writer\FileWriter']['disabled'] = true;
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['transport_smtp_encrypt'] = '';
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['devIPmask'] = '';
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['displayErrors'] = 0;
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['exceptionalErrors'] = 4096;
+
+// DB — production credentials (fill in real values on the server).
+$GLOBALS['TYPO3_CONF_VARS']['DB']['Connections']['Default']['dbname'] = 'CHANGME_dbname';
+$GLOBALS['TYPO3_CONF_VARS']['DB']['Connections']['Default']['host'] = 'CHANGME_host';
+$GLOBALS['TYPO3_CONF_VARS']['DB']['Connections']['Default']['password'] = 'CHANGME_password';
+$GLOBALS['TYPO3_CONF_VARS']['DB']['Connections']['Default']['user'] = 'CHANGME_user';
+
+// GFX
+$GLOBALS['TYPO3_CONF_VARS']['GFX']['processor'] = 'ImageMagick';
+$GLOBALS['TYPO3_CONF_VARS']['GFX']['processor_path'] = '/usr/local/bin/';
+$GLOBALS['TYPO3_CONF_VARS']['GFX']['processor_path_lzw'] = '/usr/local/bin/';
+
+// EXTENSIONS
+$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['vite_asset_collector']['useDevServer'] = false;
