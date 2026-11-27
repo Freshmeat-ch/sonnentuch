@@ -403,3 +403,13 @@ FileETag None
 
 
 # Add your own rules here.
+
+# Basic-auth protection for the Staging environment only
+<IfModule mod_authz_core.c>
+	<If "%{HTTP_HOST} == 'sonnentuch.pixelarium.ch'">
+		AuthType Basic
+		AuthName "Sonnentuch Staging"
+		AuthUserFile "/home/enemyte/www/pixelarium.ch/sonnentuch.pixelarium.ch/shared/.htpasswd"
+		Require valid-user
+	</If>
+</IfModule>
