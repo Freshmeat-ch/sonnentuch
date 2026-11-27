@@ -5,10 +5,12 @@
     Params: item (menu item of a news page, with its image in item.files)
 </f:comment>
 <article class="group relative flex flex-col gap-4 bg-sand px-6 pt-6 pb-8 outline-offset-2 outline-charcoal has-[a:focus-visible]:outline-2">
-    <div class="overflow-hidden">
-        <f:image image="{item.files.0}" width="800" alt="" loading="lazy"
-                 class="h-50 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-has-[a:focus-visible]:scale-110 lg:h-65" />
-    </div>
+    <f:if condition="{item.files.0}">
+        <div class="overflow-hidden">
+            <f:image image="{item.files.0}" width="800" alt="" loading="lazy"
+                     class="h-50 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-has-[a:focus-visible]:scale-110 lg:h-65" />
+        </div>
+    </f:if>
     <p class="text-eyebrow text-secondary uppercase"><time datetime="{f:format.date(date: item.data.variabel_news_date, format: 'Y-m-d')}"><f:format.date pattern="d. MMMM y">{item.data.variabel_news_date}</f:format.date></time></p>
     <h3><a class="after:absolute after:inset-0 focus-visible:outline-none" href="{item.link}">{item.title}</a></h3>
     <p class="text-secondary">{item.data.abstract}</p>

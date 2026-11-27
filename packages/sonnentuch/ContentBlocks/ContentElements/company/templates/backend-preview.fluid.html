@@ -13,7 +13,9 @@
 <f:section name="Content">
     <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
         <div style="display:grid; grid-template-columns: fit-content(400px) 1fr; grid-gap:16px;">
-            <f:image image="{data.image.0}" width="200c" height="200c" style="border-radius:12px; object-fit:cover;"/>
+            <f:if condition="{data.image.0}">
+                <f:image image="{data.image.0}" width="200c" height="200c" style="border-radius:12px; object-fit:cover;"/>
+            </f:if>
             <div>
                 <p style="margin:0; font-weight:bold;">{data.title -> f:format.nl2br()}</p>
                 <f:if condition="{data.bodytext}">

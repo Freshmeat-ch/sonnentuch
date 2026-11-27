@@ -7,7 +7,9 @@
 </f:asset.script>
 
 <section class="hero hero-animated relative isolate overflow-hidden bg-white" aria-labelledby="hero-title-{data.uid}">
-    <f:image image="{data.image.0}" width="1600" class="hero-image" />
+    <f:if condition="{data.image.0}">
+        <f:image image="{data.image.0}" width="1600" class="hero-image" />
+    </f:if>
 
     <div class="hero-sun" aria-hidden="true"></div>
 

@@ -9,8 +9,10 @@
             </f:if>
             <f:render partial="Button" arguments="{variant: 'primary', label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch\')}', href: dealerSearchLink}" />
         </div>
-        <f:image image="{data.image.0}" width="582c" height="582c" loading="lazy"
-                 class="photo-o w-81.25 justify-self-center lg:w-130.25 lg:justify-self-end" />
+        <f:if condition="{data.image.0}">
+            <f:image image="{data.image.0}" width="582c" height="582c" loading="lazy"
+                     class="photo-o w-81.25 justify-self-center lg:w-130.25 lg:justify-self-end" />
+        </f:if>
     </div>
 </section>
 </html>

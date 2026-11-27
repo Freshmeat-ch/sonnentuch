@@ -5,10 +5,12 @@
 >
 <f:comment>Backend previews: only the first image is shown; the badge tells how many more there are. Params: images</f:comment>
 <f:variable name="imageCount" value="{images -> f:count()}" />
-<span style="position:relative; display:inline-block;">
-    <f:image image="{images.0}" width="200c" height="200c" style="display:block; border-radius:12px; object-fit:cover;"/>
-    <f:if condition="{imageCount} > 1">
-        <span style="position:absolute; right:8px; bottom:8px; display:flex; align-items:center; gap:5px; padding:3px 8px; border-radius:999px; background:rgb(26 23 27 / 80%); color:#fff; font-size:12px; font-weight:bold;"><core:icon identifier="actions-image" size="small" />+{imageCount - 1}</span>
-    </f:if>
-</span>
+<f:if condition="{images.0}">
+    <span style="position:relative; display:inline-block;">
+        <f:image image="{images.0}" width="200c" height="200c" style="display:block; border-radius:12px; object-fit:cover;"/>
+        <f:if condition="{imageCount} > 1">
+            <span style="position:absolute; right:8px; bottom:8px; display:flex; align-items:center; gap:5px; padding:3px 8px; border-radius:999px; background:rgb(26 23 27 / 80%); color:#fff; font-size:12px; font-weight:bold;"><core:icon identifier="actions-image" size="small" />+{imageCount - 1}</span>
+        </f:if>
+    </span>
+</f:if>
 </html>
