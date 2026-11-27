@@ -14,11 +14,10 @@ use TYPO3\CMS\Core\Upgrades\UpgradeWizardInterface;
 final class PictogramNamesMigration implements UpgradeWizardInterface
 {
     // The combined «Terrassen- & Wintergartenmarkisen» gets the terrace pictogram until the page is split.
-    // «Seitenbeschattungen» has no new pictogram.
     private const MAP = [
         'gelenkarmmarkisen' => 'pikto_gelenkarmmarkise',
         'terrassen-wintergartenmarkisen' => 'pikto_terrassenmarkise',
-        'seitenbeschattungen' => '',
+        'seitenbeschattungen' => 'pikto_seitenbeschattung_wandklappschirm',
         'sonnenschirme' => 'pikto_sonnenschirm',
         'fassadenmarkisen' => 'pikto_fassadenmarkise',
         'rollos' => 'pikto_rollo',

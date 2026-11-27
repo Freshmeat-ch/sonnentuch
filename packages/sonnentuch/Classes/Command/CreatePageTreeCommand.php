@@ -36,14 +36,12 @@ final class CreatePageTreeCommand extends Command
     private const TREE = [
         ['key' => 'produkte', 'title' => 'Produkte', 'overview' => 'Alle Produkte im Überblick', 'children' => [
             ['key' => 'terrasse-balkon', 'title' => 'Terrasse & Balkon', 'children' => [
-                ['key' => 'gelenkarmmarkisen', 'title' => 'Gelenkarmmarkisen', 'icon' => 'pikto_gelenkarmmarkise', 'children' => [
+                ['key' => 'gelenkarmmarkisen', 'title' => 'Gelenkarm- & Kassettenmarkisen', 'icon' => 'pikto_gelenkarmmarkise', 'children' => [
                     ['title' => 'Normara', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Wandara', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Comfort', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Comfort Duo (Sitzplatz)', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Varietta', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
-                ]],
-                ['key' => 'kassettenmarkisen', 'title' => 'Kassettenmarkisen', 'children' => [
                     ['title' => 'Calmina 250', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Rocca 300', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Rocca 400', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
@@ -54,7 +52,7 @@ final class CreatePageTreeCommand extends Command
                     ['title' => 'Sonnara 2000', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                     ['title' => 'Sonnara 2600', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
-                ['key' => 'seitenbeschattungen', 'title' => 'Seitenbeschattungen', 'children' => [
+                ['key' => 'seitenbeschattungen', 'title' => 'Seitenbeschattungen', 'icon' => 'pikto_seitenbeschattung_wandklappschirm', 'children' => [
                     ['title' => 'Seitenbeschattungen', 'nav_hide' => true, 'doktype' => self::PRODUCT_DOKTYPE],
                 ]],
                 ['key' => 'sonnenschirme', 'title' => 'Sonnenschirme', 'icon' => 'pikto_sonnenschirm', 'children' => [

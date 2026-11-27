@@ -180,7 +180,7 @@ Am 23.11.2026 durchgegangen.
 | 18 | Sprachdateien | TYPO3-Konvention: `locallang*.xlf` englisch, `de.locallang*.xlf` deutsch, 2 Leerzeichen eingerückt |
 | 19 | Code-Qualität | PHPStan Stufe 8 (Skill-Vorgabe wäre 10: verlangt Typprüfungen für jeden DB-Wert), PHP-CS-Fixer mit `typo3/coding-standards`, TypoScript-Lint mit 2 Leerzeichen (TYPO3-Standard) |
 | 20 | Editorconfig | Vorlage aus `typo3/coding-standards` unverändert; Dateien angepasst (JSON/NEON mit Tabs, CSS 4 Leerzeichen, JS 2) |
-| 21 | Produkte von sonnentuch.ch | 24 Produktseiten aus dem alten Menü unter den Produktgruppen, nicht im Menü (wie Fara); Seitennamen in der URL wie auf der alten Seite. Kassettenmarkisen als fünfte Gruppe unter Terrasse & Balkon (noch ohne Piktogramm). Antriebe (Somfy, Somfy io-Homecontrol®, Elero) unter Smart Home |
+| 21 | Produkte von sonnentuch.ch | 24 Produktseiten aus dem alten Menü unter den Produktgruppen, nicht im Menü (wie Fara); Seitennamen in der URL wie auf der alten Seite. Kassettenmarkisen zusammen mit den Gelenkarmmarkisen in einer Gruppe «Gelenkarm- & Kassettenmarkisen». Antriebe (Somfy, Somfy io-Homecontrol®, Elero) unter Smart Home |
 | 22 | Kontext-Panel im Seitenmodul | Für alle Benutzer aus (`Configuration/user.tsconfig`: `setup.override.contextualRecordEdit = 0`, Schalter in den Benutzereinstellungen ausgeblendet) |
 
 ## Offene Punkte
@@ -188,10 +188,8 @@ Am 23.11.2026 durchgegangen.
 - Link «Made in St.Gallen» fehlt (Site-Setting `sonnentuch.contact.madeInSg`,
   heute `#`).
 - Stoffgenerator: iframe-URL fehlt, Overlay zeigt den Platzhalter.
-- Produkte: Piktogramme für Kassettenmarkisen und Seitenbeschattungen fehlen
-  (Megamenü zeigt einen leeren Kreis). Noch nicht zugeordnet: Stoffe (Sonnacryl,
-  Sonnplus), Beschriftungen, Kontaktseite; unklar, ob Seitenbeschattungen einem
-  alten Produkt entspricht.
+- Produkte: Noch nicht zugeordnet: Stoffe (Sonnacryl, Sonnplus), Beschriftungen,
+  Kontaktseite; unklar, ob Seitenbeschattungen einem alten Produkt entspricht.
 - Produkte: «Terrassen- & Wintergartenmarkisen» in zwei Seiten aufteilen
   (Piktogramme `pikto_terrassenmarkise` und `pikto_wintergartenmarkise`); bis
   dahin zeigt die Seite das Terrassenmarkisen-Piktogramm.
