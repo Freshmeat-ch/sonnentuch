@@ -1,3 +1,10 @@
+# Select the PHP-FPM version on the host (hostpoint mod_macro) — kept first so it
+# applies before anything else. Guarded by IfModule so environments without
+# mod_macro (e.g. local DDEV apache) don't 500 on the undefined `Use` directive.
+<IfModule mod_macro.c>
+	Use php-fpm php84
+</IfModule>
+
 #####
 #
 # Example .htaccess file for TYPO3 CMS - for use with Apache Webserver
