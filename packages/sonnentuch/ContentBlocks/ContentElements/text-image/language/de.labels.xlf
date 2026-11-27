@@ -3,8 +3,8 @@
   <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/text-image">
     <body>
       <trans-unit id="title">
-        <source>Text with image</source>
-        <target>Text mit Bild</target>
+        <source>Text with images</source>
+        <target>Text mit Bildern</target>
       </trans-unit>
       <trans-unit id="description">
         <source>Rich text with images to the left or right</source>
@@ -21,6 +21,10 @@
       <trans-unit id="image.label">
         <source>Images</source>
         <target>Bilder</target>
+      </trans-unit>
+      <trans-unit id="image.add">
+        <source>Add images</source>
+        <target>Bilder hinzufügen</target>
       </trans-unit>
       <trans-unit id="slider.label">
         <source>Slider</source>

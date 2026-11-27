@@ -19,6 +19,8 @@ fields:
     useExistingField: true
     minitems: 1
     maxitems: 99
+    appearance:
+      createNewRelationLinkTitle: 'LLL:EXT:sonnentuch/ContentBlocks/ContentElements/text-image/language/labels.xlf:image.add'
   - identifier: slider
     type: Checkbox
   - identifier: lightbox

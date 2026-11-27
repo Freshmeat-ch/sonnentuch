@@ -15,6 +15,8 @@ fields:
     useExistingField: true
     minitems: 1
     maxitems: 99
+    appearance:
+      createNewRelationLinkTitle: 'LLL:EXT:sonnentuch/ContentBlocks/ContentElements/gallery/language/labels.xlf:image.add'
   - identifier: columns
     type: Select
     renderType: selectSingle

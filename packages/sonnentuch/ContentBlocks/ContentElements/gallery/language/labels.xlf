@@ -14,6 +14,9 @@
       <trans-unit id="image.label">
         <source>Images</source>
       </trans-unit>
+      <trans-unit id="image.add">
+        <source>Add images</source>
+      </trans-unit>
       <trans-unit id="columns.label">
         <source>Columns (from 1024px)</source>
       </trans-unit>

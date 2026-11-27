@@ -18,6 +18,10 @@
         <source>Images</source>
         <target>Bilder</target>
       </trans-unit>
+      <trans-unit id="image.add">
+        <source>Add images</source>
+        <target>Bilder hinzufügen</target>
+      </trans-unit>
       <trans-unit id="columns.label">
         <source>Columns (from 1024px)</source>
         <target>Spalten (ab 1024 px)</target>
