@@ -8,7 +8,8 @@
 
 <f:section name="Content">
     <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
-        <p style="margin:0; font-size:12px; color:#6b7280;">{data.bodytext -> f:format.stripTags() -> f:format.crop(maxCharacters: 200, append: '…')}</p>
+        <f:comment>Line breaks and block ends become spaces, otherwise stripTags glues the words together.</f:comment>
+        <p style="margin:0; font-size:12px; color:#6b7280;">{data.bodytext -> f:replace(search: {0: '<br />', 1: '</p>', 2: '</h2>', 3: '</h3>', 4: '</li>'}, replace: {0: ' ', 1: ' ', 2: ' ', 3: ' ', 4: ' '}) -> f:format.stripTags() -> f:format.crop(maxCharacters: 200, append: '…')}</p>
     </be:link.editRecord>
 </f:section>
 
