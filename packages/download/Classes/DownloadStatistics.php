@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Variabel\Download;
 
+use Doctrine\DBAL\Exception;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\QueryBuilder;
@@ -66,6 +67,7 @@ final readonly class DownloadStatistics
      * Oldest first, like the old monthly files.
      *
      * @param resource $stream
+     * @throws Exception
      */
     public function writeCsv($stream, \DateTimeImmutable $from, \DateTimeImmutable $to, string $search = ''): void
     {
