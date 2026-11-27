@@ -150,6 +150,13 @@ Galerie bzw. Text mit Bild, Google-Maps-Karten als HTML-Element. Die Platzhalter
 «Überzeugung & Qualität» werden ersetzt. Bilder aus `fileadmin/user_upload` müssen
 vorher von der alten Website kopiert sein; fehlende listet der Command auf.
 
+`sonnentuch:legacy:import-be-users` (einmalig) übernimmt die Backend-Benutzer
+`sonnentuch` (Admin) und `editor` mit ihren Passwörtern; der alte `admin` bleibt
+draussen. Die Gruppe «Redakteur» (uid 1) wird neu angelegt, mit den Content Blocks,
+Seitentypen, Datensätzen und Modulen der neuen Website, den Dateimounts Uploads,
+Downloads und Bilder, und bekommt alle Seiten (`TCEMAIN.permissions.groupid = 1`
+für neue Seiten).
+
 Nächste Schritte (noch nicht gebaut, hängen vom Inventar ab): Inhalte pro CType
 in die Content Blocks übernehmen, `fileadmin` kopieren und FAL-Referenzen
 übertragen, Redirects alte URL → neue Seite aus `pages.csv` erzeugen.

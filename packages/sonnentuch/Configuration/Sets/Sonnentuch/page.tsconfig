@@ -2,6 +2,12 @@
 
 RTE.default.preset = sonnentuch
 
+# New pages belong to the editor group (sonnentuch:legacy:import-be-users), else editors don't see pages an admin creates.
+TCEMAIN.permissions {
+  groupid = 1
+  group = show, editPage, delete, new, editContent
+}
+
 TCEFORM {
   tt_content {
     # Editors only get the Content Blocks and plugins of this site, and HTML for embeds such as maps.
