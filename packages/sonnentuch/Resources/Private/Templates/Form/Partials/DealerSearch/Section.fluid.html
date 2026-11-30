@@ -9,13 +9,14 @@
                 <h1 class="text-h2 md:font-normal">{title}</h1>
                 <p class="text-body text-secondary">{lead}</p>
             </f:if>
-            <f:comment>Spread over the column; not while it wraps on narrow screens.</f:comment>
-            <ol class="flex w-full flex-wrap items-center gap-x-6.25 gap-y-3 sm:justify-between">
+            <f:comment>One step per line on mobile, spread over the column from sm.</f:comment>
+            <ol class="flex w-full flex-col gap-x-6.25 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                 <f:for each="{steps}" as="label" key="number">
                     <f:variable name="isCurrent" value="{f:if(condition: '{number} == {step}', then: 1, else: 0)}" />
                     <f:comment>Figma: 25px everywhere; 10px between number and label groups each step.
-                        The number is centred on its caps like .btn (text-box), the same in Firefox and Chrome.</f:comment>
-                    <li class="flex items-center gap-2.5 text-caption {f:if(condition: isCurrent, then: 'text-primary', else: 'text-secondary')}"{f:if(condition: isCurrent, then: ' aria-current="step"')}>
+                        The number is centred on its caps like .btn (text-box), the same in Firefox and Chrome.
+                        Steps already done are greyed out (not in Figma).</f:comment>
+                    <li class="flex items-center gap-2.5 text-caption {f:if(condition: isCurrent, then: 'text-primary', else: 'text-secondary')}{f:if(condition: '{number} < {step}', then: ' opacity-40')}"{f:if(condition: isCurrent, then: ' aria-current="step"')}>
                         <span class="size-8 shrink-0 rounded-full pt-[calc((--spacing(8)-1cap)/2)] text-center text-label-s [text-box:trim-both_cap_alphabetic] {f:if(condition: isCurrent, then: 'bg-slate text-inverse', else: 'text-primary ring-[1.5px] ring-slate ring-inset')}">{number}</span>
                         {label}
                     </li>
