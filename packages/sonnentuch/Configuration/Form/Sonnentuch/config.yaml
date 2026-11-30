@@ -25,15 +25,15 @@ prototypes:
       Text:
         properties:
           containerClassAttribute: ''
-          elementClassAttribute: 'form-input h-10 text-body-s shadow-none placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-charcoal'
+          elementClassAttribute: 'form-input bg-white placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-charcoal'
       Email:
         properties:
           containerClassAttribute: ''
-          elementClassAttribute: 'form-input h-10 text-body-s shadow-none placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-charcoal'
+          elementClassAttribute: 'form-input bg-white placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-charcoal'
       Textarea:
         properties:
           containerClassAttribute: ''
-          elementClassAttribute: 'form-input block h-30 rounded-lg py-3.5 text-body-s shadow-none placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-charcoal'
+          elementClassAttribute: 'form-input block h-30 rounded-lg bg-white py-3.5 placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-charcoal'
       MultiCheckbox:
         properties:
           fieldsetClassAttribute: ''

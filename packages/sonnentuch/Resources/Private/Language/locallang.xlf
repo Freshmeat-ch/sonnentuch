@@ -80,8 +80,23 @@
       <trans-unit id="lightbox.previous">
         <source>Previous image</source>
       </trans-unit>
-      <trans-unit id="login.welcome">
-        <source>Welcome to the download center</source>
+      <trans-unit id="dealerArea.title">
+        <source>Dealer area</source>
+      </trans-unit>
+      <trans-unit id="dealerArea.locked">
+        <source>This area is only accessible to Sonnentuch dealers. Please log in.</source>
+      </trans-unit>
+      <trans-unit id="dealerArea.welcome">
+        <source>Welcome, %s</source>
+      </trans-unit>
+      <trans-unit id="login.privateCustomer">
+        <source>Are you a private customer?</source>
+      </trans-unit>
+      <trans-unit id="login.noAccess">
+        <source>No access yet?</source>
+      </trans-unit>
+      <trans-unit id="login.becomePartner">
+        <source>Become a partner</source>
       </trans-unit>
       <trans-unit id="lightbox.next">
         <source>Next image</source>

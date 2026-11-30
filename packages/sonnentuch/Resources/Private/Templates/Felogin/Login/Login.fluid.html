@@ -2,15 +2,19 @@
 <f:layout name="Felogin"/>
 
 <f:section name="Intro">
-    <h2><f:render partial="RenderLabelOrMessage" arguments="{key: '{messageKey}_header'}"/></h2>
-    <p class="text-secondary"{f:if(condition: '{messageKey} == \'error\'', then: ' role="alert"')}>
-        <f:render partial="RenderLabelOrMessage" arguments="{key: '{messageKey}_message'}"/>
-    </p>
+    <h2><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:dealerArea.title"/></h2>
+    <f:comment>felogin's welcome text is left out: the bar above the breadcrumb already asks to log in.</f:comment>
+    <f:if condition="{messageKey} != 'welcome'">
+        <p class="text-secondary"{f:if(condition: '{messageKey} == \'error\'', then: ' role="alert"')}>
+            <f:render partial="RenderLabelOrMessage" arguments="{key: '{messageKey}_message'}"/>
+        </p>
+    </f:if>
 </f:section>
 
 <f:section name="Form">
     <f:render partial="Messages"/>
-    <f:form class="flex flex-col gap-5" target="_top" fieldNamePrefix="" action="login" requestToken="{requestToken}" spellcheck="false">
+    <f:comment>The first div is Extbase's block of hidden fields; hidden, so it takes no gap.</f:comment>
+    <f:form class="flex flex-col gap-4 [&>div:first-child]:hidden" target="_top" fieldNamePrefix="" action="login" requestToken="{requestToken}" spellcheck="false">
         <div>
             <label class="form-label" for="tx-felogin-input-username">{f:translate(domain: 'felogin.messages', key: 'username') -> f:format.trim(characters: ':')}</label>
             <f:form.textfield class="form-input" name="user" required="true" autocomplete="username" id="tx-felogin-input-username"/>
@@ -19,10 +23,24 @@
             <label class="form-label" for="tx-felogin-input-password">{f:translate(domain: 'felogin.messages', key: 'password') -> f:format.trim(characters: ':')}</label>
             <f:form.password class="form-input" name="pass" required="required" autocomplete="current-password" id="tx-felogin-input-password"/>
         </div>
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <button class="btn btn-primary" type="submit">{f:translate(domain: 'felogin.messages', key: 'login')}</button>
+        <f:if condition="{permaloginStatus} > -1">
+            <f:comment>As the core template: with permalogin ticked by default the hidden 0 must not be sent.</f:comment>
+            <f:if condition="{permaloginStatus} == 1">
+                <f:then><f:form.hidden name="permalogin" value="0" disabled="disabled"/></f:then>
+                <f:else><f:form.hidden name="permalogin" value="0"/></f:else>
+            </f:if>
+            <label class="flex w-fit cursor-pointer items-center gap-2.5 text-caption" for="permalogin">
+                <span class="grid shrink-0">
+                    <f:form.checkbox class="peer col-start-1 row-start-1 size-4.5 cursor-pointer appearance-none rounded-[3px] border-[1.5px] border-slate bg-white checked:border-yellow checked:bg-yellow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal" name="permalogin" id="permalogin" value="1" checked="{permaloginStatus} == 1"/>
+                    <svg class="pointer-events-none invisible col-start-1 row-start-1 size-4.5 peer-checked:visible" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9L7.5 12L13.5 5.5"/></svg>
+                </span>
+                {f:translate(domain: 'felogin.messages', key: 'permalogin') -> f:format.trim(characters: ':')}
+            </label>
+        </f:if>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
+            <button class="btn btn-yellow" type="submit">{f:translate(domain: 'felogin.messages', key: 'login')}</button>
             <f:if condition="{settings.showForgotPassword}">
-                <f:link.action class="link-pill underline underline-offset-4" action="recovery" controller="PasswordRecovery">
+                <f:link.action class="link-pill text-caption text-secondary" action="recovery" controller="PasswordRecovery">
                     <f:render partial="RenderLabelOrMessage" arguments="{key: 'forgot_header'}"/>
                 </f:link.action>
             </f:if>
@@ -42,5 +60,22 @@
             <f:form.hidden name="noredirect" value="1"/>
         </f:if>
     </f:form>
+    <hr class="border-line"/>
+    <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1">
+            <p class="text-caption text-secondary"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:login.privateCustomer"/></p>
+            <f:link.page class="link-pill flex w-fit items-center gap-0.5 text-label-s uppercase" pageUid="{settings.dealerSearchPage}">
+                <f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch"/>
+                <f:render partial="Icon/Chevron" arguments="{class: 'size-4 -rotate-90'}"/>
+            </f:link.page>
+        </div>
+        <div class="flex flex-col gap-1">
+            <p class="text-caption text-secondary"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:login.noAccess"/></p>
+            <f:link.page class="link-pill flex w-fit items-center gap-0.5 text-label-s uppercase" pageUid="{settings.partnerPage}">
+                <f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:login.becomePartner"/>
+                <f:render partial="Icon/Chevron" arguments="{class: 'size-4 -rotate-90'}"/>
+            </f:link.page>
+        </div>
+    </div>
 </f:section>
 </html>

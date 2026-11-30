@@ -27,6 +27,12 @@ settings:
     category: sonnentuch.pages
     type: int
     default: 0
+  sonnentuch.pages.partner:
+    label: 'Seite Fachhändler werden'
+    description: 'Ziel des Links «Partner werden» unter dem Login im Fachhändlerbereich.'
+    category: sonnentuch.pages
+    type: int
+    default: 0
   sonnentuch.pages.fabricGenerator:
     label: 'Seite Stoffgenerator'
     description: 'Links auf diese Seite öffnen das Stoffgenerator-Overlay.'

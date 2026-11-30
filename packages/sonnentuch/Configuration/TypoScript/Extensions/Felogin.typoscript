@@ -1,0 +1,20 @@
+plugin.tx_felogin_login {
+  # The site partials (icons) below the felogin partials of the site settings (path 10).
+  view.partialRootPaths.5 = EXT:sonnentuch/Resources/Private/Templates/Partials/
+
+  # Targets of the links below the login form.
+  settings {
+    dealerSearchPage = {$sonnentuch.pages.dealerSearch}
+    partnerPage = {$sonnentuch.pages.partner}
+  }
+}
+
+# Bar above the breadcrumb of the login page (Pages/Default). Uncached, as it greets the logged-in user by name.
+lib.dealerAreaBar = COA_INT
+lib.dealerAreaBar.10 = FLUIDTEMPLATE
+lib.dealerAreaBar.10 {
+  file = EXT:sonnentuch/Resources/Private/Templates/Partials/DealerAreaBar.fluid.html
+  partialRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/Partials/
+  variables.userName = TEXT
+  variables.userName.data = TSFE:fe_user|user|name
+}

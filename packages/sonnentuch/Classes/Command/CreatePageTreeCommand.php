@@ -206,6 +206,7 @@ final class CreatePageTreeCommand extends Command
                     'serviceNavigation' => $pageId('servicenavigation'),
                     'legalNavigation' => $pageId('rechtliches'),
                     'dealerSearch' => $pageId('fachhaendlersuche'),
+                    'partner' => $pageId('partner'),
                     'fabricGenerator' => $pageId('stoffgenerator'),
                     'search' => $pageId('suche'),
                 ],

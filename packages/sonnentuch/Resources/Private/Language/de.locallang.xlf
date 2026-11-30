@@ -106,9 +106,29 @@
         <source>Previous image</source>
         <target>Vorheriges Bild</target>
       </trans-unit>
-      <trans-unit id="login.welcome">
-        <source>Welcome to the download center</source>
-        <target>Willkommen im Downloadcenter</target>
+      <trans-unit id="dealerArea.title">
+        <source>Dealer area</source>
+        <target>Fachhändlerbereich</target>
+      </trans-unit>
+      <trans-unit id="dealerArea.locked">
+        <source>This area is only accessible to Sonnentuch dealers. Please log in.</source>
+        <target>Dieser Bereich ist nur für Sonnentuch-Fachhändler zugänglich. Bitte melden Sie sich an.</target>
+      </trans-unit>
+      <trans-unit id="dealerArea.welcome">
+        <source>Welcome, %s</source>
+        <target>Willkommen, %s</target>
+      </trans-unit>
+      <trans-unit id="login.privateCustomer">
+        <source>Are you a private customer?</source>
+        <target>Sie sind Privatkundin oder Privatkunde?</target>
+      </trans-unit>
+      <trans-unit id="login.noAccess">
+        <source>No access yet?</source>
+        <target>Noch keinen Zugang?</target>
+      </trans-unit>
+      <trans-unit id="login.becomePartner">
+        <source>Become a partner</source>
+        <target>Partner werden</target>
       </trans-unit>
       <trans-unit id="lightbox.next">
         <source>Next image</source>

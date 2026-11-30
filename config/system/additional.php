@@ -51,6 +51,10 @@ class AdditionalConfiguration
     }
 }
 
+// «Angemeldet bleiben» in the dealer area, ticked by default: 30 days. Here, as settings.php is per server (deploy.php).
+$GLOBALS['TYPO3_CONF_VARS']['FE']['lifetime'] = 2592000;
+$GLOBALS['TYPO3_CONF_VARS']['FE']['permalogin'] = 1;
+
 $additionalConfiguration = new AdditionalConfiguration();
 $additionalConfiguration
     ->loadContextDependentConfigurations()

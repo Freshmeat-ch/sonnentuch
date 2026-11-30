@@ -1,12 +1,9 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>Login, logout and password recovery (felogin). Not in Figma: the two columns of the download elements,
-    so the download center below the form lines up with it.</f:comment>
+<f:comment>Login and password recovery (felogin), one column as Figma «Fachhändlerbereich – gesperrt».</f:comment>
 <section class="py-section">
-    <div class="container-page flex flex-col gap-8 lg:flex-row lg:gap-12 xl:gap-20">
-        <div class="flex flex-col gap-4 lg:w-90 lg:shrink-0">
+    <div class="container-page">
+        <div class="flex max-w-183 flex-col gap-6">
             <f:render section="Intro" arguments="{_all}"/>
-        </div>
-        <div class="flex max-w-xl min-w-0 flex-1 flex-col gap-6">
             <f:render section="Form" arguments="{_all}"/>
         </div>
     </div>

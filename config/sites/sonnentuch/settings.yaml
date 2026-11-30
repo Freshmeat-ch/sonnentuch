@@ -3,6 +3,7 @@ sonnentuch:
     serviceNavigation: 68
     legalNavigation: 72
     dealerSearch: 45
+    partner: 60
     fabricGenerator: 46
     search: 66
     news: 64
@@ -12,6 +13,7 @@ felogin:
   # Storage folder «Website-Benutzer», filled by sonnentuch:legacy:import-fe-users.
   pid: '93'
   showForgotPassword: true
+  showPermaLogin: true
   showLogoutFormAfterLogin: true
   view:
     templateRootPath: 'EXT:sonnentuch/Resources/Private/Templates/Felogin/'

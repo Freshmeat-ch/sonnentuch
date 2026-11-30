@@ -1,0 +1,28 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Bar above the breadcrumb of the dealer area (Figma «Hinweis Fachhändlerbereich», «Fachhändlerbereich – angemeldet»).
+    Rendered uncached by lib.dealerAreaBar, as it greets the logged-in user by name. Sticks below the header like the
+    jump navigation of the product overview. Params: userName</f:comment>
+<div class="sticky top-18 z-30 bg-slate text-inverse xl:top-33.75">
+    <div class="container-page flex min-h-11.5 flex-wrap items-center gap-x-8 gap-y-1 py-1.5">
+        <p class="inline-flex items-center gap-2.5 text-label-s uppercase">
+            <span class="dot size-2.5" aria-hidden="true"></span>
+            <f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:dealerArea.title"/>
+        </p>
+        <f:security.ifAuthenticated>
+            <f:then>
+                <p class="hidden text-caption md:block"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:dealerArea.welcome" arguments="{0: userName}"/></p>
+                <form class="ml-auto" action="{f:uri.page()}" method="post">
+                    <input type="hidden" name="logintype" value="logout"/>
+                    <f:comment>Not .btn: its hover dot and padding shift need a label.</f:comment>
+                    <button class="grid size-8.5 place-items-center rounded-full inset-ring-[1.5px] inset-ring-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" type="submit" aria-label="{f:translate(domain: 'felogin.messages', key: 'logout')}">
+                        <f:render partial="Icon/Logout"/>
+                    </button>
+                </form>
+            </f:then>
+            <f:else>
+                <p class="text-caption"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:dealerArea.locked"/></p>
+            </f:else>
+        </f:security.ifAuthenticated>
+    </div>
+</div>
+</html>
