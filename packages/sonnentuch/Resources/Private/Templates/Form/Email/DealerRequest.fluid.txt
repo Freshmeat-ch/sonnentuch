@@ -6,7 +6,6 @@ Nachname: {form.lastName}
 Ort: {result.postcode} {result.place}
 E-Mail: {form.email}
 Produkte: <f:if condition="{form.products}"><f:then>{form.products -> f:join(separator: ', ')}</f:then><f:else>-</f:else></f:if>
-
 Bemerkung:
 {form.remark -> f:or(alternative: '-')}
 </st:dealerSearch></f:format.raw></f:section>

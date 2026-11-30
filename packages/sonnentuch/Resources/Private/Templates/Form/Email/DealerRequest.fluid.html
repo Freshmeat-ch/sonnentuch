@@ -12,9 +12,6 @@
             <f:render partial="Row" arguments="{label: 'Ort', value: '{result.postcode} {result.place}'}" />
             <f:render partial="Row" arguments="{label: 'E-Mail', value: form.email}" />
             <f:render partial="Row" arguments="{label: 'Produkte', value: '{products -> f:or(alternative: \'-\')}'}" />
-            <tr>
-                <td colspan="2" height="16" style="font-size: 0; line-height: 0;">&nbsp;</td>
-            </tr>
             <f:render partial="Row" arguments="{label: 'Bemerkung', html: '{form.remark -> f:format.htmlspecialchars() -> f:format.nl2br()}', value: '-'}" />
         </table>
     </st:dealerSearch>
