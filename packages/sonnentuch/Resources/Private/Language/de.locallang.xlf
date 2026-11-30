@@ -246,6 +246,14 @@
         <source>Close map</source>
         <target>Karte schliessen</target>
       </trans-unit>
+      <trans-unit id="internMap.categories">
+        <source>Customer categories</source>
+        <target>Kundenkategorien</target>
+      </trans-unit>
+      <trans-unit id="internMap.foundFiltered">
+        <source>{visible} of {count} hits within {radius} km of {place}</source>
+        <target>{visible} von {count} Treffern im Umkreis von {radius} km um {place}</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

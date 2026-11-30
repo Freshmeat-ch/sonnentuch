@@ -185,6 +185,12 @@
       <trans-unit id="internMap.close">
         <source>Close map</source>
       </trans-unit>
+      <trans-unit id="internMap.categories">
+        <source>Customer categories</source>
+      </trans-unit>
+      <trans-unit id="internMap.foundFiltered">
+        <source>{visible} of {count} hits within {radius} km of {place}</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

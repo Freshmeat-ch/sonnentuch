@@ -24,6 +24,8 @@ export function initInternMap() {
   const mapElement = root.querySelector('gmp-map');
   const itemTemplate = root.querySelector('[data-intern-map-item]');
   const infoTemplate = root.querySelector('[data-intern-map-info]');
+  const filter = root.querySelector('[data-intern-map-filter]');
+  const filterTemplate = root.querySelector('[data-intern-map-filter-item]');
   const { url, apiKey, iconBase } = root.dataset;
 
   const showStatus = (text, isError = false) => {
@@ -47,7 +49,10 @@ export function initInternMap() {
     },
   );
 
-  let markers = [];
+  let result = null;
+  let entries = [];
+  // Categories switched off in the filter; they stay off for the next search.
+  const hiddenStyles = new Set();
   let infoWindow = null;
   let request = null;
 
@@ -82,22 +87,17 @@ export function initInternMap() {
       return;
     }
 
-    showStatus(
-      root.dataset.textFound
-        .replace('{count}', data.places.length)
-        .replace('{radius}', data.radius)
-        .replace('{place}', `${data.postcode} ${data.place}`),
-    );
+    result = data;
     render(data, { map, AdvancedMarkerElement, InfoWindow, LatLngBounds });
   };
 
   const render = (data, { map, AdvancedMarkerElement, InfoWindow, LatLngBounds }) => {
     infoWindow ??= new InfoWindow();
     infoWindow.close();
-    markers.forEach((marker) => {
+    entries.forEach(({ marker }) => {
       marker.map = null;
     });
-    markers = [];
+    entries = [];
     list.replaceChildren();
 
     const open = (place, marker) => {
@@ -134,7 +134,6 @@ export function initInternMap() {
         gmpClickable: true,
       });
       marker.addEventListener('gmp-click', () => open(place, marker));
-      markers.push(marker);
       bounds.extend(marker.position);
 
       const item = itemTemplate.content.firstElementChild.cloneNode(true);
@@ -156,7 +155,10 @@ export function initInternMap() {
         item.querySelector('[data-category]').remove();
       }
       list.append(item);
+      entries.push({ style: place.style, marker, item });
     }
+    renderFilter(data.places);
+    applyFilter();
 
     if (data.places.length === 0) {
       map.setCenter(data.center);
@@ -167,6 +169,51 @@ export function initInternMap() {
     google.maps.event.addListenerOnce(map, 'idle', () => {
       if ((map.getZoom() ?? 0) > MAX_ZOOM_AFTER_FIT) map.setZoom(MAX_ZOOM_AFTER_FIT);
     });
+  };
+
+  // One switch per customer category in the hits, labelled with the colour word of NAV («… / AD1 / Rot»).
+  const renderFilter = (places) => {
+    const categories = new Map();
+    for (const place of places) {
+      if (!place.category) continue;
+      const category = categories.get(place.style) ?? { label: place.category.split('/').pop().trim(), count: 0 };
+      category.count++;
+      categories.set(place.style, category);
+    }
+    const pills = [...categories].sort(([a], [b]) => a - b).map(([style, { label, count }]) => {
+      const pill = filterTemplate.content.firstElementChild.cloneNode(true);
+      const input = pill.querySelector('input');
+      input.checked = !hiddenStyles.has(style);
+      input.addEventListener('change', () => {
+        if (input.checked) hiddenStyles.delete(style);
+        else hiddenStyles.add(style);
+        applyFilter();
+      });
+      pill.querySelector('[data-dot]').style.backgroundColor = PIN_COLORS[style];
+      pill.querySelector('[data-label]').textContent = `${label} (${count})`;
+      return pill;
+    });
+    filter.replaceChildren(filter.querySelector('legend'), ...pills);
+    filter.hidden = pills.length === 0;
+  };
+
+  const applyFilter = () => {
+    infoWindow?.close();
+    let visibleCount = 0;
+    entries.forEach(({ style, marker, item }) => {
+      const visible = !hiddenStyles.has(style);
+      marker.map = visible ? mapElement.innerMap : null;
+      item.hidden = !visible;
+      if (visible) visibleCount++;
+    });
+    const text = visibleCount < entries.length ? root.dataset.textFoundFiltered : root.dataset.textFound;
+    showStatus(
+      text
+        .replace('{visible}', visibleCount)
+        .replace('{count}', entries.length)
+        .replace('{radius}', result.radius)
+        .replace('{place}', `${result.postcode} ${result.place}`),
+    );
   };
 
   // «Grosse Karte»: the working area (search, list, map) moves into the dialog and back, so search, markers, zoom and

@@ -8,6 +8,7 @@
          data-api-key="{settings.googleMaps.apiKey}"
          data-icon-base="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Icons/InternMap/', useCacheBusting: false)}"
          data-text-found="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.found')}"
+         data-text-found-filtered="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.foundFiltered')}"
          data-text-not-found="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.notFound')}"
          data-text-load-error="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.loadError')}"
          data-text-map-error="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.mapError')}">
@@ -41,11 +42,26 @@
                     </label>
                 </f:for>
             </fieldset>
-            <button class="btn btn-yellow shrink-0 [--btn-height:--spacing(10)]" type="submit">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}</button>
-            <button class="btn btn-secondary shrink-0 [--btn-height:--spacing(10)] in-[dialog]:hidden" type="button" data-intern-map-enlarge>{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.enlarge')}</button>
+            <button class="grid size-10 shrink-0 place-items-center rounded-full bg-yellow transition-colors hover:bg-yellow-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal" type="submit"
+                    aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}" title="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}">
+                <f:render partial="Icon/Search" arguments="{class: 'size-5'}"/>
+            </button>
+            <button class="grid size-10 shrink-0 place-items-center rounded-full bg-sand transition-colors hover:bg-yellow-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal in-[dialog]:hidden" type="button"
+                    aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.enlarge')}" title="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.enlarge')}" data-intern-map-enlarge>
+                <f:render partial="Icon/Expand"/>
+            </button>
         </form>
 
-        <p class="mt-4 text-caption text-secondary data-error:text-error" role="status" data-intern-map-status></p>
+        <f:comment>
+            Status left, category filter right; wrap-reverse puts the filter above the status when both don't fit in
+            one line. The filter holds the customer categories of the current hits, built by intern-map.js; none for dealers.
+        </f:comment>
+        <div class="mt-4 flex flex-wrap-reverse items-center justify-between gap-x-6 gap-y-3">
+            <p class="text-caption text-secondary data-error:text-error" role="status" data-intern-map-status></p>
+            <fieldset class="flex flex-wrap gap-2" hidden data-intern-map-filter>
+                <legend class="sr-only">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.categories')}</legend>
+            </fieldset>
+        </div>
 
         <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(18rem,1fr)_3fr] lg:in-[dialog]:min-h-0 lg:in-[dialog]:flex-1 lg:in-[dialog]:grid-rows-[minmax(0,1fr)]">
             <ol class="max-h-[70vh] overflow-y-auto lg:in-[dialog]:max-h-none" data-intern-map-list></ol>
@@ -64,6 +80,14 @@
         </div>
         <div class="min-h-0 flex-1 overflow-y-auto p-6 lg:p-8" data-intern-map-dialog-stage></div>
     </dialog>
+
+    <template data-intern-map-filter-item>
+        <label class="inline-flex h-8 cursor-pointer items-center gap-2 rounded-full bg-sand px-3.5 text-caption transition-opacity not-has-checked:opacity-40 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal">
+            <input class="sr-only" type="checkbox" checked>
+            <span class="size-2.5 shrink-0 rounded-full ring-1 ring-line" data-dot></span>
+            <span data-label></span>
+        </label>
+    </template>
 
     <f:comment>Cloned by intern-map.js per place. contact and html are built and escaped by PlaceDescription.</f:comment>
     <template data-intern-map-item>
