@@ -4,24 +4,32 @@
 <f:section name="Intro">
     <h2><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:dealerArea.title"/></h2>
     <f:comment>felogin's welcome text is left out: the bar above the breadcrumb already asks to log in.</f:comment>
-    <f:if condition="{messageKey} != 'welcome'">
-        <p class="text-secondary"{f:if(condition: '{messageKey} == \'error\'', then: ' role="alert"')}>
-            <f:render partial="RenderLabelOrMessage" arguments="{key: '{messageKey}_message'}"/>
-        </p>
+    <f:if condition="{messageKey} == 'error'">
+        <f:then>
+            <p class="bg-yellow-light px-5 py-4" role="alert">
+                <f:render partial="RenderLabelOrMessage" arguments="{key: 'error_message'}"/>
+            </p>
+        </f:then>
+        <f:else if="{messageKey} != 'welcome'">
+            <p class="text-secondary">
+                <f:render partial="RenderLabelOrMessage" arguments="{key: '{messageKey}_message'}"/>
+            </p>
+        </f:else>
     </f:if>
 </f:section>
 
 <f:section name="Form">
+    <f:variable name="invalid" value="{f:if(condition: '{messageKey} == \'error\'', then: 'true', else: 'false')}"/>
     <f:render partial="Messages"/>
     <f:comment>The first div is Extbase's block of hidden fields; hidden, so it takes no gap.</f:comment>
     <f:form class="flex flex-col gap-4 [&>div:first-child]:hidden" target="_top" fieldNamePrefix="" action="login" requestToken="{requestToken}" spellcheck="false">
         <div>
             <label class="form-label" for="tx-felogin-input-username">{f:translate(domain: 'felogin.messages', key: 'username') -> f:format.trim(characters: ':')}</label>
-            <f:form.textfield class="form-input" name="user" required="true" autocomplete="username" id="tx-felogin-input-username"/>
+            <f:form.textfield class="form-input aria-invalid:outline-2 aria-invalid:outline-error" name="user" required="true" autocomplete="username" id="tx-felogin-input-username" aria-invalid="{invalid}"/>
         </div>
         <div>
             <label class="form-label" for="tx-felogin-input-password">{f:translate(domain: 'felogin.messages', key: 'password') -> f:format.trim(characters: ':')}</label>
-            <f:form.password class="form-input" name="pass" required="required" autocomplete="current-password" id="tx-felogin-input-password"/>
+            <f:form.password class="form-input aria-invalid:outline-2 aria-invalid:outline-error" name="pass" required="required" autocomplete="current-password" id="tx-felogin-input-password" aria-invalid="{invalid}"/>
         </div>
         <f:if condition="{permaloginStatus} > -1">
             <f:comment>As the core template: with permalogin ticked by default the hidden 0 must not be sent.</f:comment>
