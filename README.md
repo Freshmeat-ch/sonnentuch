@@ -152,6 +152,9 @@ den Site-Settings `sonnentuch.contact.*`.
 - Gewollt: Ist ein interner Benutzer angemeldet, sieht er auch die Downloads des Fachhändlerbereichs (Element und
   Download-Route verlangen nur ein Login). Umgekehrt sehen Fachhändler nichts von `/intern`, weil ihnen die Gruppe
   «Intern» fehlt.
+- `/intern` und `/fachhaendlerbereich` sind nicht in der Suche und nicht in der Sitemap («Nicht durchsuchen»,
+  `noindex`). Beim Fachhändlerbereich setzt das der Upgrade-Wizard `sonnentuchNoIndexPages`, ebenso bei den Seiten
+  «Suche» und «Seite nicht gefunden».
 - Neue Inhaltselemente und Unterseiten unter `/intern` sind vorbelegt mit «Zugriff: Intern» (`TCAdefaults` in
   `page.tsconfig`). Das Login-Element bleibt öffentlich.
 - Seite, Ordner und Gruppe legt der Upgrade-Wizard `sonnentuchInternArea` mit den uids der Site-Settings
@@ -252,3 +255,31 @@ Am 23.11.2026 durchgegangen.
 - Ungenutzte Bilder aus dem Template, z. B.
   `Resources/Public/Images/logo-negative.svg`.
 - Datenmigration: Dump bzw. SSH-Zugang des alten Servers.
+
+## Go-live
+
+### Beim Umschalten
+
+Aus `DOWNLOADCENTER-PLAN.md` (4.2, 4.3, 4.5) zusammengetragen:
+
+- [ ] Frischen Dump der alten Website in `legacy` laden und die einmaligen Importe dagegen wiederholen:
+  `sonnentuch:legacy:import-fe-users --pid=93` (läuft nur in leere Tabellen) und
+  `sonnentuch:legacy:import-downloads`.
+- [ ] Redirect `/login` → Fachhändlerbereich (`t3://page?uid=65`) im Redirect-Modul anlegen, er liegt nur in der DB.
+- [ ] Scheduler-Task «Tabellen-Müllabfuhr» für `tx_download_log` (1 Jahr Aufbewahrung), täglich 04:30.
+- [ ] Scheduler-Task «Dateiindex aktualisieren» für `fileadmin`, alle 15 Minuten.
+- [ ] `fileadmin/standorte/.htaccess` mit `Require all denied` liegt auf dem Server (fileadmin ist nicht in Git).
+
+### Danach prüfen
+
+- [ ] Upgrade-Wizards gelaufen: `vendor/bin/typo3 upgrade:list` zeigt `sonnentuchInternArea` und
+  `sonnentuchNoIndexPages` nicht mehr.
+- [ ] Sitemap: `curl -s https://www.sonnentuch.ch/sitemap-type/pages/sitemap.xml | grep -E 'intern|fachhaendlerbereich|suche|seite-nicht-gefunden'`
+  liefert nichts.
+- [ ] `/intern`, `/fachhaendlerbereich`, `/suche` und die 404-Seite haben
+  `<meta name="robots" content="noindex,follow">`.
+- [ ] Suche: Nach dem Indexieren (`vendor/bin/typo3 ke_search:indexing`) findet die Suche keine dieser vier Seiten.
+- [ ] Interner Bereich: Ein Benutzer aus «Interne Benutzer» kann sich auf `/intern` anmelden und danach die Downloads
+  im Fachhändlerbereich sehen. Ein Fachhändler kann sich auf `/intern` nicht anmelden.
+- [ ] `curl -I https://www.sonnentuch.ch/fileadmin/standorte/fachhaendler.xml` → 403.
+- [ ] Die Scheduler-Tasks sind im Scheduler-Modul ohne Fehler gelaufen.
