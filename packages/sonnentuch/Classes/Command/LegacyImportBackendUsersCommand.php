@@ -60,9 +60,10 @@ final class LegacyImportBackendUsersCommand extends Command
 
     private const EXTRA_CONTENT_TYPES = ['html', 'felogin_login'];
 
+    /** The containers content_status (Info) and link_management have access «user» too, without them their modules stay hidden. */
     private const MODULES = [
-        'web_layout', 'records', 'page_preview', 'web_info_overview', 'recycler', 'media_management',
-        'download_statistics', 'redirects', 'user_setup', 'about',
+        'web_layout', 'records', 'page_preview', 'content_status', 'web_info_overview', 'recycler', 'media_management',
+        'download_statistics', 'link_management', 'redirects', 'user_setup', 'about',
     ];
 
     private const FILE_PERMISSIONS = 'readFolder,writeFolder,addFolder,renameFolder,moveFolder,deleteFolder,'
