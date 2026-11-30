@@ -1,0 +1,42 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:kesearch="http://typo3.org/ns/Tpwd/KeSearch/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="General"/>
+
+<f:section name="content">
+    <f:if condition="!{isEmptySearch} && {conf.searchWordParameter} == 'tx_kesearch_pi1[sword]'">
+        <f:comment>Replaces the URL with the speaking one, as in the ke_search template.</f:comment>
+        <f:asset.script identifier="kesearch_historyReplaceState" csp="1">
+            <f:format.raw>history.replaceState(null,'','</f:format.raw><kesearch:link keepPiVars="1" uriOnly="1"/><f:format.raw>');</f:format.raw>
+        </f:asset.script>
+    </f:if>
+
+    <section class="pt-section">
+        <div class="container-page">
+            <form class="max-w-3xl" method="get" role="search" action="{targetPageUrl}">
+                <f:if condition="{lparam}"><input type="hidden" name="L" value="{lparam}"/></f:if>
+                <f:if condition="{mpparam}"><input type="hidden" name="MP" value="{mpparam}"/></f:if>
+                <f:if condition="{typeparam}"><input type="hidden" name="type" value="{typeparam}"/></f:if>
+                <f:if condition="{sortByField}"><input type="hidden" name="tx_kesearch_pi1[sortByField]" value="{sortByField}"/></f:if>
+                <f:if condition="{sortByDir}"><input type="hidden" name="tx_kesearch_pi1[sortByDir]" value="{sortByDir}"/></f:if>
+
+                <f:comment>Pill like the search field of the download lists; the right padding centres the button (34px) in
+                    the rounded end.</f:comment>
+                <div class="flex h-12 items-center gap-3 rounded-full border border-line pr-1.75 pl-5 focus-within:border-charcoal">
+                    <f:render partial="Icon/Search" arguments="{class: 'size-5 shrink-0'}"/>
+                    <label class="sr-only" for="ke_search_sword"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.term"/></label>
+                    <input id="ke_search_sword" class="w-full min-w-0 bg-transparent text-body outline-none placeholder:text-slate" type="search"
+                        name="{conf.searchWordParameter}" value="{searchword -> f:format.raw()}" minlength="{extConf.searchWordLength}"
+                        placeholder="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.placeholder')}"
+                        {f:if(condition: '{extConf.allowEmptySearch} == 0', then: 'required')}>
+                    <button class="btn btn-primary shrink-0" type="submit"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.submit"/></button>
+                </div>
+
+                <f:if condition="{filters}">
+                    <f:render partial="Filters" arguments="{conf: conf, numberofresults: numberofresults, resultrows: resultrows, filters: filters}"/>
+                </f:if>
+            </form>
+        </div>
+    </section>
+</f:section>
+</html>

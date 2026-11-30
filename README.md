@@ -107,7 +107,9 @@ Seite. Im Overlay steckt der bestehende Stoffgenerator unverändert als iframe
   (`TypoScript/Extensions/KeSearch.typoscript`, Template
   `Templates/ContentElements/Generic.fluid.html`), wie im Content-Blocks-Guide
   «Installation without Fluid Styled Content» beschrieben.
-- Noch offen: Templates und Styling der Suche (heute ke_search-Standard).
+- Eigene Templates in `Templates/KeSearch/` (Suchfeld als Pille, Trefferliste,
+  Blätterung), das CSS von ke_search ist abgeschaltet. Nicht in Figma, aus
+  Suchfeld und Download-Listen abgeleitet.
 
 ## Code-Qualität
 

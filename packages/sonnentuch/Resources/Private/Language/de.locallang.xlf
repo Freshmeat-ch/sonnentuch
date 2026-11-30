@@ -58,6 +58,38 @@
         <source>Search for a product or topic …</source>
         <target>Produkt oder Thema suchen …</target>
       </trans-unit>
+      <trans-unit id="search.submit">
+        <source>Search</source>
+        <target>Suchen</target>
+      </trans-unit>
+      <trans-unit id="search.results">
+        <source>results</source>
+        <target>Treffer</target>
+      </trans-unit>
+      <trans-unit id="search.noResults">
+        <source>No results</source>
+        <target>Keine Treffer</target>
+      </trans-unit>
+      <trans-unit id="search.noResultsHint">
+        <source>Try another term or a more general one.</source>
+        <target>Versuchen Sie einen anderen oder allgemeineren Begriff.</target>
+      </trans-unit>
+      <trans-unit id="search.pages">
+        <source>Result pages</source>
+        <target>Trefferseiten</target>
+      </trans-unit>
+      <trans-unit id="search.previous">
+        <source>Previous page</source>
+        <target>Vorherige Seite</target>
+      </trans-unit>
+      <trans-unit id="search.next">
+        <source>Next page</source>
+        <target>Nächste Seite</target>
+      </trans-unit>
+      <trans-unit id="search.page">
+        <source>Page</source>
+        <target>Seite</target>
+      </trans-unit>
       <trans-unit id="logo.alt">
         <source>Sonnentuch AG</source>
         <target>Sonnentuch AG</target>

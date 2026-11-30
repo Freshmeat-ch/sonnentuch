@@ -1,0 +1,46 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:kesearch="http://typo3.org/ns/Tpwd/KeSearch/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>Round page buttons like the close button of the search pill; the current page is filled.</f:comment>
+<f:if condition="{numberofresults} > {conf.resultsPerPage}">
+    <nav class="mt-10" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.pages')}">
+        <ul class="flex flex-wrap items-center gap-2">
+            <f:if condition="{pagination.previousPageNumber}">
+                <li>
+                    <kesearch:link piVars="{page: pagination.previousPageNumber}" keepPiVars="1"
+                        class="grid size-11 place-items-center rounded-full transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light"
+                        aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.previous')}">
+                        <f:render partial="Icon/Chevron" arguments="{class: 'size-4 rotate-90'}"/>
+                    </kesearch:link>
+                </li>
+            </f:if>
+            <f:for each="{pagination.allPageNumbers}" as="page">
+                <li>
+                    <f:if condition="{page} == {pagination.paginator.currentPageNumber}">
+                        <f:then>
+                            <span class="grid size-11 place-items-center rounded-full bg-slate text-inverse" aria-current="page">
+                                <span class="sr-only"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.page"/> </span>{page}
+                            </span>
+                        </f:then>
+                        <f:else>
+                            <kesearch:link piVars="{page: page}" keepPiVars="1"
+                                class="grid size-11 place-items-center rounded-full transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light">
+                                <span class="sr-only"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.page"/> </span>{page}
+                            </kesearch:link>
+                        </f:else>
+                    </f:if>
+                </li>
+            </f:for>
+            <f:if condition="{pagination.nextPageNumber}">
+                <li>
+                    <kesearch:link piVars="{page: pagination.nextPageNumber}" keepPiVars="1"
+                        class="grid size-11 place-items-center rounded-full transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light"
+                        aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.next')}">
+                        <f:render partial="Icon/Chevron" arguments="{class: 'size-4 -rotate-90'}"/>
+                    </kesearch:link>
+                </li>
+            </f:if>
+        </ul>
+    </nav>
+</f:if>
+</html>

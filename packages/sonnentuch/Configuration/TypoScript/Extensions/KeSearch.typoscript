@@ -4,5 +4,31 @@ lib.contentElement {
   templateRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/ContentElements/
 }
 
-# The search box FlexForm created by CreatePageTreeCommand has no previewMode, and ke_search reads it without a fallback.
-plugin.tx_kesearch_pi2.previewMode = abstract
+plugin {
+  # Own templates and the site partials (icons); styles come from Tailwind instead of the ke_search CSS.
+  tx_kesearch_pi1 {
+    view {
+      templateRootPaths.10 = EXT:sonnentuch/Resources/Private/Templates/KeSearch/
+      partialRootPaths {
+        10 = EXT:sonnentuch/Resources/Private/Templates/Partials/
+        20 = EXT:sonnentuch/Resources/Private/Templates/KeSearch/Partials/
+      }
+      layoutRootPaths.10 = EXT:sonnentuch/Resources/Private/Templates/KeSearch/Layouts/
+    }
+
+    cssFile >
+  }
+
+  # ke_search copies the view to the result list before this file is read.
+  tx_kesearch_pi2 {
+    view < plugin.tx_kesearch_pi1.view
+    cssFile >
+
+    # The search box FlexForm created by CreatePageTreeCommand holds only the result page; ke_search reads these
+    # without a fallback, so they get the FlexForm defaults here.
+    previewMode = abstract
+    resultChars = 200
+    highlightSword = 1
+    pagebrowserAtBottom = 1
+  }
+}
