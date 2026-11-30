@@ -12,8 +12,8 @@ use TYPO3\CMS\Core\Http\JsonResponse;
 
 /**
  * /api/dealer-count?postcode=9200 → {"postcode": 9200, "place": "Gossau SG", "count": 44, "radius": 15}, for step 1 of the
- * dealer search without a page reload. Unknown postcode: 404; the form then submits and the server validation
- * shows the message. Only the count leaves the server, never the dealers.
+ * dealer search without a page reload. Unknown postcode: 404; dealer-search.js then shows the message of the
+ * PostcodeValidator below the field. Only the count leaves the server, never the dealers.
  */
 final readonly class DealerCountRoute implements MiddlewareInterface
 {

@@ -87,6 +87,7 @@ renderables:
             placeholder: 'z. B. 9200'
             inputmode: numeric
             autocomplete: postal-code
+            required: required
           validationErrorMessages:
             - { code: 1221560910, message: 'Bitte geben Sie Ihre Postleitzahl ein.' }
             - { code: 1221560718, message: 'Bitte geben Sie Ihre Postleitzahl ein.' }
@@ -116,6 +117,7 @@ renderables:
               fluidAdditionalAttributes:
                 placeholder: Vorname
                 autocomplete: given-name
+                required: required
               validationErrorMessages:
                 - { code: 1221560910, message: 'Bitte geben Sie Ihren Vornamen ein.' }
                 - { code: 1221560718, message: 'Bitte geben Sie Ihren Vornamen ein.' }
@@ -129,6 +131,7 @@ renderables:
               fluidAdditionalAttributes:
                 placeholder: Nachname
                 autocomplete: family-name
+                required: required
               validationErrorMessages:
                 - { code: 1221560910, message: 'Bitte geben Sie Ihren Nachnamen ein.' }
                 - { code: 1221560718, message: 'Bitte geben Sie Ihren Nachnamen ein.' }
@@ -142,6 +145,7 @@ renderables:
           fluidAdditionalAttributes:
             placeholder: name@beispiel.ch
             autocomplete: email
+            required: required
           validationErrorMessages:
             - { code: 1221560910, message: 'Bitte geben Sie Ihre E-Mail-Adresse ein.' }
             - { code: 1221560718, message: 'Bitte geben Sie Ihre E-Mail-Adresse ein.' }

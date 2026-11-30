@@ -1,7 +1,13 @@
 // Dealer search, step 1: «Suchen» shows place and number of dealers without a reload (Figma 2/4), then the button
 // reads «Weiter» (its server label; without JS it goes straight on), stands below the result and leads to the contact
-// data. A changed postcode takes the result away and puts «Suchen» back next to the field. Unknown postcode
-// or a failed request: the form submits as without JS, and the server validation answers.
+// data. A changed postcode takes the result away and puts «Suchen» back next to the field. Unknown postcode: the
+// message of the form definition below the field. Failed request: the form submits as without JS, and the server
+// validation answers.
+
+import { showFieldError } from './form-validation.js';
+
+// Error code of the DealerPostcode validator (PostcodeValidator).
+const UNKNOWN_POSTCODE = 1796036200;
 
 export function initDealerSearch() {
   const result = document.querySelector('[data-dealer-count]');
@@ -42,6 +48,11 @@ export function initDealerSearch() {
     let data = null;
     try {
       const response = await fetch(`${result.dataset.url}?postcode=${encodeURIComponent(input.value)}`);
+      if (response.status === 404) {
+        showFieldError(input, UNKNOWN_POSTCODE);
+        input.focus();
+        return;
+      }
       if (response.ok) data = await response.json();
     } catch (error) {
       console.error('Dealer count failed, submitting without it.', error);

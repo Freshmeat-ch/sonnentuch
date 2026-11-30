@@ -19,12 +19,12 @@
 
 <f:section name="Element">
     <f:format.raw>{elementContent}</f:format.raw>
-    <f:if condition="{validationResults.flattenedErrors}">
-        <span id="{element.uniqueIdentifier}-errors" class="{element.rootForm.renderingOptions.fieldProperties.errorMsgClassAttribute}" role="alert">
-            <f:for each="{validationResults.errors}" as="error" iteration="iterator">
-                <f:format.htmlspecialchars>{formvh:translateElementError(element: element, error: error)}</f:format.htmlspecialchars><f:if condition="!{iterator.isLast}"><br/></f:if>
-            </f:for>
-        </span>
-    </f:if>
+    <f:comment>Always rendered: form-validation.js fills it before submitting, with the messages of the form definition.</f:comment>
+    <f:variable name="errorMessages" value="{element.properties.validationErrorMessages -> f:format.json()}" />
+    <span id="{element.uniqueIdentifier}-errors" class="{element.rootForm.renderingOptions.fieldProperties.errorMsgClassAttribute}" role="alert" data-error-messages="{errorMessages}"{f:if(condition: validationResults.flattenedErrors, else: ' hidden')}>
+        <f:for each="{validationResults.errors}" as="error" iteration="iterator">
+            <f:format.htmlspecialchars>{formvh:translateElementError(element: element, error: error)}</f:format.htmlspecialchars><f:if condition="!{iterator.isLast}"><br/></f:if>
+        </f:for>
+    </span>
 </f:section>
 </html>
