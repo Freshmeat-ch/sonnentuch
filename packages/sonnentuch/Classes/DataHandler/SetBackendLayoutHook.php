@@ -17,6 +17,9 @@ final class SetBackendLayoutHook
         1795537544 => 'pagets__Product',
     ];
 
+    /**
+     * @param array<string, mixed> $incomingFieldArray
+     */
     public function processDatamap_preProcessFieldArray(
         array &$incomingFieldArray,
         string $table,
