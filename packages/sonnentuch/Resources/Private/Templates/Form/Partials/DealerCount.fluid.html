@@ -1,0 +1,20 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Result box of the dealer search (Figma «Fachhändlersuche 2/4»), hidden until dealer-search.js fills it from
+    DealerCountRoute (data-url = DealerCountRoute::PATH); data-search-label is the button label until then. The live region announces the count to screen readers.
+    With the result shown, the script moves the button below it into data-dealer-count-next (outside the live region, so it is not read out).</f:comment>
+<formvh:renderRenderable renderable="{element}">
+    <div class="flex flex-col items-start gap-6" data-dealer-count data-url="/api/dealer-count" data-search-label="Suchen">
+        <div class="w-full" aria-live="polite">
+            <div class="flex items-center gap-5 rounded-lg bg-white p-6" hidden data-dealer-count-box>
+                <span class="size-18 shrink-0 rounded-full bg-yellow pt-[calc((--spacing(18)-1cap)/2)] text-center text-h2 [text-box:trim-both_cap_alphabetic]" data-dealer-count-number></span>
+                <p class="text-h4" data-dealer-count-found><span data-dealer-count-number></span> Fachhändler in Ihrer Nähe</p>
+                <div data-dealer-count-none>
+                    <p class="text-h4">Kein Fachhändler im Umkreis von <span data-dealer-count-radius></span> km</p>
+                    <p class="text-body-s text-secondary">Wir finden trotzdem einen Fachhändler für Sie.</p>
+                </div>
+            </div>
+        </div>
+        <div hidden data-dealer-count-next></div>
+    </div>
+</formvh:renderRenderable>
+</html>

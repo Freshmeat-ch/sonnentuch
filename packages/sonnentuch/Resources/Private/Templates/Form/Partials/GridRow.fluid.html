@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Like the core partial, without the Bootstrap column classes: the CSS grid of the row sizes the fields.</f:comment>
+<formvh:renderRenderable renderable="{element}">
+    <div class="{element.properties.elementClassAttribute}">
+        <f:for each="{element.elements}" as="element">
+            <f:if condition="{element.enabled}">
+                <f:render partial="{element.templateName}" arguments="{element: element}" />
+            </f:if>
+        </f:for>
+    </div>
+</formvh:renderRenderable>
+</html>

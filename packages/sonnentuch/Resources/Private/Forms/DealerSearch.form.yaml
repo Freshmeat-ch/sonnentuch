@@ -1,0 +1,177 @@
+# Dealer search (Figma «Fachhändlersuche 1/4–4/4»): postcode → number of dealers nearby (no reload) → contact data → mail to
+# the back office, who recommends a dealer by hand. The site is German only, so the texts are German here and the
+# validation messages are set per element (no German language pack for EXT:form needed). Field classes: config.yaml.
+identifier: dealerSearch
+label: Fachhändlersuche
+type: Form
+prototypeName: standard
+renderingOptions:
+  submitButtonLabel: Anfrage senden
+  # Yellow section with steps and photo (Templates/Form/DealerSearch/Form.fluid.html).
+  templateRootPaths:
+    100: 'EXT:sonnentuch/Resources/Private/Templates/Form/DealerSearch/'
+  # Shown on the postcode step only.
+  title: 'Beratung und Montage in Ihrer Nähe.'
+  lead: 'Sonnentuch beliefert ausschliesslich den Fachhandel. Wir vermitteln Ihnen gerne einen Fachhändler in Ihrer Region, der Sie berät, ausmisst und montiert.'
+  steps:
+    1: Postleitzahl
+    2: Kontaktdaten
+    3: Gesendet
+finishers:
+  -
+    identifier: EmailToReceiver
+    options:
+      subject: 'Anfrage Fachhändlersuche'
+      recipients:
+        info@sonnentuch.ch: 'Sonnentuch AG'
+      senderAddress: noreply@sonnentuch.ch
+      senderName: 'Sonnentuch AG'
+      replyToRecipients:
+        '{email}': '{firstName} {lastName}'
+      templateName: DealerRequest
+      templateRootPaths:
+        100: 'EXT:sonnentuch/Resources/Private/Templates/Form/Email/'
+      partialRootPaths:
+        100: 'EXT:sonnentuch/Resources/Private/Templates/Form/Email/Partials/'
+  -
+    identifier: EmailToSender
+    options:
+      subject: 'Ihre Anfrage bei der Sonnentuch AG'
+      recipients:
+        '{email}': '{firstName} {lastName}'
+      senderAddress: noreply@sonnentuch.ch
+      senderName: 'Sonnentuch AG'
+      replyToRecipients:
+        info@sonnentuch.ch: 'Sonnentuch AG'
+      templateName: DealerConfirmation
+      templateRootPaths:
+        100: 'EXT:sonnentuch/Resources/Private/Templates/Form/Email/'
+      partialRootPaths:
+        100: 'EXT:sonnentuch/Resources/Private/Templates/Form/Email/Partials/'
+  -
+    identifier: Confirmation
+    options:
+      templateName: Confirmation
+      templateRootPaths:
+        100: 'EXT:sonnentuch/Resources/Private/Templates/Form/DealerSearch/'
+      partialRootPaths:
+        50: 'EXT:sonnentuch/Resources/Private/Templates/Partials/'
+        100: 'EXT:sonnentuch/Resources/Private/Templates/Form/Partials/'
+      variables:
+        title: 'Vielen Dank für Ihre Anfrage!'
+        text: 'Unser Innendienst prüft Ihre Angaben und meldet sich in der Regel innert 1–2 Arbeitstagen mit einer persönlichen Empfehlung für einen Fachhändler in Ihrer Region.'
+        note: 'Eine Bestätigung Ihrer Anfrage haben wir Ihnen per E-Mail zugestellt.'
+        buttonLabel: Zur Startseite
+renderables:
+  -
+    identifier: postcodePage
+    type: Page
+    label: 'Wo wohnen Sie?'
+    renderingOptions:
+      nextButtonLabel: Weiter
+      # Figma puts the button next to the postcode field.
+      inlineNavigation: postcode
+    renderables:
+      -
+        identifier: postcodeIntro
+        type: StaticText
+        properties:
+          text: 'Geben Sie Ihre Postleitzahl ein. Wir zeigen Ihnen, wie viele Sonnentuch-Fachhändler es in Ihrer Nähe gibt.'
+          containerClassAttribute: 'text-body-s text-secondary'
+      -
+        identifier: postcode
+        type: Text
+        label: Postleitzahl
+        properties:
+          fluidAdditionalAttributes:
+            placeholder: 'z. B. 9200'
+            inputmode: numeric
+            autocomplete: postal-code
+          validationErrorMessages:
+            - { code: 1221560910, message: 'Bitte geben Sie Ihre Postleitzahl ein.' }
+            - { code: 1221560718, message: 'Bitte geben Sie Ihre Postleitzahl ein.' }
+            - { code: 1796036200, message: 'Diese Postleitzahl kennen wir nicht. Bitte geben Sie eine vierstellige Schweizer Postleitzahl ein.' }
+        validators:
+          - { identifier: NotEmpty }
+          - { identifier: DealerPostcode }
+      -
+        # Filled by dealer-search.js on the first «Weiter» (Figma «Fachhändlersuche 2/4»); without JS the form goes
+        # straight to the contact data.
+        identifier: dealerCount
+        type: DealerCount
+  -
+    identifier: contactPage
+    type: Page
+    label: 'Ihre Kontaktdaten'
+    renderables:
+      -
+        identifier: name
+        type: GridRow
+        renderables:
+          -
+            identifier: firstName
+            type: Text
+            label: Vorname
+            properties:
+              fluidAdditionalAttributes:
+                placeholder: Vorname
+                autocomplete: given-name
+              validationErrorMessages:
+                - { code: 1221560910, message: 'Bitte geben Sie Ihren Vornamen ein.' }
+                - { code: 1221560718, message: 'Bitte geben Sie Ihren Vornamen ein.' }
+            validators:
+              - { identifier: NotEmpty }
+          -
+            identifier: lastName
+            type: Text
+            label: Nachname
+            properties:
+              fluidAdditionalAttributes:
+                placeholder: Nachname
+                autocomplete: family-name
+              validationErrorMessages:
+                - { code: 1221560910, message: 'Bitte geben Sie Ihren Nachnamen ein.' }
+                - { code: 1221560718, message: 'Bitte geben Sie Ihren Nachnamen ein.' }
+            validators:
+              - { identifier: NotEmpty }
+      -
+        identifier: email
+        type: Email
+        label: E-Mail
+        properties:
+          fluidAdditionalAttributes:
+            placeholder: name@beispiel.ch
+            autocomplete: email
+          validationErrorMessages:
+            - { code: 1221560910, message: 'Bitte geben Sie Ihre E-Mail-Adresse ein.' }
+            - { code: 1221560718, message: 'Bitte geben Sie Ihre E-Mail-Adresse ein.' }
+            - { code: 1221559976, message: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.' }
+        validators:
+          - { identifier: NotEmpty }
+          - { identifier: EmailAddress }
+      -
+        identifier: products
+        type: MultiCheckbox
+        label: 'Für welches Produkt interessieren Sie sich?'
+        properties:
+          # Value = label: the mail lists the values.
+          options:
+            'Terrasse & Balkon': 'Terrasse & Balkon'
+            'Fenster & Fassade': 'Fenster & Fassade'
+            'Sonderlösungen': 'Sonderlösungen'
+            'Tuchersatz': 'Tuchersatz'
+            'Smart Home': 'Smart Home'
+            'Weiss ich noch nicht': 'Weiss ich noch nicht'
+      -
+        identifier: remark
+        type: Textarea
+        label: 'Bemerkung (optional)'
+        properties:
+          fluidAdditionalAttributes:
+            placeholder: 'z. B. Masse, Einbausituation oder besondere Wünsche'
+      -
+        identifier: recommendationNote
+        type: StaticText
+        properties:
+          text: 'Persönliche Empfehlung: Unser Innendienst prüft jede Anfrage persönlich und empfiehlt Ihnen den Fachhändler, der am besten zu Ihrem Projekt passt.'
+          containerClassAttribute: 'flex gap-3.5 rounded-lg bg-white px-5 py-4 text-body-s before:mt-1.5 before:size-3 before:shrink-0 before:rounded-full before:bg-slate before:content-[""]'

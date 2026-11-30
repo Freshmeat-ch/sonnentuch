@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>One label/value row of the data table in the dealer search mails.
+    Params: label, value (text, escaped here) or html (already escaped, e.g. with line breaks), first (no top rule).</f:comment>
+<f:variable name="rule" value="{f:if(condition: first, else: ' border-top: 1px solid #e1dfda;')}" />
+<tr>
+    <th valign="top" width="170" style="padding: 10px 16px 10px 0; text-align: left; font-family: Arial, sans-serif; font-size: 14px; line-height: 22px; font-weight: bold; color: #4a494e;{rule}">{label}</th>
+    <td valign="top" style="padding: 10px 0; font-family: Arial, sans-serif; font-size: 16px; line-height: 22px; color: #1a171b;{rule}"><f:if condition="{html}"><f:then>{html -> f:format.raw()}</f:then><f:else>{value}</f:else></f:if></td>
+</tr>
+</html>

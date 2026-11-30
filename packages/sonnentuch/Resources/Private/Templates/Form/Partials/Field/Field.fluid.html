@@ -1,0 +1,30 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Like the core partial, with the site label style (Figma «Text/Wert», 19px bold) on label and legend.</f:comment>
+<f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
+    <f:if condition="{renderFieldset} == 1">
+        <f:then>
+            <fieldset class="{element.properties.fieldsetClassAttribute}">
+                <legend class="form-label mb-3 text-body">{formvh:translateElementProperty(element: element, property: 'label')}<f:if condition="{element.required}"> <f:render partial="Field/Required" arguments="{element: element}"/></f:if></legend>
+                <f:render section="Element" arguments="{_all}"/>
+            </fieldset>
+        </f:then>
+        <f:else>
+            <div class="{element.properties.containerClassAttribute}">
+                <label class="form-label text-body" for="{element.uniqueIdentifier}">{formvh:translateElementProperty(element: element, property: 'label')}<f:if condition="{element.required}"> <f:render partial="Field/Required" arguments="{element: element}"/></f:if></label>
+                <f:render section="Element" arguments="{_all}"/>
+            </div>
+        </f:else>
+    </f:if>
+</f:form.validationResults>
+
+<f:section name="Element">
+    <f:format.raw>{elementContent}</f:format.raw>
+    <f:if condition="{validationResults.flattenedErrors}">
+        <span id="{element.uniqueIdentifier}-errors" class="{element.rootForm.renderingOptions.fieldProperties.errorMsgClassAttribute}" role="alert">
+            <f:for each="{validationResults.errors}" as="error" iteration="iterator">
+                <f:format.htmlspecialchars>{formvh:translateElementError(element: element, error: error)}</f:format.htmlspecialchars><f:if condition="!{iterator.isLast}"><br/></f:if>
+            </f:for>
+        </span>
+    </f:if>
+</f:section>
+</html>

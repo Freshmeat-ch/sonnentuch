@@ -1,0 +1,55 @@
+name: variabel/sonnentuch
+label: 'Sonnentuch'
+priority: 100
+
+persistenceManager:
+  # Forms ship with the sitepackage, so editors can place them but not break the flow.
+  allowedExtensionPaths:
+    10: 'EXT:sonnentuch/Resources/Private/Forms/'
+
+# Site look of form fields (Figma «Fachhändlersuche»), instead of the Bootstrap classes of EXT:form.
+# Tailwind scans this file (@source in main.css).
+prototypes:
+  standard:
+    formElementsDefinition:
+      Form:
+        renderingOptions:
+          partialRootPaths:
+            # The sitepackage partials (Button, Icon/…) below the form partials.
+            50: 'EXT:sonnentuch/Resources/Private/Templates/Partials/'
+            100: 'EXT:sonnentuch/Resources/Private/Templates/Form/Partials/'
+          fieldProperties:
+            errorMsgClassAttribute: 'mt-2 block text-body-s font-bold'
+            errorClassAttribute: ''
+            requiredMarkClassAttribute: ''
+      Text:
+        properties:
+          containerClassAttribute: ''
+          elementClassAttribute: 'form-input h-10 text-body-s shadow-none placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-charcoal'
+      Email:
+        properties:
+          containerClassAttribute: ''
+          elementClassAttribute: 'form-input h-10 text-body-s shadow-none placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-charcoal'
+      Textarea:
+        properties:
+          containerClassAttribute: ''
+          elementClassAttribute: 'form-input block h-30 rounded-lg py-3.5 text-body-s shadow-none placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-charcoal'
+      MultiCheckbox:
+        properties:
+          fieldsetClassAttribute: ''
+          labelClassAttribute: 'inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full bg-white pr-5 pl-4 text-body-s has-checked:bg-slate has-checked:text-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal'
+          elementClassAttribute: 'size-4.5 shrink-0 cursor-pointer appearance-none rounded border-[1.5px] border-slate bg-white checked:border-yellow checked:bg-yellow focus-visible:outline-none'
+      GridRow:
+        properties:
+          elementClassAttribute: 'grid gap-x-4 gap-y-6 sm:grid-cols-2'
+      StaticText:
+        properties:
+          containerClassAttribute: ''
+      # Result box of the dealer search, filled by dealer-search.js.
+      DealerCount:
+        implementationClassName: TYPO3\CMS\Form\Domain\Model\FormElements\GenericFormElement
+        renderingOptions:
+          templateName: DealerCount
+    validatorsDefinition:
+      DealerPostcode:
+        implementationClassName: Variabel\Sonnentuch\DealerSearch\PostcodeValidator

@@ -1,0 +1,35 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Renders the navigation itself (not the Form template): renderingOptions.inlineNavigation names the field the
+    button sits next to (Figma «Fachhändlersuche 1/4»); not simply the last one, EXT:form appends the honeypot. Params: page, form.</f:comment>
+<formvh:renderRenderable renderable="{page}">
+    <div class="flex flex-col gap-6">
+        <f:if condition="{page.label}">
+            <h2 class="text-h3">{formvh:translateElementProperty(element: page, property: 'label')}</h2>
+        </f:if>
+        <f:for each="{page.elements}" as="element">
+            <f:if condition="{element.identifier} == {page.renderingOptions.inlineNavigation}">
+                <f:then>
+                    <div class="flex flex-col items-start gap-6 sm:flex-row sm:gap-4">
+                        <div class="w-65 max-w-full">
+                            <f:render partial="{element.templateName}" arguments="{element: element, form: form}" />
+                        </div>
+                        <f:comment>Level with the input, also when an error stands below it: label line (1lh of text-body) + 8px gap.
+                            The button takes the input height (40px instead of 34px) next to it.</f:comment>
+                        <div class="text-body sm:pt-[calc(1lh+0.5rem)] [&_.btn]:[--btn-height:--spacing(10)]">
+                            <f:render partial="Form/Navigation" arguments="{form: form}" />
+                        </div>
+                    </div>
+                </f:then>
+                <f:else>
+                    <f:render partial="{element.templateName}" arguments="{element: element, form: form}" />
+                </f:else>
+            </f:if>
+        </f:for>
+        <f:if condition="!{page.renderingOptions.inlineNavigation}">
+            <div>
+                <f:render partial="Form/Navigation" arguments="{form: form}" />
+            </div>
+        </f:if>
+    </div>
+</formvh:renderRenderable>
+</html>

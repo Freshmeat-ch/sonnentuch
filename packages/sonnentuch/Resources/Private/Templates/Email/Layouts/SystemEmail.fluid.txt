@@ -1,0 +1,11 @@
+<f:comment>Text part of SystemEmail.fluid.html, without the TYPO3 note of the core layout. Plain text: nothing is
+    HTML-escaped (f:format.raw).</f:comment><f:variable name="contact" value="{request.attributes.site.settings.all.sonnentuch.contact}" /><f:format.raw><f:spaceless><f:render section="Title" optional="true" />
+<f:render section="Main" /></f:spaceless>
+
+--
+<f:if condition="{contact}"><f:then>{contact.company}
+{contact.street} · {contact.city}
+Tel. {contact.phone} · {contact.email}
+</f:then><f:else>{typo3.sitename}
+</f:else></f:if>{normalizedParams.siteUrl}
+</f:format.raw>

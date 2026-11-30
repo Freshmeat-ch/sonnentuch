@@ -1,6 +1,7 @@
 // Imported here so Vite bundles it as dist/assets/main.css.
 import '../css/main.css';
 import { initAccordions } from './accordion.js';
+import { initDealerSearch } from './dealer-search.js';
 import { initDownloadFilters } from './download-filter.js';
 import { initFabricGenerator } from './fabric-generator.js';
 import { initGalleries } from './gallery.js';
@@ -12,6 +13,7 @@ import { initSearch } from './search.js';
 import { initSliders } from './slider.js';
 
 initAccordions();
+initDealerSearch();
 initDownloadFilters();
 initFabricGenerator();
 initGalleries();

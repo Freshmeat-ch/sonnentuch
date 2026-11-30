@@ -1,0 +1,16 @@
+<f:comment>Text part of DealerConfirmation.fluid.html. Plain text, so nothing is HTML-escaped (f:format.raw).</f:comment>{namespace st=Variabel\Sonnentuch\ViewHelpers}<f:layout name="SystemEmail" />
+<f:section name="Title">Vielen Dank für Ihre Anfrage!</f:section>
+<f:section name="Main"><f:format.raw><st:dealerSearch postcode="{form.postcode}" as="result">
+Guten Tag {form.firstName} {form.lastName}
+
+Unser Innendienst prüft Ihre Angaben und meldet sich in der Regel innert 1–2 Arbeitstagen mit einer persönlichen Empfehlung für einen Fachhändler in Ihrer Region.
+
+Ihre Angaben
+Postleitzahl: {result.postcode} {result.place}
+Produkte: <f:if condition="{form.products}"><f:then>{form.products -> f:join(separator: ', ')}</f:then><f:else>-</f:else></f:if>
+Bemerkung:
+{form.remark -> f:or(alternative: '-')}
+
+Freundliche Grüsse
+Sonnentuch AG
+</st:dealerSearch></f:format.raw></f:section>

@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Step 3 of the dealer search (Figma «Fachhändlersuche 4/4»). Texts: finisher variables in DealerSearch.form.yaml.</f:comment>
+<f:render partial="DealerSearch/Section" arguments="{steps: form.renderingOptions.steps, step: 3}" contentAs="content">
+    <div id="{form.identifier}" class="flex flex-col items-start gap-6">
+        <f:render partial="Icon/Success" />
+        <h2 class="text-h3">{title}</h2>
+        <p class="text-body text-secondary">{text}</p>
+        <p class="text-body-s text-secondary">{note}</p>
+        <f:render partial="Button" arguments="{variant: 'secondary', label: buttonLabel, href: '/'}" />
+    </div>
+</f:render>
+</html>

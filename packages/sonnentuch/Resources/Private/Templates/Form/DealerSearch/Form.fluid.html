@@ -1,0 +1,29 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Page 1 (postcode, with the result box) is step 1, page 2 (contact data) step 2, the confirmation step 3.
+    The navigation is rendered by the Page partial, so it can sit next to the postcode field.
+    No section anchor (core: #form-id): the form is the top of the page, the anchor made each step jump below the title.</f:comment>
+<formvh:renderRenderable renderable="{form}">
+    <f:variable name="isPostcodeStep" value="{f:if(condition: '{form.currentPage.index} == 0', then: 1, else: 0)}" />
+    <f:render partial="DealerSearch/Section" contentAs="content" arguments="{
+        steps: form.renderingOptions.steps,
+        step: '{f:if(condition: isPostcodeStep, then: 1, else: 2)}',
+        title: '{f:if(condition: isPostcodeStep, then: form.renderingOptions.title)}',
+        lead: form.renderingOptions.lead
+    }">
+        <formvh:form
+            object="{form}"
+            action="{form.renderingOptions.controllerAction}"
+            method="{form.renderingOptions.httpMethod}"
+            id="{form.identifier}"
+            enctype="{form.renderingOptions.httpEnctype}"
+            addQueryString="{form.renderingOptions.addQueryString}"
+            argumentsToBeExcludedFromQueryString="{form.renderingOptions.argumentsToBeExcludedFromQueryString}"
+            additionalParams="{form.renderingOptions.additionalParams}"
+            additionalAttributes="{formvh:translateElementProperty(element: form, property: 'fluidAdditionalAttributes')}"
+            class="w-full"
+        >
+            <f:render partial="{form.currentPage.templateName}" arguments="{page: form.currentPage, form: form}" />
+        </formvh:form>
+    </f:render>
+</formvh:renderRenderable>
+</html>

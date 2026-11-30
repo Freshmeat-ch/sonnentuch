@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers">
+<f:comment>Replaces the core layout of the same name for every FluidEmail (form, password recovery), registered in
+    ext_localconf.php. Based on Cerberus «responsive» by Ted Goas (MIT, see Cerberus.LICENSE): table layout, Outlook
+    conditionals and reset kept; hero, columns and background images dropped. Styles inline, since mail clients drop
+    or ignore much of <style>. No web font: Vectora is not licensed for mails, Arial stands in.
+    Sections: Title (optional), Main. Footer from the site settings (sonnentuch.contact.*) of the request.</f:comment>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="format-detection" content="telephone=no,address=no,email=no,date=no,url=no">
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
+    <title></title>
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+            <o:AllowPNG/>
+            <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+    </xml>
+    <![endif]-->
+    <!--[if mso]>
+    <style>
+        * { font-family: Arial, sans-serif !important; }
+    </style>
+    <![endif]-->
+    <style>
+        :root { color-scheme: light; supported-color-schemes: light; }
+        html, body { margin: 0 auto !important; padding: 0 !important; height: 100% !important; width: 100% !important; }
+        * { -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+        div[style*="margin: 16px 0"] { margin: 0 !important; }
+        #MessageViewBody, #MessageWebViewDiv { width: 100% !important; }
+        table, td { mso-table-lspace: 0pt !important; mso-table-rspace: 0pt !important; }
+        th { font-weight: normal; }
+        table { border-spacing: 0 !important; border-collapse: collapse !important; table-layout: fixed !important; margin: 0 auto !important; }
+        img { -ms-interpolation-mode: bicubic; }
+        a[x-apple-data-detectors], .unstyle-auto-detected-links a, .aBn {
+            border-bottom: 0 !important; cursor: default !important; color: inherit !important; text-decoration: none !important;
+            font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important;
+        }
+        .im { color: inherit !important; }
+        .a6S { display: none !important; opacity: 0.01 !important; }
+        img.g-img + div { display: none !important; }
+        @media only screen and (min-device-width: 320px) and (max-device-width: 374px) { u ~ div .email-container { min-width: 320px !important; } }
+        @media only screen and (min-device-width: 375px) and (max-device-width: 413px) { u ~ div .email-container { min-width: 375px !important; } }
+        @media only screen and (min-device-width: 414px) { u ~ div .email-container { min-width: 414px !important; } }
+        /* Links inside Main come from templates that do not style them (e.g. the password recovery link). */
+        .email-content a { color: #1a171b; text-decoration: underline; }
+        @media screen and (max-width: 600px) {
+            .email-container { width: 100% !important; margin: auto !important; }
+            .email-padding { padding-left: 24px !important; padding-right: 24px !important; }
+        }
+    </style>
+</head>
+<f:variable name="contact" value="{request.attributes.site.settings.all.sonnentuch.contact}" />
+<body width="100%" style="margin: 0; padding: 0 !important; mso-line-height-rule: exactly; background-color: #f2f1ee;">
+<center role="article" aria-roledescription="email" lang="de" style="width: 100%; background-color: #f2f1ee;">
+    <!--[if mso | IE]>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f2f1ee;">
+    <tr>
+    <td>
+    <![endif]-->
+    <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: auto;" class="email-container">
+        <tr>
+            <td height="32" style="font-size: 0; line-height: 0;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td height="8" style="background-color: #ffd400; font-size: 0; line-height: 0;">&nbsp;</td>
+        </tr>
+        <tr>
+            <td class="email-padding" style="background-color: #ffffff; padding: 32px 40px 8px;">
+                <a href="{normalizedParams.siteUrl}" style="text-decoration: none;">
+                    <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/logo-positive.png', absolute: 1)}" width="200" height="42" alt="Sonnentuch AG" border="0"
+                         style="height: auto; display: block; font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; color: #1a171b;">
+                </a>
+            </td>
+        </tr>
+        <tr>
+            <td class="email-padding email-content" style="background-color: #ffffff; padding: 24px 40px 40px; font-family: Arial, sans-serif; font-size: 16px; line-height: 24px; color: #1a171b;">
+                <f:variable name="title"><f:render section="Title" optional="true" /></f:variable>
+                <f:if condition="{title -> f:format.trim()}">
+                    <h1 style="margin: 0 0 24px; font-family: Arial, sans-serif; font-size: 24px; line-height: 30px; font-weight: bold; color: #1a171b;">{title -> f:format.trim() -> f:format.raw()}</h1>
+                </f:if>
+                <f:render section="Main" />
+            </td>
+        </tr>
+        <tr>
+            <td class="email-padding" style="padding: 24px 40px 40px; font-family: Arial, sans-serif; font-size: 13px; line-height: 20px; color: #4a494e;">
+                <f:if condition="{contact}">
+                    <f:then>
+                        <strong style="color: #1a171b;">{contact.company}</strong><br>
+                        {contact.street} · {contact.city}<br>
+                        Tel. <a href="tel:{contact.phone -> f:replace(search: ' ', replace: '')}" style="color: #4a494e; text-decoration: none;">{contact.phone}</a>
+                        · <a href="mailto:{contact.email}" style="color: #4a494e; text-decoration: underline;">{contact.email}</a><br>
+                    </f:then>
+                    <f:else>
+                        <strong style="color: #1a171b;">{typo3.sitename}</strong><br>
+                    </f:else>
+                </f:if>
+                <a href="{normalizedParams.siteUrl}" style="color: #4a494e; text-decoration: underline;">{normalizedParams.siteUrl}</a>
+            </td>
+        </tr>
+    </table>
+    <!--[if mso | IE]>
+    </td>
+    </tr>
+    </table>
+    <![endif]-->
+</center>
+</body>
+</html>

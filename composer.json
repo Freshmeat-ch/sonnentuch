@@ -25,6 +25,7 @@
 		"typo3/cms-filelist": "^14.3",
 		"typo3/cms-filemetadata": "^14.3",
 		"typo3/cms-fluid": "^14.3",
+		"typo3/cms-form": "^14.3",
 		"typo3/cms-frontend": "^14.3",
 		"typo3/cms-info": "^14.3",
 		"typo3/cms-install": "^14.3",

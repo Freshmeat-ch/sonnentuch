@@ -1,0 +1,31 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Frame of the dealer search steps (Figma «Fachhändlersuche 1/4–4/4»): yellow section, steps, photo in the «O» like the
+    home page teaser. Params: steps (number => label), step (current), title and lead (optional), content.
+    Figma draws the steps on step 1 only; they are shown throughout, so the visitor always sees where they are.</f:comment>
+<section class="bg-yellow py-section">
+    <div class="container-page grid items-start gap-10 lg:grid-cols-2 lg:gap-20">
+        <div class="flex flex-col items-start gap-6 lg:max-w-140">
+            <f:if condition="{title}">
+                <h1 class="text-h2 md:font-normal">{title}</h1>
+                <p class="text-body text-secondary">{lead}</p>
+            </f:if>
+            <f:comment>Spread over the column; not while it wraps on narrow screens.</f:comment>
+            <ol class="flex w-full flex-wrap items-center gap-x-6.25 gap-y-3 sm:justify-between">
+                <f:for each="{steps}" as="label" key="number">
+                    <f:variable name="isCurrent" value="{f:if(condition: '{number} == {step}', then: 1, else: 0)}" />
+                    <f:comment>Figma: 25px everywhere; 10px between number and label groups each step.
+                        The number is centred on its caps like .btn (text-box), the same in Firefox and Chrome.</f:comment>
+                    <li class="flex items-center gap-2.5 text-caption {f:if(condition: isCurrent, then: 'text-primary', else: 'text-secondary')}"{f:if(condition: isCurrent, then: ' aria-current="step"')}>
+                        <span class="size-8 shrink-0 rounded-full pt-[calc((--spacing(8)-1cap)/2)] text-center text-label-s [text-box:trim-both_cap_alphabetic] {f:if(condition: isCurrent, then: 'bg-slate text-inverse', else: 'text-primary ring-[1.5px] ring-slate ring-inset')}">{number}</span>
+                        {label}
+                    </li>
+                </f:for>
+            </ol>
+            <hr class="w-full border-slate">
+            {content -> f:format.raw()}
+        </div>
+        <f:image src="EXT:sonnentuch/Resources/Public/Images/dealer-search.jpg" width="582c" height="582c" alt=""
+                 class="photo-o w-81.25 justify-self-center lg:w-130.25 lg:justify-self-end" />
+    </div>
+</section>
+</html>

@@ -28,6 +28,7 @@ final class CreatePageTreeCommand extends Command
 {
     private const SITE_IDENTIFIER = 'sonnentuch';
     private const PRODUCT_DOKTYPE = 1795537544;
+    private const DEALER_SEARCH_FORM = 'EXT:sonnentuch/Resources/Private/Forms/DealerSearch.form.yaml';
 
     /**
      * Keys: key (to reference the page), title, doktype, nav_hide, icon, secondary, abstract, linkLabel, overview,
@@ -188,6 +189,16 @@ final class CreatePageTreeCommand extends Command
 
         $pageId = fn(string $key): int => $ids[$this->newIds[$key]];
         $this->createSearch($pageId('suche'), $pageId('suchindex'));
+        $this->process([
+            'tt_content' => [
+                'NEWdealersearch' => [
+                    'pid' => $pageId('fachhaendlersuche'),
+                    'CType' => 'form_formframework',
+                    'header' => 'Fachhändlersuche',
+                    'pi_flexform' => ['data' => ['sDEF' => ['lDEF' => ['settings.persistenceIdentifier' => ['vDEF' => self::DEALER_SEARCH_FORM]]]]],
+                ],
+            ],
+        ]);
 
         $this->siteWriter->writeSettings(self::SITE_IDENTIFIER, [
             'sonnentuch' => [
@@ -209,7 +220,7 @@ final class CreatePageTreeCommand extends Command
         ]];
         $this->siteWriter->write(self::SITE_IDENTIFIER, $configuration);
 
-        $io->success(sprintf('%d pages created, site settings and 404 handling written.', count($ids)));
+        $io->success(sprintf('%d pages created, dealer search form placed, site settings and 404 handling written.', count($ids)));
         return Command::SUCCESS;
     }
 

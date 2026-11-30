@@ -111,6 +111,34 @@ Seite. Im Overlay steckt der bestehende Stoffgenerator unverändert als iframe
   Blätterung), das CSS von ke_search ist abgeschaltet. Nicht in Figma, aus
   Suchfeld und Download-Listen abgeleitet.
 
+### Mails
+
+Alle Mails (Formulare, «Passwort vergessen») nutzen das Layout
+`Templates/Email/Layouts/SystemEmail.fluid.html`/`.txt` statt des Core-Layouts
+mit TYPO3-Hinweis (eingetragen in `ext_localconf.php`). Basis ist
+[Cerberus](https://github.com/TedGoas/Cerberus) (MIT, `Cerberus.LICENSE`):
+Tabellen-Layout, Outlook-Weichen, Stile inline, Arial statt Vectora. Footer aus
+den Site-Settings `sonnentuch.contact.*`.
+
+### Fachhändlersuche (EXT:form)
+
+- Ablauf gemäss Figma «Fachhändlersuche 1/4–4/4»: PLZ → Anzahl Fachhändler im
+  Umkreis von 15 km → Kontaktdaten → Mail an info@sonnentuch.ch und Bestätigung
+  an den Besucher. Händler werden nicht angezeigt, der Innendienst vermittelt.
+- Formular versioniert im Sitepackage
+  (`Resources/Private/Forms/DealerSearch.form.yaml`), auf der Seite
+  «Fachhändlersuche» als Element «Formular» eingebunden. Feld-Stile,
+  Element `DealerCount` und Validator `DealerPostcode`:
+  `Configuration/Form/Sonnentuch/config.yaml`; Templates in `Templates/Form/`.
+- Daten wie die Standortkarte `/_standorte/`: `fileadmin/standorte/fachhaendler.xml`
+  (KML aus NAV) und `fileadmin/standorte/geoip_plz.json` (PLZ mit Koordinaten).
+  Ersetzen über die Dateiliste, Dateinamen beibehalten.
+- Mails als HTML mit Textteil: `Templates/Form/Email/` (Anfrage an info@
+  schlicht als Tabelle, Bestätigung an den Besucher).
+- Die KML enthält Kontaktdaten: `fileadmin/standorte/.htaccess` mit
+  `Require all denied` muss auf jedem System liegen (fileadmin ist nicht in
+  Git). Prüfen: `curl -I https://…/fileadmin/standorte/fachhaendler.xml` → 403.
+
 ## Code-Qualität
 
 ```bash

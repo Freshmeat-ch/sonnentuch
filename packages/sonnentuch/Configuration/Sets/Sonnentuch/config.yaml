@@ -4,4 +4,5 @@ dependencies:
   - variabel/download
   - typo3/seo-sitemap
   - typo3/felogin
+  - typo3/form
   - tpwd/ke_search

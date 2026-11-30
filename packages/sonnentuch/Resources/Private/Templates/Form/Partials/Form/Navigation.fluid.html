@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Figma has no «back» button: only next or submit.</f:comment>
+<f:if condition="{form.nextEnabledPage}">
+    <f:then>
+        <f:form.button property="__currentPage" value="{form.nextEnabledPage.index}" class="btn btn-primary">{formvh:translateElementProperty(element: form.currentPage, renderingOptionProperty: 'nextButtonLabel')}</f:form.button>
+    </f:then>
+    <f:else>
+        <f:form.button property="__currentPage" value="{form.pages -> f:count()}" class="btn btn-primary">{formvh:translateElementProperty(element: form, renderingOptionProperty: 'submitButtonLabel')}</f:form.button>
+    </f:else>
+</f:if>
+</html>

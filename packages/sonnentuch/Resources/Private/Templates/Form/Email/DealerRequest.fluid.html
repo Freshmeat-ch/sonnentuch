@@ -1,0 +1,20 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Request of the dealer search to the back office: only the data, plain (decided 2026-11-30).</f:comment>
+<f:layout name="SystemEmail" />
+<f:section name="Title">Anfrage Fachhändlersuche</f:section>
+<f:section name="Main">
+    <st:dealerSearch postcode="{form.postcode}" as="result">
+        <f:comment>Without a selection EXT:form submits an empty string, not an array.</f:comment>
+        <f:if condition="{form.products}"><f:variable name="products" value="{form.products -> f:join(separator: ', ')}" /></f:if>
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+            <f:render partial="Row" arguments="{label: 'Postleitzahl', value: '{result.postcode} {result.place}', first: 1}" />
+            <f:render partial="Row" arguments="{label: 'Fachhändler im Umkreis von {result.radius} km', value: result.count}" />
+            <f:render partial="Row" arguments="{label: 'Vorname', value: form.firstName}" />
+            <f:render partial="Row" arguments="{label: 'Nachname', value: form.lastName}" />
+            <f:render partial="Row" arguments="{label: 'E-Mail', value: form.email}" />
+            <f:render partial="Row" arguments="{label: 'Produkte', value: '{products -> f:or(alternative: \'-\')}'}" />
+            <f:render partial="Row" arguments="{label: 'Bemerkung', html: '{form.remark -> f:format.htmlspecialchars() -> f:format.nl2br()}', value: '-'}" />
+        </table>
+    </st:dealerSearch>
+</f:section>
+</html>
