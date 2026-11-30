@@ -45,3 +45,11 @@ TCEFORM {
 [page["doktype"] in [1795525600, 1795537544]]
   TCEFORM.tt_content.CType.removeItems := addToList(variabel_hero, variabel_pagehead)
 [END]
+
+# Content and subpages added to the internal area are only for its users. The login element on /intern stays public.
+[{$sonnentuch.pages.intern} in tree.rootLineIds]
+  TCAdefaults {
+    tt_content.fe_group = {$sonnentuch.internGroup}
+    pages.fe_group = {$sonnentuch.internGroup}
+  }
+[END]

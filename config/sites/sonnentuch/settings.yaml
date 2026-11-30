@@ -8,6 +8,9 @@ sonnentuch:
     search: 66
     news: 64
     dealerRequests: 94
+    intern: 95
+    internUsers: 96
+  internGroup: 3
 download:
   loginPage: 65
 felogin:

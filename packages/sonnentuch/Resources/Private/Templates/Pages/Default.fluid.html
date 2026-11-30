@@ -3,8 +3,8 @@
 <f:layout name="Page" />
 
 <f:section name="Main">
-    <f:if condition="{data.uid} == {settings.download.loginPage}">
-        <f:cObject typoscriptObjectPath="lib.dealerAreaBar"/>
+    <f:if condition="{data.uid} == {settings.download.loginPage} || {data.uid} == {settings.sonnentuch.pages.intern}">
+        <f:cObject typoscriptObjectPath="lib.loginAreaBar"/>
     </f:if>
     <f:comment>Set per page (Display tab). Takes the sand of the first element, so both read as one area; only light
         sand, the breadcrumb colours do not work on dark or yellow sections. The page head gets its sand from its own CSS class.</f:comment>

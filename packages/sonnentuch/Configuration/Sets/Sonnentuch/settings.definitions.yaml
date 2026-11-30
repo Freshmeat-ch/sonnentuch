@@ -57,6 +57,24 @@ settings:
     category: sonnentuch.pages
     type: int
     default: 0
+  sonnentuch.pages.intern:
+    label: 'Seite Interner Bereich'
+    description: 'Login für die internen Benutzer. Darunter gelten deren Ordner und Gruppe statt der Fachhändler.'
+    category: sonnentuch.pages
+    type: int
+    default: 0
+  sonnentuch.pages.internUsers:
+    label: 'Ordner Interne Benutzer'
+    description: 'Die Benutzer des internen Bereichs, getrennt von den Fachhändlern.'
+    category: sonnentuch.pages
+    type: int
+    default: 0
+  sonnentuch.internGroup:
+    label: 'Benutzergruppe Interner Bereich'
+    description: 'Neue Inhalte und Unterseiten im internen Bereich sind nur für diese Gruppe sichtbar.'
+    category: sonnentuch
+    type: int
+    default: 0
   sonnentuch.typekitId:
     label: 'Adobe Fonts Kit'
     category: sonnentuch

@@ -92,6 +92,15 @@
       <trans-unit id="dealerArea.welcome">
         <source>Welcome, %s</source>
       </trans-unit>
+      <trans-unit id="internArea.title">
+        <source>Internal area</source>
+      </trans-unit>
+      <trans-unit id="internArea.locked">
+        <source>This area is only accessible to Sonnentuch staff. Please log in.</source>
+      </trans-unit>
+      <trans-unit id="internArea.welcome">
+        <source>Welcome, %s</source>
+      </trans-unit>
       <trans-unit id="login.privateCustomer">
         <source>Are you a private customer?</source>
       </trans-unit>

@@ -122,6 +122,18 @@
         <source>Welcome, %s</source>
         <target>Willkommen, %s</target>
       </trans-unit>
+      <trans-unit id="internArea.title">
+        <source>Internal area</source>
+        <target>Interner Bereich</target>
+      </trans-unit>
+      <trans-unit id="internArea.locked">
+        <source>This area is only accessible to Sonnentuch staff. Please log in.</source>
+        <target>Dieser Bereich ist nur für Mitarbeitende der Sonnentuch AG zugänglich. Bitte melden Sie sich an.</target>
+      </trans-unit>
+      <trans-unit id="internArea.welcome">
+        <source>Welcome, %s</source>
+        <target>Willkommen, %s</target>
+      </trans-unit>
       <trans-unit id="login.privateCustomer">
         <source>Are you a private customer?</source>
         <target>Sie sind Privatkundin oder Privatkunde?</target>

@@ -2,7 +2,7 @@
 <f:layout name="Felogin"/>
 
 <f:section name="Intro">
-    <h2><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:dealerArea.title"/></h2>
+    <h2><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:{settings.area}.title"/></h2>
     <f:comment>felogin's welcome text is left out: the bar above the breadcrumb already asks to log in.</f:comment>
     <f:if condition="{messageKey} == 'error'">
         <f:then>
@@ -68,22 +68,24 @@
             <f:form.hidden name="noredirect" value="1"/>
         </f:if>
     </f:form>
-    <hr class="border-line"/>
-    <div class="flex flex-col gap-4">
-        <div class="flex flex-col gap-1">
-            <p class="text-caption text-secondary"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:login.privateCustomer"/></p>
-            <f:link.page class="link-pill flex w-fit items-center gap-0.5 text-label-s uppercase" pageUid="{settings.dealerSearchPage}">
-                <f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch"/>
-                <f:render partial="Icon/Chevron" arguments="{class: 'size-4 -rotate-90'}"/>
-            </f:link.page>
+    <f:if condition="{settings.area} == 'dealerArea'">
+        <hr class="border-line"/>
+        <div class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+                <p class="text-caption text-secondary"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:login.privateCustomer"/></p>
+                <f:link.page class="link-pill flex w-fit items-center gap-0.5 text-label-s uppercase" pageUid="{settings.dealerSearchPage}">
+                    <f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch"/>
+                    <f:render partial="Icon/Chevron" arguments="{class: 'size-4 -rotate-90'}"/>
+                </f:link.page>
+            </div>
+            <div class="flex flex-col gap-1">
+                <p class="text-caption text-secondary"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:login.noAccess"/></p>
+                <f:link.page class="link-pill flex w-fit items-center gap-0.5 text-label-s uppercase" pageUid="{settings.partnerPage}">
+                    <f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:login.becomePartner"/>
+                    <f:render partial="Icon/Chevron" arguments="{class: 'size-4 -rotate-90'}"/>
+                </f:link.page>
+            </div>
         </div>
-        <div class="flex flex-col gap-1">
-            <p class="text-caption text-secondary"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:login.noAccess"/></p>
-            <f:link.page class="link-pill flex w-fit items-center gap-0.5 text-label-s uppercase" pageUid="{settings.partnerPage}">
-                <f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:login.becomePartner"/>
-                <f:render partial="Icon/Chevron" arguments="{class: 'size-4 -rotate-90'}"/>
-            </f:link.page>
-        </div>
-    </div>
+    </f:if>
 </f:section>
 </html>

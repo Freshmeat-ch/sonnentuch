@@ -139,6 +139,24 @@ den Site-Settings `sonnentuch.contact.*`.
   `Require all denied` muss auf jedem System liegen (fileadmin ist nicht in
   Git). Prüfen: `curl -I https://…/fileadmin/standorte/fachhaendler.xml` → 403.
 
+### Interner Bereich (`/intern`)
+
+- Ersetzt die HTTP-Basic-Auth von `/intern/` der alten Website. Eigene Benutzerbasis, getrennt von den Fachhändlern:
+  Ordner «Interne Benutzer» mit der Gruppe «Intern». Benutzer im Backend in diesem Ordner anlegen und der Gruppe
+  zuweisen.
+- Seite «Intern» mit felogin wie der Fachhändlerbereich, Leiste «Interner Bereich», ohne die Links unter dem
+  Formular. Nicht im Menü, nicht in der Suche, `noindex`.
+- Unter `/intern` sucht felogin die Benutzer nur im Ordner «Interne Benutzer» (TypoScript-Bedingung in
+  `TypoScript/Extensions/Felogin.typoscript`). Ein Fachhändler kann sich dort nicht anmelden, ein interner Benutzer
+  nicht im Fachhändlerbereich.
+- Gewollt: Ist ein interner Benutzer angemeldet, sieht er auch die Downloads des Fachhändlerbereichs (Element und
+  Download-Route verlangen nur ein Login). Umgekehrt sehen Fachhändler nichts von `/intern`, weil ihnen die Gruppe
+  «Intern» fehlt.
+- Neue Inhaltselemente und Unterseiten unter `/intern` sind vorbelegt mit «Zugriff: Intern» (`TCAdefaults` in
+  `page.tsconfig`). Das Login-Element bleibt öffentlich.
+- Seite, Ordner und Gruppe legt der Upgrade-Wizard `sonnentuchInternArea` mit den uids der Site-Settings
+  `sonnentuch.pages.intern`, `sonnentuch.pages.internUsers` und `sonnentuch.internGroup` an.
+
 ## Code-Qualität
 
 ```bash
