@@ -1,10 +1,11 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>File row of the download lists (Figma «Downloads»). Params: href, title, extension, size (bytes).
     The size is given in MB as in Figma («PDF · 0.44 MB»); below 0.01 MB in KB, which would read «0.00 MB».
-    Hover: light-yellow row like the megamenu rows.</f:comment>
+    Hover: light-yellow row like the megamenu rows. Icon and type/size stay on the first line of a title that wraps
+    (baseline, and the icon as high as one title line).</f:comment>
 <li data-download-item>
-    <a class="flex items-center gap-3.5 px-4 py-3 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" href="{href}" download>
-        <svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4v11M8 10.5l4.5 4.5 4.5-4.5M5 19h14"/></svg>
+    <a class="flex items-baseline gap-3.5 px-4 py-3 transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" href="{href}" download>
+        <svg class="h-lh w-6 shrink-0 self-start" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4v11M8 10.5l4.5 4.5 4.5-4.5M5 19h14"/></svg>
         <span class="flex-1">{title}</span>
         <span class="whitespace-nowrap text-caption text-gray"><span class="uppercase">{extension}</span> · <f:if condition="{size} < 10486"><f:then><f:format.number decimals="0">{size / 1024}</f:format.number> KB</f:then><f:else><f:format.number decimals="2">{size / 1048576}</f:format.number> MB</f:else></f:if></span>
     </a>
