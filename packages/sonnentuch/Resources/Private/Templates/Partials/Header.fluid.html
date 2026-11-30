@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
     Desktop navigation from xl (1280px), compact until the design width (1440px). Below xl: menu button.
 </f:comment>
@@ -15,7 +15,7 @@
         <f:comment>The logo image includes its reflection, so it is aligned by its top edge (Figma: 14px / 24px).
             The link fills the bar height and clips: otherwise the image's white background covers the header shadow.</f:comment>
         <f:link.page class="mr-auto self-stretch overflow-hidden pt-3.5 xl:pt-7 design:pt-6" pageUid="{site.rootPageId}">
-            <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/logo-positive.png')}" alt="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:logo.alt')}" width="1187" height="250" class="w-69.5 xl:w-72 design:w-89">
+            <f:image src="EXT:sonnentuch/Resources/Public/Images/logo-positive.png" width="712" srcset="{st:srcset(src: 'EXT:sonnentuch/Resources/Public/Images/logo-positive.png', width: 712)}" sizes="(min-width: 1440px) 356px, (min-width: 1280px) 288px, 278px" alt="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:logo.alt')}" class="w-69.5 xl:w-72 design:w-89" />
         </f:link.page>
 
         <nav class="hidden xl:block" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:nav.main')}">

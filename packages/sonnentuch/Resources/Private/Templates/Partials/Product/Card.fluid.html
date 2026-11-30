@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
     Product teaser (Figma «Kachel …») for a product page: title, lead text and first image from the page properties;
     without image a grey placeholder shows, as Figma marks missing photos. Params: product (menu item with files)
@@ -9,6 +9,7 @@
     <div class="aspect-4/3 overflow-hidden bg-line">
         <f:if condition="{product.files.0}">
             <f:image image="{product.files.0}" width="800c" height="600c" alt="" loading="lazy"
+                     srcset="{st:srcset(image: product.files.0, width: 800, height: 600)}" sizes="(min-width: 1440px) 384px, (min-width: 1024px) 27vw, (min-width: 640px) 41vw, 87vw"
                      class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-has-[a:focus-visible]:scale-110" />
         </f:if>
     </div>

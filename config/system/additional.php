@@ -55,6 +55,11 @@ class AdditionalConfiguration
 $GLOBALS['TYPO3_CONF_VARS']['FE']['lifetime'] = 2592000;
 $GLOBALS['TYPO3_CONF_VARS']['FE']['permalogin'] = 1;
 
+// Processed images (f:image, f:uri.image, srcset) as WebP, about a third smaller than JPEG; PNG keeps its transparency.
+$GLOBALS['TYPO3_CONF_VARS']['GFX']['imageFileConversionFormats']['jpg'] = 'webp';
+$GLOBALS['TYPO3_CONF_VARS']['GFX']['imageFileConversionFormats']['jpeg'] = 'webp';
+$GLOBALS['TYPO3_CONF_VARS']['GFX']['imageFileConversionFormats']['png'] = 'webp';
+
 $additionalConfiguration = new AdditionalConfiguration();
 $additionalConfiguration
     ->loadContextDependentConfigurations()

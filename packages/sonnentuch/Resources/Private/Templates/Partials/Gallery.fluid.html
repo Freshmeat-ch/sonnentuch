@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
     Images of product and news pages. gallery.js turns both strips into endless carousels: arrows, thumbnails, swiping and trackpad
     move them one image at a time, never back across all images (Figma note «Bilderslider»).
@@ -6,13 +6,15 @@
     like the gallery element; lightbox.js skips the copies the carousel makes)
 </f:comment>
 <f:variable name="count" value="{images -> f:count()}" />
+<f:comment>Measured on the product pages; in a text-image column the images are smaller, the browser then takes a larger file than needed.</f:comment>
+<f:variable name="slideSizes" value="(min-width: 1440px) 680px, (min-width: 1280px) 47vw, 87vw" />
 <f:if condition="{count} > 1">
     <f:then>
         <div class="flex min-w-0 flex-col gap-2 sm:gap-4 xl:flex-1" data-gallery>
             <div class="relative aspect-4/3 overflow-hidden bg-line">
                 <ul class="gallery-track h-full" data-gallery-track{f:if(condition: lightbox, then: ' data-lightbox-group')}>
                     <f:for each="{images}" as="image" iteration="iteration">
-                        <f:variable name="slide"><f:image image="{image}" width="1360c" height="1020c" loading="{f:if(condition: iteration.isFirst, then: 'eager', else: 'lazy')}" class="pointer-events-none size-full object-cover" /></f:variable>
+                        <f:variable name="slide"><f:image image="{image}" width="1360c" height="1020c" srcset="{st:srcset(image: image, width: 1360, height: 1020)}" sizes="{slideSizes}" loading="{f:if(condition: iteration.isFirst, then: 'eager', else: 'lazy')}" class="pointer-events-none size-full object-cover" /></f:variable>
                         <li>
                             <f:if condition="{lightbox}">
                                 <f:then><a class="block size-full" href="{f:uri.image(image: image, maxWidth: 1920, maxHeight: 1920)}" draggable="false" aria-haspopup="dialog" data-lightbox data-caption="{image.description}">{slide -> f:format.raw()}</a></f:then>
@@ -31,7 +33,7 @@
             <div class="gallery-thumbs">
                 <ul data-gallery-thumbs>
                     <f:for each="{images}" as="image" iteration="iteration">
-                        <li><button class="gallery-thumb" type="button" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:gallery.show', arguments: {0: iteration.cycle, 1: count})}"><f:image image="{image}" width="1360c" height="1020c" alt="" loading="lazy" /></button></li>
+                        <li><button class="gallery-thumb" type="button" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:gallery.show', arguments: {0: iteration.cycle, 1: count})}"><f:image image="{image}" width="1360c" height="1020c" srcset="{st:srcset(image: image, width: 1360, height: 1020)}" sizes="(min-width: 1440px) 158px, (min-width: 1280px) 11vw, 20vw" alt="" loading="lazy" /></button></li>
                     </f:for>
                 </ul>
                 <span class="gallery-frame" aria-hidden="true"></span>
@@ -42,7 +44,7 @@
         <f:comment>Without image the grey area stays, like the product cards (photos are still missing for some products).</f:comment>
         <div class="aspect-4/3 overflow-hidden bg-line xl:flex-1">
             <f:if condition="{images.0}">
-                <f:variable name="single"><f:image image="{images.0}" width="1360c" height="1020c" class="size-full object-cover" /></f:variable>
+                <f:variable name="single"><f:image image="{images.0}" width="1360c" height="1020c" srcset="{st:srcset(image: images.0, width: 1360, height: 1020)}" sizes="{slideSizes}" class="size-full object-cover" /></f:variable>
                 <f:if condition="{lightbox}">
                     <f:then><a class="block size-full" href="{f:uri.image(image: images.0, maxWidth: 1920, maxHeight: 1920)}" draggable="false" aria-haspopup="dialog" data-lightbox data-caption="{images.0.description}">{single -> f:format.raw()}</a></f:then>
                     <f:else>{single -> f:format.raw()}</f:else>

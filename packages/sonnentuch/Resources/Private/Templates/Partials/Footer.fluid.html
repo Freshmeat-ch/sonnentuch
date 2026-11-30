@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <footer>
     <div class="bg-white py-section">
         <f:comment>Side by side only from xl: below, the three link columns would be too narrow.</f:comment>
@@ -6,13 +6,13 @@
             <div class="flex flex-col items-start gap-7 xl:shrink-0">
                 <f:comment>Images are sized by width: with a fixed height, max-width:100% would squash them in narrow columns.
                     The logo image includes its reflection; the negative margin lets it overlap the gap like in Figma.</f:comment>
-                <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/logo-positive.png')}" alt="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:logo.alt')}" width="1187" height="250" class="-mb-5 w-67 md:-mb-7.75 md:w-103">
+                <f:image src="EXT:sonnentuch/Resources/Public/Images/logo-positive.png" width="824" srcset="{st:srcset(src: 'EXT:sonnentuch/Resources/Public/Images/logo-positive.png', width: 824)}" sizes="(min-width: 768px) 412px, 268px" alt="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:logo.alt')}" class="-mb-5 w-67 md:-mb-7.75 md:w-103" />
                 <address class="not-italic">
                     {settings.sonnentuch.contact.company}<br>
                     {settings.sonnentuch.contact.street} · {settings.sonnentuch.contact.city}<br>
                     Tel. <a class="link-pill" href="tel:{settings.sonnentuch.contact.phone -> f:replace(search: ' ', replace: '')}">{settings.sonnentuch.contact.phone}</a> · <f:link.email class="link-pill" email="{settings.sonnentuch.contact.email}" />
                 </address>
-                <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/footer-badge.png')}" alt="Sonnenschutz-Kompetenz seit 1976" width="254" height="120" class="w-51 md:w-63.5" loading="lazy">
+                <f:image src="EXT:sonnentuch/Resources/Public/Images/footer-badge.png" width="508" srcset="{st:srcset(src: 'EXT:sonnentuch/Resources/Public/Images/footer-badge.png', width: 508)}" sizes="(min-width: 768px) 254px, 204px" alt="Sonnenschutz-Kompetenz seit 1976" class="w-51 md:w-63.5" loading="lazy" />
                 <div class="flex gap-2">
                     <a class="grid size-9 place-items-center rounded-md bg-gray" href="{settings.sonnentuch.contact.instagram}" aria-label="Sonnentuch auf Instagram">
                         <img src="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Images/icon-instagram.svg')}" alt="" width="20" height="20" class="size-5">

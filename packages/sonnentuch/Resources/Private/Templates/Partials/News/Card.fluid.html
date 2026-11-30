@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
     News teaser. The whole card is clickable: the title link stretches over the card via ::after,
     so there is one link per card and screen readers announce the title as link text.
@@ -8,6 +8,7 @@
     <f:if condition="{item.files.0}">
         <div class="overflow-hidden">
             <f:image image="{item.files.0}" width="800" alt="" loading="lazy"
+                     srcset="{st:srcset(image: item.files.0, width: 800)}" sizes="(min-width: 1440px) 331px, (min-width: 1024px) 23vw, 78vw"
                      class="h-50 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-has-[a:focus-visible]:scale-110 lg:h-65" />
         </div>
     </f:if>

@@ -1,9 +1,9 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>Split section: text aligned with the page content, photo running to the right viewport edge (Figma 640/1440 = 4/9).</f:comment>
 <section class="flex flex-col bg-sand lg:min-h-150 lg:flex-row" aria-labelledby="company-title-{data.uid}">
     <f:if condition="{data.image.0}">
         <div class="h-85 lg:order-2 lg:h-auto lg:w-4/9 lg:shrink-0">
-            <f:image image="{data.image.0}" width="1600" loading="lazy" class="size-full object-cover" />
+            <f:image image="{data.image.0}" width="1600" srcset="{st:srcset(image: data.image.0, width: 1600)}" sizes="(min-width: 1024px) 44vw, 100vw" loading="lazy" class="size-full object-cover" />
         </div>
     </f:if>
 

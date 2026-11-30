@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>Inline and blocking, so the attribute is set before the first paint: otherwise the hero would briefly
     fade in on repeat visits. If storage is blocked, the script throws and the animation simply runs again.</f:comment>
 <f:asset.script identifier="heroSeen" priority="1" inline="1">
@@ -8,7 +8,7 @@
 
 <section class="hero hero-animated relative isolate overflow-hidden bg-white" aria-labelledby="hero-title-{data.uid}">
     <f:if condition="{data.image.0}">
-        <f:image image="{data.image.0}" width="1600" class="hero-image" />
+        <f:image image="{data.image.0}" width="1600" srcset="{st:srcset(image: data.image.0, width: 1600)}" sizes="(min-width: 1024px) 67vw, 100vw" class="hero-image" />
     </f:if>
 
     <div class="hero-sun" aria-hidden="true"></div>

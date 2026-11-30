@@ -1,9 +1,9 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>Full class names per option, Tailwind only generates classes it finds in the source.</f:comment>
 <f:switch expression="{data.columns}">
-    <f:case value="2"><f:variable name="columnClasses" value="sm:grid-cols-2" /></f:case>
-    <f:case value="4"><f:variable name="columnClasses" value="sm:grid-cols-2 lg:grid-cols-4" /></f:case>
-    <f:defaultCase><f:variable name="columnClasses" value="sm:grid-cols-2 lg:grid-cols-3" /></f:defaultCase>
+    <f:case value="2"><f:variable name="columnClasses" value="sm:grid-cols-2" /><f:variable name="sizes" value="(min-width: 1440px) 584px, (min-width: 640px) 41vw, 87vw" /></f:case>
+    <f:case value="4"><f:variable name="columnClasses" value="sm:grid-cols-2 lg:grid-cols-4" /><f:variable name="sizes" value="(min-width: 1440px) 276px, (min-width: 1024px) 20vw, (min-width: 640px) 41vw, 87vw" /></f:case>
+    <f:defaultCase><f:variable name="columnClasses" value="sm:grid-cols-2 lg:grid-cols-3" /><f:variable name="sizes" value="(min-width: 1440px) 379px, (min-width: 1024px) 27vw, (min-width: 640px) 41vw, 87vw" /></f:defaultCase>
 </f:switch>
 
 <div class="container-page py-section">
@@ -13,7 +13,7 @@
         <f:for each="{data.image}" as="image">
             <li>
                 <a class="group block overflow-hidden outline-offset-2 outline-charcoal focus-visible:outline-2" href="{f:uri.image(image: image, maxWidth: 1920, maxHeight: 1920)}" aria-haspopup="dialog" data-lightbox data-caption="{image.description}">
-                    <f:image image="{image}" width="800c" height="600c" loading="lazy" class="aspect-4/3 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-focus-visible:scale-110" />
+                    <f:image image="{image}" width="800c" height="600c" srcset="{st:srcset(image: image, width: 800, height: 600)}" sizes="{sizes}" loading="lazy" class="aspect-4/3 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-focus-visible:scale-110" />
                 </a>
             </li>
         </f:for>

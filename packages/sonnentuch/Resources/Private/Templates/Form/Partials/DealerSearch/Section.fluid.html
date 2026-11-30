@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>Frame of the dealer search steps (Figma «Fachhändlersuche 1/4–4/4»): yellow section, steps, photo in the «O» like the
     home page teaser. Params: steps (number => label), step (current), title and lead (optional), content.
     Figma draws the steps on step 1 only; they are shown throughout, so the visitor always sees where they are.</f:comment>
@@ -26,6 +26,7 @@
             {content -> f:format.raw()}
         </div>
         <f:image src="EXT:sonnentuch/Resources/Public/Images/dealer-search.jpg" width="582c" height="582c" alt=""
+                 srcset="{st:srcset(src: 'EXT:sonnentuch/Resources/Public/Images/dealer-search.jpg', width: 582, height: 582)}" sizes="(min-width: 1024px) 521px, 325px"
                  class="photo-o w-81.25 justify-self-center lg:w-130.25 lg:justify-self-end" />
     </div>
 </section>

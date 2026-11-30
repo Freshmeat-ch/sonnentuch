@@ -1,4 +1,4 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>Page head of sub pages (Figma «Fenster & Fassade – Übersicht», Intro). Layout and circle in css/components/page-head.css.</f:comment>
 <section class="page-head" aria-labelledby="page-head-title-{data.uid}">
     <div class="ps-content flex flex-col gap-6 pe-gutter pt-12 pb-10 lg:w-[50.4vw] lg:shrink-0 lg:py-0 lg:pe-10">
@@ -10,7 +10,7 @@
     <f:comment>The image is required, but a record can still lack it (e.g. an import that attaches it later): then text only.</f:comment>
     <f:if condition="{data.image.0}">
         <div class="page-head-image">
-            <f:image image="{data.image.0}" width="1600" class="size-full object-cover" />
+            <f:image image="{data.image.0}" width="1600" srcset="{st:srcset(image: data.image.0, width: 1600)}" sizes="(min-width: 1024px) 50vw, 100vw" class="size-full object-cover" />
             <div class="page-head-ring" aria-hidden="true"></div>
         </div>
     </f:if>
