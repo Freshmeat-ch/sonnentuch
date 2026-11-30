@@ -11,6 +11,10 @@ sonnentuch:
     intern: 95
     internUsers: 96
   internGroup: 3
+  # Key and map ID of the old customer map (/_standorte/config.php).
+  googleMaps:
+    apiKey: AIzaSyDkuZ2oINpbqW9NkEXwm_oFrhUPKKoX018
+    mapId: f139af2efecf975bcafc188e
 download:
   loginPage: 65
 felogin:

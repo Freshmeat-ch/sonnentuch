@@ -1,0 +1,47 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Customer map of the internal area, filled by intern-map.js from InternMapRoute (data-url). The data never lies in
+    the page: the route answers only users of the group «Intern». Icons st0–st7.png are the customer categories of NAV.
+</f:comment>
+<section class="container-page py-section" data-intern-map
+         data-url="/api/intern-map"
+         data-api-key="{settings.googleMaps.apiKey}"
+         data-icon-base="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Icons/InternMap/', useCacheBusting: false)}">
+    <f:render partial="ContentHeader" arguments="{data: data, class: 'mb-8 lg:mb-12'}" />
+
+    <form class="flex flex-wrap items-end gap-4 sm:flex-nowrap" data-intern-map-form>
+        <div class="w-full sm:w-auto sm:max-w-80 sm:flex-1">
+            <label class="form-label" for="intern-map-q-{data.uid}">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.query')}</label>
+            <input class="form-input" type="text" name="q" id="intern-map-q-{data.uid}" value="9200" required autocomplete="off">
+        </div>
+        <div class="w-32 shrink-0">
+            <label class="form-label" for="intern-map-radius-{data.uid}">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.radius')}</label>
+            <div class="grid">
+                <select class="form-input col-start-1 row-start-1 cursor-pointer appearance-none pr-10" name="radius" id="intern-map-radius-{data.uid}">
+                    <f:for each="{0: 5, 1: 10, 2: 15, 3: 20, 4: 25, 5: 30, 6: 40, 7: 50, 8: 75, 9: 100, 10: 125, 11: 250}" as="km">
+                        <option value="{km}" {f:if(condition: '{km} == 15', then: 'selected')}>{km} km</option>
+                    </f:for>
+                </select>
+                <f:render partial="Icon/Chevron" arguments="{class: 'pointer-events-none col-start-1 row-start-1 mr-4 size-4 self-center justify-self-end'}"/>
+            </div>
+        </div>
+        <fieldset class="flex shrink-0 gap-2">
+            <legend class="sr-only">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.set')}</legend>
+            <f:for each="{0: 'customers', 1: 'dealers'}" as="set">
+                <label class="inline-flex h-10 cursor-pointer items-center rounded-full bg-sand px-5 text-body-s has-checked:bg-slate has-checked:text-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal">
+                    <input class="sr-only" type="radio" name="set" value="{set}" {f:if(condition: '{set} == \'customers\'', then: 'checked')}>
+                    {f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.{set}')}
+                </label>
+            </f:for>
+        </fieldset>
+        <button class="btn btn-yellow shrink-0" type="submit">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}</button>
+    </form>
+
+    <p class="mt-4 text-caption text-secondary" role="status" data-intern-map-status></p>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(18rem,1fr)_3fr]">
+        <ol class="max-h-[70vh] overflow-y-auto" data-intern-map-list></ol>
+        <gmp-map class="block h-[70vh] min-h-100" center="47.42202,9.25489" zoom="10" map-id="{settings.googleMaps.mapId}"></gmp-map>
+    </div>
+</section>
+</html>

@@ -80,6 +80,18 @@ settings:
     category: sonnentuch
     type: string
     default: 'bzh4bcs'
+  sonnentuch.googleMaps.apiKey:
+    label: 'Google Maps API-Schlüssel'
+    description: 'Browser-Schlüssel der Kundenkarte im internen Bereich. In der Google Cloud Console auf die Maps JavaScript API und die Domains der Website beschränken.'
+    category: sonnentuch
+    type: string
+    default: ''
+  sonnentuch.googleMaps.mapId:
+    label: 'Google Maps Map ID'
+    description: 'Die Marker der Kundenkarte (Advanced Markers) brauchen eine Map ID (Google Cloud Console › Map Management).'
+    category: sonnentuch
+    type: string
+    default: ''
   sonnentuch.contact.company:
     label: 'Firma'
     category: sonnentuch.contact

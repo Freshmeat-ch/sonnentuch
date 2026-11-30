@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/intern-map">
+    <body>
+      <trans-unit id="title">
+        <source>Customer map</source>
+        <target>Kundenkarte</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Customers and dealers around a postcode or place on Google Maps, for the internal area only</source>
+        <target>Kunden und Fachhändler um eine PLZ oder einen Ort auf Google Maps, nur für den internen Bereich</target>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Title</source>
+        <target>Titel</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

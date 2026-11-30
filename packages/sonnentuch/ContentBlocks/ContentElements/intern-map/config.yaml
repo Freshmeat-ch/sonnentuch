@@ -1,0 +1,13 @@
+name: variabel/intern-map
+typeName: variabel_internmap
+group: sonnentuch_overview
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: heading
+    type: Palette
+    fields:
+      - identifier: header
+        useExistingField: true
+      - identifier: header_layout
+        useExistingField: true

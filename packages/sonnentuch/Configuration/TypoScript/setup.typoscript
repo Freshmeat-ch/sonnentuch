@@ -74,6 +74,11 @@ tt_content {
   # The button target is a site setting, not a field: editors don't pick it per element.
   variabel_dealersearch.settings.dealerSearchPage = {$sonnentuch.pages.dealerSearch}
 
+  variabel_internmap.settings.googleMaps {
+    apiKey = {$sonnentuch.googleMaps.apiKey}
+    mapId = {$sonnentuch.googleMaps.mapId}
+  }
+
   # Links to this page open the fabric generator overlay.
   variabel_fabrics.settings.fabricGeneratorPage = {$sonnentuch.pages.fabricGenerator}
 

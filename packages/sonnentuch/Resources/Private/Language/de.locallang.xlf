@@ -186,6 +186,30 @@
         <source>To the fabric generator</source>
         <target>Zum Stoffgenerator</target>
       </trans-unit>
+      <trans-unit id="internMap.query">
+        <source>Postcode or place</source>
+        <target>PLZ oder Ort</target>
+      </trans-unit>
+      <trans-unit id="internMap.radius">
+        <source>Radius</source>
+        <target>Umkreis</target>
+      </trans-unit>
+      <trans-unit id="internMap.set">
+        <source>Show</source>
+        <target>Anzeigen</target>
+      </trans-unit>
+      <trans-unit id="internMap.customers">
+        <source>Customers</source>
+        <target>Kunden</target>
+      </trans-unit>
+      <trans-unit id="internMap.dealers">
+        <source>Dealers</source>
+        <target>Fachhändler</target>
+      </trans-unit>
+      <trans-unit id="internMap.search">
+        <source>Search</source>
+        <target>Suchen</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

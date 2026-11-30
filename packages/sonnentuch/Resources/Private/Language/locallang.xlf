@@ -140,6 +140,24 @@
       <trans-unit id="cta.fabricGenerator">
         <source>To the fabric generator</source>
       </trans-unit>
+      <trans-unit id="internMap.query">
+        <source>Postcode or place</source>
+      </trans-unit>
+      <trans-unit id="internMap.radius">
+        <source>Radius</source>
+      </trans-unit>
+      <trans-unit id="internMap.set">
+        <source>Show</source>
+      </trans-unit>
+      <trans-unit id="internMap.customers">
+        <source>Customers</source>
+      </trans-unit>
+      <trans-unit id="internMap.dealers">
+        <source>Dealers</source>
+      </trans-unit>
+      <trans-unit id="internMap.search">
+        <source>Search</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
