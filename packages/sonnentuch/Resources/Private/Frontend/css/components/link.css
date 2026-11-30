@@ -6,8 +6,13 @@
         @apply hover:bg-yellow-light focus-visible:bg-yellow-light;
     }
 
-    /* On dark backgrounds (service navigation). */
+    /* On dark backgrounds (service navigation). Active page (aria-current from Navigation/Link) in yellow text;
+       declared first so the hover pill's dark text still wins on the yellow background. */
     .link-pill-inverse {
+        &[aria-current="true"] {
+            @apply text-yellow;
+        }
+
         @apply hover:bg-yellow hover:text-primary focus-visible:bg-yellow focus-visible:text-primary;
     }
 }
