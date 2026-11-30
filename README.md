@@ -145,7 +145,7 @@ den Site-Settings `sonnentuch.contact.*`.
   Ordner «Interne Benutzer» mit der Gruppe «Intern». Benutzer im Backend in diesem Ordner anlegen und der Gruppe
   zuweisen.
 - Seite «Intern» mit felogin wie der Fachhändlerbereich, Leiste «Interner Bereich», ohne die Links unter dem
-  Formular. Nicht im Menü, nicht in der Suche, `noindex`.
+  Formular und ohne «Angemeldet bleiben» (Kundendaten). Nicht im Menü, nicht in der Suche, `noindex`.
 - Unter `/intern` sucht felogin die Benutzer nur im Ordner «Interne Benutzer» (TypoScript-Bedingung in
   `TypoScript/Extensions/Felogin.typoscript`). Ein Fachhändler kann sich dort nicht anmelden, ein interner Benutzer
   nicht im Fachhändlerbereich.

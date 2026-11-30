@@ -33,6 +33,8 @@ lib.loginAreaBar {
   plugin.tx_felogin_login.settings {
     pages = {$sonnentuch.pages.internUsers}
     area = internArea
+    # Customer data: no «stay logged in» here, the dealer area keeps it.
+    showPermaLogin = 0
   }
 
   lib.loginAreaBar.10.variables.area.value = internArea
