@@ -1,14 +1,15 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:formvh="http://typo3.org/ns/TYPO3/CMS/Form/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>Like the core partial, but the options wrap as pills next to each other (Figma «Produktauswahl»); the label is the pill.</f:comment>
+<f:comment>Like the core partial, but the options wrap as pills next to each other (Figma «Produktauswahl»); the label is the pill.
+    An error marks every option (core: the first only), so all pills show it. data-required: «at least one», checked by form-validation.js.</f:comment>
 <formvh:renderRenderable renderable="{element}">
     <f:render partial="Field/Field" arguments="{element: element, renderFieldset: 1}" contentAs="elementContent">
         <f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
-            <div id="{element.uniqueIdentifier}" class="flex flex-wrap gap-3">
+            <f:if condition="{validationResults.errors}">
+                <f:then><f:variable name="aria" value="{invalid: 'true', describedby: '{element.uniqueIdentifier}-errors'}" /></f:then>
+                <f:else><f:variable name="aria" value="{}" /></f:else>
+            </f:if>
+            <div id="{element.uniqueIdentifier}" class="flex flex-wrap gap-3"{f:if(condition: element.required, then: ' data-required')}>
                 <f:for each="{element.properties.options}" as="label" key="value" iteration="idIterator">
-                    <f:if condition="{validationResults.errors} && {idIterator.isFirst}">
-                        <f:then><f:variable name="aria" value="{invalid: 'true', describedby: '{element.uniqueIdentifier}-errors'}" /></f:then>
-                        <f:else><f:variable name="aria" value="{}" /></f:else>
-                    </f:if>
                     <label class="{element.properties.labelClassAttribute}" for="{element.uniqueIdentifier}-{idIterator.index}">
                         <f:form.checkbox
                             property="{element.identifier}"

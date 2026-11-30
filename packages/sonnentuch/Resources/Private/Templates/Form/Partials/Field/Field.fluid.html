@@ -3,13 +3,13 @@
 <f:form.validationResults for="{element.rootForm.identifier}.{element.identifier}">
     <f:if condition="{renderFieldset} == 1">
         <f:then>
-            <fieldset class="{element.properties.fieldsetClassAttribute}">
+            <fieldset class="group relative {element.properties.fieldsetClassAttribute}">
                 <legend class="form-label mb-3 text-body font-bold">{formvh:translateElementProperty(element: element, property: 'label')}<f:if condition="{element.required}"> <f:render partial="Field/Required" arguments="{element: element}"/></f:if></legend>
                 <f:render section="Element" arguments="{_all}"/>
             </fieldset>
         </f:then>
         <f:else>
-            <div class="{element.properties.containerClassAttribute}">
+            <div class="group relative {element.properties.containerClassAttribute}">
                 <label class="form-label mb-2 text-body font-bold" for="{element.uniqueIdentifier}">{formvh:translateElementProperty(element: element, property: 'label')}<f:if condition="{element.required}"> <f:render partial="Field/Required" arguments="{element: element}"/></f:if></label>
                 <f:render section="Element" arguments="{_all}"/>
             </div>

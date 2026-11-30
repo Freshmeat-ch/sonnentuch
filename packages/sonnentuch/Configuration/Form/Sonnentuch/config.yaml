@@ -19,25 +19,27 @@ prototypes:
             50: 'EXT:sonnentuch/Resources/Private/Templates/Partials/'
             100: 'EXT:sonnentuch/Resources/Private/Templates/Form/Partials/'
           fieldProperties:
-            errorMsgClassAttribute: 'mt-2 block text-body-s font-bold'
+            # Tooltip below the field, so a message does not move the page; shown while the field has focus or the pointer
+            # (opacity, not display: screen readers still get it). The field wrapper is the group (Field.fluid.html).
+            errorMsgClassAttribute: 'pointer-events-none absolute top-full left-0 z-10 mt-2.5 max-w-full rounded-lg bg-error px-3 py-2 text-body-s font-bold text-inverse opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 motion-reduce:transition-none before:absolute before:bottom-full before:left-5 before:border-6 before:border-transparent before:border-b-error before:content-[""]'
             errorClassAttribute: ''
             requiredMarkClassAttribute: ''
       Text:
         properties:
           containerClassAttribute: ''
-          elementClassAttribute: 'form-input bg-white placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-charcoal'
+          elementClassAttribute: 'form-input bg-white placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-error'
       Email:
         properties:
           containerClassAttribute: ''
-          elementClassAttribute: 'form-input bg-white placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-charcoal'
+          elementClassAttribute: 'form-input bg-white placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-error'
       Textarea:
         properties:
           containerClassAttribute: ''
-          elementClassAttribute: 'form-input block h-30 rounded-lg bg-white py-3.5 placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-charcoal'
+          elementClassAttribute: 'form-input block h-30 rounded-lg bg-white py-3.5 placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-error'
       MultiCheckbox:
         properties:
           fieldsetClassAttribute: ''
-          labelClassAttribute: 'inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full bg-white pr-5 pl-4 text-body-s has-checked:bg-slate has-checked:text-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal'
+          labelClassAttribute: 'inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full bg-white pr-5 pl-4 text-body-s has-checked:bg-slate has-checked:text-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal has-aria-invalid:outline-2 has-aria-invalid:outline-error'
           elementClassAttribute: 'size-4.5 shrink-0 cursor-pointer appearance-none rounded border-[1.5px] border-slate bg-white checked:border-yellow checked:bg-yellow focus-visible:outline-none'
       GridRow:
         properties:

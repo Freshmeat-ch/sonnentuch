@@ -166,6 +166,13 @@ renderables:
             'Tuchersatz': 'Tuchersatz'
             'Smart Home': 'Smart Home'
             'Weiss ich noch nicht': 'Weiss ich noch nicht'
+          # Without a selection EXT:form submits an empty string (1221560718); 1347992400 is the empty array.
+          validationErrorMessages:
+            - { code: 1221560910, message: 'Bitte wählen Sie mindestens ein Produkt aus.' }
+            - { code: 1221560718, message: 'Bitte wählen Sie mindestens ein Produkt aus.' }
+            - { code: 1347992400, message: 'Bitte wählen Sie mindestens ein Produkt aus.' }
+        validators:
+          - { identifier: NotEmpty }
       -
         identifier: remark
         type: Textarea

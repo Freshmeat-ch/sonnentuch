@@ -19,6 +19,8 @@
     --color-primary: var(--color-charcoal);
     --color-secondary: var(--color-slate);
     --color-inverse: var(--color-white);
+    /* Not in Figma: invalid form fields. 4:1 against yellow, white text on it 5.8:1. */
+    --color-error: #c8102e;
 
     /* Layout from the Figma homepage: 24px/64px at 390, 120px/120px at 1440.
        Desktop section paddings vary in Figma (90–140px) and are unified here. */

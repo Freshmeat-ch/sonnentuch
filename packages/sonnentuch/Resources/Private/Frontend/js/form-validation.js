@@ -1,62 +1,84 @@
 // Inline validation of EXT:form forms: the browser checks (required, type="email"), the message comes from the form
 // definition (validationErrorMessages, rendered as data-error-messages by Field.fluid.html) and stands below the field like a
 // server error. A field is checked when left after typing, and live again once it shows an error. The server validation stays.
+// Checkbox groups (MultiCheckbox) with data-required need one ticked box; the browser's required would demand all of them.
 
 // Error codes of the EXT:form validators NotEmpty and EmailAddress.
 const CODES = { valueMissing: 1221560910, typeMismatch: 1221559976 };
 
-const errorElement = (field) => document.getElementById(`${field.id}-errors`);
+const errorElement = (id) => document.getElementById(`${id}-errors`);
 
-export function showFieldError(field, code) {
-  const error = errorElement(field);
+function showError(id, controls, code) {
+  const error = errorElement(id);
   const messages = JSON.parse(error.dataset.errorMessages || '[]') ?? [];
   const message = messages.find((entry) => entry.code === code)?.message;
-  if (!message) throw new Error(`No message for error code ${code} on #${field.id} in the form definition.`);
+  if (!message) throw new Error(`No message for error code ${code} on #${id} in the form definition.`);
   error.textContent = message;
   error.hidden = false;
-  field.setAttribute('aria-invalid', 'true');
-  field.setAttribute('aria-describedby', error.id);
+  controls.forEach((control) => {
+    control.setAttribute('aria-invalid', 'true');
+    control.setAttribute('aria-describedby', error.id);
+  });
 }
 
-function clearFieldError(field) {
-  const error = errorElement(field);
+function clearError(id, controls) {
+  const error = errorElement(id);
   error.hidden = true;
   error.textContent = '';
-  field.removeAttribute('aria-invalid');
-  field.removeAttribute('aria-describedby');
+  controls.forEach((control) => {
+    control.removeAttribute('aria-invalid');
+    control.removeAttribute('aria-describedby');
+  });
 }
 
-function validate(field) {
-  const failed = Object.keys(CODES).find((state) => field.validity[state]);
-  if (failed) showFieldError(field, CODES[failed]);
-  else clearFieldError(field);
+export const showFieldError = (field, code) => showError(field.id, [field], code);
+
+// A field, or a checkbox group (its element carries the id of the error element).
+function unitFor(element) {
+  if (element.matches('input, select, textarea')) {
+    return { id: element.id, controls: [element], failed: () => Object.keys(CODES).find((state) => element.validity[state]) };
+  }
+  const controls = [...element.querySelectorAll('input[type="checkbox"]')];
+  const required = element.hasAttribute('data-required');
+  return { id: element.id, controls, failed: () => (required && !controls.some((box) => box.checked) ? 'valueMissing' : undefined) };
+}
+
+function validate(unit) {
+  const failed = unit.failed();
+  if (failed) showError(unit.id, unit.controls, CODES[failed]);
+  else clearError(unit.id, unit.controls);
   return !failed;
 }
 
 export function initFormValidation() {
   document.querySelectorAll('form:has([data-error-messages])').forEach((form) => {
-    const fields = [...form.elements].filter((field) => field.willValidate && field.id && errorElement(field)?.dataset.errorMessages);
-    if (!fields.length) return;
+    const units = [...form.querySelectorAll('[data-error-messages]')]
+      .map((error) => document.getElementById(error.id.replace(/-errors$/, '')))
+      .filter((element) => element && (element.willValidate || element.querySelector('input[type="checkbox"]')))
+      .map(unitFor);
+    if (!units.length) return;
     form.noValidate = true;
 
-    fields.forEach((field) => {
+    units.forEach((unit) => {
       let edited = false;
-      field.addEventListener('input', () => {
-        edited = true;
-        if (field.hasAttribute('aria-invalid')) validate(field);
-      });
-      field.addEventListener('blur', () => {
-        if (edited) validate(field);
+      unit.controls.forEach((control) => {
+        control.addEventListener('input', () => {
+          edited = true;
+          if (control.hasAttribute('aria-invalid')) validate(unit);
+        });
+        control.addEventListener('blur', () => {
+          if (edited) validate(unit);
+        });
       });
     });
 
     // Capture, so an invalid form stops before other submit handlers (dealer-search.js) run.
     form.addEventListener('submit', (event) => {
-      const invalid = fields.filter((field) => !validate(field));
+      const invalid = units.filter((unit) => !validate(unit));
       if (!invalid.length) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      invalid[0].focus();
+      invalid[0].controls[0].focus();
     }, { capture: true });
   });
 }
