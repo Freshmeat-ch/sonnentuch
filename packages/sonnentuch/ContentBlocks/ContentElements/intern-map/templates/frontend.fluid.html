@@ -13,40 +13,57 @@
          data-text-map-error="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.mapError')}">
     <f:render partial="ContentHeader" arguments="{data: data, class: 'mb-8 lg:mb-12'}" />
 
-    <form class="flex flex-wrap items-end gap-4 sm:flex-nowrap" data-intern-map-form>
-        <div class="w-full sm:w-auto sm:flex-1">
-            <label class="form-label" for="intern-map-q-{data.uid}">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.query')}</label>
-            <input class="form-input" type="text" name="q" id="intern-map-q-{data.uid}" value="9200" required autocomplete="off">
-        </div>
-        <div class="w-32 shrink-0">
-            <label class="form-label" for="intern-map-radius-{data.uid}">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.radius')}</label>
-            <div class="grid">
-                <select class="form-input col-start-1 row-start-1 cursor-pointer appearance-none pr-10" name="radius" id="intern-map-radius-{data.uid}">
-                    <f:for each="{0: 5, 1: 10, 2: 15, 3: 20, 4: 25, 5: 30, 6: 40, 7: 50, 8: 75, 9: 100, 10: 125, 11: 250}" as="km">
-                        <option value="{km}" {f:if(condition: '{km} == 15', then: 'selected')}>{km} km</option>
-                    </f:for>
-                </select>
-                <f:render partial="Icon/Chevron" arguments="{class: 'pointer-events-none col-start-1 row-start-1 mr-4 size-4 self-center justify-self-end'}"/>
+    <f:comment>The working area: «Grosse Karte» moves it into the dialog below and back, see intern-map.js. The
+        in-[dialog] classes let it fill the dialog from lg; on small screens the dialog content scrolls.</f:comment>
+    <div class="lg:in-[dialog]:flex lg:in-[dialog]:h-full lg:in-[dialog]:flex-col" data-intern-map-body>
+        <form class="flex flex-wrap items-end gap-4 sm:flex-nowrap" data-intern-map-form>
+            <div class="w-full sm:w-auto sm:flex-1">
+                <label class="form-label" for="intern-map-q-{data.uid}">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.query')}</label>
+                <input class="form-input" type="text" name="q" id="intern-map-q-{data.uid}" value="9200" required autocomplete="off">
             </div>
+            <div class="w-32 shrink-0">
+                <label class="form-label" for="intern-map-radius-{data.uid}">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.radius')}</label>
+                <div class="grid">
+                    <select class="form-input col-start-1 row-start-1 cursor-pointer appearance-none pr-10" name="radius" id="intern-map-radius-{data.uid}">
+                        <f:for each="{0: 5, 1: 10, 2: 15, 3: 20, 4: 25, 5: 30, 6: 40, 7: 50, 8: 75, 9: 100, 10: 125, 11: 250}" as="km">
+                            <option value="{km}" {f:if(condition: '{km} == 15', then: 'selected')}>{km} km</option>
+                        </f:for>
+                    </select>
+                    <f:render partial="Icon/Chevron" arguments="{class: 'pointer-events-none col-start-1 row-start-1 mr-4 size-4 self-center justify-self-end'}"/>
+                </div>
+            </div>
+            <fieldset class="flex shrink-0 gap-2">
+                <legend class="sr-only">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.set')}</legend>
+                <f:for each="{0: 'customers', 1: 'dealers'}" as="set">
+                    <label class="inline-flex h-10 cursor-pointer items-center rounded-full bg-sand px-5 text-body-s has-checked:bg-slate has-checked:text-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal">
+                        <input class="sr-only" type="radio" name="set" value="{set}" {f:if(condition: '{set} == \'customers\'', then: 'checked')}>
+                        {f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.{set}')}
+                    </label>
+                </f:for>
+            </fieldset>
+            <button class="btn btn-yellow shrink-0 [--btn-height:--spacing(10)]" type="submit">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}</button>
+            <button class="btn btn-secondary shrink-0 [--btn-height:--spacing(10)] in-[dialog]:hidden" type="button" data-intern-map-enlarge>{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.enlarge')}</button>
+        </form>
+
+        <p class="mt-4 text-caption text-secondary data-error:text-error" role="status" data-intern-map-status></p>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(18rem,1fr)_3fr] lg:in-[dialog]:min-h-0 lg:in-[dialog]:flex-1 lg:in-[dialog]:grid-rows-[minmax(0,1fr)]">
+            <ol class="max-h-[70vh] overflow-y-auto lg:in-[dialog]:max-h-none" data-intern-map-list></ol>
+            <gmp-map class="block h-[70vh] min-h-100 lg:in-[dialog]:h-full lg:in-[dialog]:min-h-0" center="47.42202,9.25489" zoom="10" map-id="{settings.googleMaps.mapId}"></gmp-map>
         </div>
-        <fieldset class="flex shrink-0 gap-2">
-            <legend class="sr-only">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.set')}</legend>
-            <f:for each="{0: 'customers', 1: 'dealers'}" as="set">
-                <label class="inline-flex h-10 cursor-pointer items-center rounded-full bg-sand px-5 text-body-s has-checked:bg-slate has-checked:text-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal">
-                    <input class="sr-only" type="radio" name="set" value="{set}" {f:if(condition: '{set} == \'customers\'', then: 'checked')}>
-                    {f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.{set}')}
-                </label>
-            </f:for>
-        </fieldset>
-        <button class="btn btn-yellow shrink-0 [--btn-height:--spacing(10)]" type="submit">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}</button>
-    </form>
-
-    <p class="mt-4 text-caption text-secondary data-error:text-error" role="status" data-intern-map-status></p>
-
-    <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(18rem,1fr)_3fr]">
-        <ol class="max-h-[70vh] overflow-y-auto" data-intern-map-list></ol>
-        <gmp-map class="block h-[70vh] min-h-100" center="47.42202,9.25489" zoom="10" map-id="{settings.googleMaps.mapId}"></gmp-map>
     </div>
+
+    <dialog class="dialog-rise m-0 size-full max-h-none max-w-none flex-col bg-white open:flex lg:m-auto lg:h-[calc(100%-7.5rem)] lg:w-[calc(100%-10rem)] lg:rounded-lg" aria-labelledby="intern-map-title-{data.uid}" data-intern-map-dialog>
+        <div class="flex items-center justify-between gap-4 border-b border-line py-5 pr-4 pl-6 lg:pr-6 lg:pl-8">
+            <f:render partial="Eyebrow" arguments="{label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.title\')}', tag: 'h2', id: 'intern-map-title-{data.uid}'}" />
+            <form method="dialog">
+                <button class="grid size-11 place-items-center rounded-full transition-colors hover:bg-yellow-light focus-visible:bg-yellow-light" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.close')}">
+                    <f:render partial="Icon/Close" />
+                </button>
+            </form>
+        </div>
+        <div class="min-h-0 flex-1 overflow-y-auto p-6 lg:p-8" data-intern-map-dialog-stage></div>
+    </dialog>
 
     <f:comment>Cloned by intern-map.js per place. contact and html are built and escaped by PlaceDescription.</f:comment>
     <template data-intern-map-item>

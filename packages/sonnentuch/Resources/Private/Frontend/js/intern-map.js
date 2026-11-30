@@ -40,8 +40,9 @@ export function initInternMap() {
   setOptions({ key: apiKey, v: 'weekly', language: 'de', region: 'CH' });
   const libraries = Promise.all([importLibrary('maps'), importLibrary('marker'), importLibrary('core')]).then(
     (loaded) => {
-      // The map is the working tool of the page: the mouse wheel zooms without Ctrl/Cmd.
-      mapElement.innerMap.setOptions({ gestureHandling: 'greedy' });
+      // The map is the working tool of the page: the mouse wheel zooms without Ctrl/Cmd. «Grosse Karte» replaces
+      // Google's fullscreen, which would show the map without search and list.
+      mapElement.innerMap.setOptions({ gestureHandling: 'greedy', fullscreenControl: false });
       return loaded;
     },
   );
@@ -167,6 +168,16 @@ export function initInternMap() {
       if ((map.getZoom() ?? 0) > MAX_ZOOM_AFTER_FIT) map.setZoom(MAX_ZOOM_AFTER_FIT);
     });
   };
+
+  // «Grosse Karte»: the working area (search, list, map) moves into the dialog and back, so search, markers, zoom and
+  // an open info window stay. Moved directly: taken out of the document first, gmp-map drops its markers.
+  const dialog = root.querySelector('[data-intern-map-dialog]');
+  const body = root.querySelector('[data-intern-map-body]');
+  root.querySelector('[data-intern-map-enlarge]').addEventListener('click', () => {
+    dialog.querySelector('[data-intern-map-dialog-stage]').append(body);
+    dialog.showModal();
+  });
+  dialog.addEventListener('close', () => dialog.before(body));
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();

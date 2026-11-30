@@ -234,6 +234,18 @@
         <source>Show details</source>
         <target>Details anzeigen</target>
       </trans-unit>
+      <trans-unit id="internMap.enlarge">
+        <source>Large map</source>
+        <target>Grosse Karte</target>
+      </trans-unit>
+      <trans-unit id="internMap.title">
+        <source>Customer map</source>
+        <target>Kundenkarte</target>
+      </trans-unit>
+      <trans-unit id="internMap.close">
+        <source>Close map</source>
+        <target>Karte schliessen</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

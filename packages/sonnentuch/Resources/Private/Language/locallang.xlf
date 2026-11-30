@@ -176,6 +176,15 @@
       <trans-unit id="internMap.details">
         <source>Show details</source>
       </trans-unit>
+      <trans-unit id="internMap.enlarge">
+        <source>Large map</source>
+      </trans-unit>
+      <trans-unit id="internMap.title">
+        <source>Customer map</source>
+      </trans-unit>
+      <trans-unit id="internMap.close">
+        <source>Close map</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
