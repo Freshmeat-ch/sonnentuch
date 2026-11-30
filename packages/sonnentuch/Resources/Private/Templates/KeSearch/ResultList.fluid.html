@@ -4,37 +4,35 @@
 <f:section name="content">
     <section class="pt-8 pb-section lg:pt-10">
         <div class="container-page">
-            <div class="max-w-3xl">
-                <f:if condition="{wordsTooShort}">
-                    <p class="text-secondary" role="alert">{f:translate(key: 'LLL:EXT:ke_search/Resources/Private/Language/locallang_searchbox.xlf:searchword_length_error', arguments: {0: extConf.searchWordLength})}</p>
-                </f:if>
+            <f:if condition="{wordsTooShort}">
+                <p class="text-secondary" role="alert">{f:translate(key: 'LLL:EXT:ke_search/Resources/Private/Language/locallang_searchbox.xlf:searchword_length_error', arguments: {0: extConf.searchWordLength})}</p>
+            </f:if>
 
-                <f:if condition="{numberofresults}">
-                    <f:then>
-                        <p class="text-secondary" role="status">
-                            {numberofresults} <f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.results"/>
-                        </p>
-                        <ol class="mt-6 border-t border-line">
-                            <f:for each="{resultrows}" as="resultrow">
-                                <f:render partial="ResultRow" arguments="{resultrow: resultrow}"/>
-                            </f:for>
-                        </ol>
-                        <f:if condition="{conf.pagebrowserAtBottom}">
-                            <f:render partial="PageBrowser" arguments="{conf: conf, numberofresults: numberofresults, pagination: pagination}"/>
-                        </f:if>
-                    </f:then>
-                    <f:else if="!{isEmptySearch} && !{wordsTooShort}">
-                        <div role="status">
-                            <p class="text-h4"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.noResults"/></p>
-                            <p class="mt-2 text-secondary"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.noResultsHint"/></p>
-                        </div>
-                    </f:else>
-                </f:if>
+            <f:if condition="{numberofresults}">
+                <f:then>
+                    <p class="text-secondary" role="status">
+                        {numberofresults} <f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.results"/>
+                    </p>
+                    <ol class="mt-6 border-t border-line">
+                        <f:for each="{resultrows}" as="resultrow">
+                            <f:render partial="ResultRow" arguments="{resultrow: resultrow}"/>
+                        </f:for>
+                    </ol>
+                    <f:if condition="{conf.pagebrowserAtBottom}">
+                        <f:render partial="PageBrowser" arguments="{conf: conf, numberofresults: numberofresults, pagination: pagination}"/>
+                    </f:if>
+                </f:then>
+                <f:else if="!{isEmptySearch} && !{wordsTooShort}">
+                    <div role="status">
+                        <p class="text-h4"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.noResults"/></p>
+                        <p class="mt-2 text-secondary"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.noResultsHint"/></p>
+                    </div>
+                </f:else>
+            </f:if>
 
-                <f:for each="{errors}" as="error">
-                    <p class="mt-6 bg-yellow-light px-5 py-4" role="alert">{error}</p>
-                </f:for>
-            </div>
+            <f:for each="{errors}" as="error">
+                <p class="mt-6 bg-yellow-light px-5 py-4" role="alert">{error}</p>
+            </f:for>
         </div>
     </section>
 </f:section>

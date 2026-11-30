@@ -1,12 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>One hit: title and teaser as one link. ke_search escapes url and teaser itself; the teaser marks the search
-    words with span.hit (highlightSword).</f:comment>
+    words with span.hit (highlightSword). The list runs the full width, the teaser keeps a readable line length.</f:comment>
 <li class="border-b border-line">
     <a class="group flex items-start gap-6 py-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal" href="{resultrow.url -> f:format.raw()}">
         <span class="min-w-0 flex-1">
             <span class="block text-h4 underline-offset-4 group-hover:underline">{resultrow.title_text}</span>
             <f:if condition="{resultrow.teaser}">
-                <span class="mt-2 block text-secondary [&_.hit]:bg-yellow-light">{resultrow.teaser -> f:format.raw()}</span>
+                <span class="mt-2 block max-w-3xl text-secondary [&_.hit]:bg-yellow-light">{resultrow.teaser -> f:format.raw()}</span>
             </f:if>
         </span>
         <span class="mt-2 transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
