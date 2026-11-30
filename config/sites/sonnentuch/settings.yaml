@@ -7,6 +7,7 @@ sonnentuch:
     fabricGenerator: 46
     search: 66
     news: 64
+    dealerRequests: 94
 download:
   loginPage: 65
 felogin:

@@ -46,7 +46,7 @@ final class LegacyImportBackendUsersCommand extends Command
     /** Plus the inline tables of the Content Blocks (variabel_*), which TCA adds as the blocks change. */
     private const TABLES = [
         'pages', 'tt_content', 'sys_file', 'sys_file_metadata', 'sys_file_reference', 'sys_category',
-        'fe_users', 'fe_groups', 'tx_sonnentuch_color', 'sys_redirect',
+        'fe_users', 'fe_groups', 'tx_sonnentuch_color', 'tx_sonnentuch_dealerrequest', 'sys_redirect',
     ];
 
     /** Configuration that belongs to the integrator, not to the editors. */

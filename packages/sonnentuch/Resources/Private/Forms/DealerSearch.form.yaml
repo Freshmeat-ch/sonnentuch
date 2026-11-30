@@ -18,6 +18,19 @@ renderingOptions:
     2: Kontaktdaten
     3: Gesendet
 finishers:
+  # First, so a request is kept even if a mail fails. The folder (pid) is set from the site setting
+  # sonnentuch.pages.dealerRequests in Configuration/TypoScript/Extensions/Form.typoscript.
+  -
+    identifier: SaveToDatabase
+    options:
+      table: tx_sonnentuch_dealerrequest
+      elements:
+        firstName: { mapOnDatabaseColumn: variabel_dealerrequest_first_name }
+        lastName: { mapOnDatabaseColumn: variabel_dealerrequest_last_name }
+        email: { mapOnDatabaseColumn: variabel_dealerrequest_email }
+        postcode: { mapOnDatabaseColumn: variabel_dealerrequest_postcode }
+        products: { mapOnDatabaseColumn: variabel_dealerrequest_products }
+        remark: { mapOnDatabaseColumn: variabel_dealerrequest_remark }
   -
     identifier: EmailToReceiver
     options:

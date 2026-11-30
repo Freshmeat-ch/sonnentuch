@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/dealer-request">
+    <body>
+      <trans-unit id="title">
+        <source>Dealer request</source>
+        <target>Fachhändleranfrage</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Request from the dealer search form</source>
+        <target>Anfrage aus dem Formular Fachhändlersuche</target>
+      </trans-unit>
+      <trans-unit id="first_name.label">
+        <source>First name</source>
+        <target>Vorname</target>
+      </trans-unit>
+      <trans-unit id="last_name.label">
+        <source>Last name</source>
+        <target>Nachname</target>
+      </trans-unit>
+      <trans-unit id="email.label">
+        <source>Email</source>
+        <target>E-Mail</target>
+      </trans-unit>
+      <trans-unit id="postcode.label">
+        <source>Postcode</source>
+        <target>PLZ / Ort</target>
+      </trans-unit>
+      <trans-unit id="products.label">
+        <source>Products</source>
+        <target>Produkte</target>
+      </trans-unit>
+      <trans-unit id="remark.label">
+        <source>Remark</source>
+        <target>Bemerkung</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

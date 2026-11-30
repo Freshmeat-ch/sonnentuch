@@ -51,6 +51,12 @@ settings:
     category: sonnentuch.pages
     type: int
     default: 0
+  sonnentuch.pages.dealerRequests:
+    label: 'Ordner Fachhändleranfragen'
+    description: 'Hier speichert das Formular Fachhändlersuche jede Anfrage als Datensatz.'
+    category: sonnentuch.pages
+    type: int
+    default: 0
   sonnentuch.typekitId:
     label: 'Adobe Fonts Kit'
     category: sonnentuch

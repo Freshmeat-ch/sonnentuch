@@ -1,0 +1,30 @@
+# Requests of the dealer search form, saved by its SaveToDatabase finisher (DealerSearch.form.yaml) into the folder of
+# the site setting sonnentuch.pages.dealerRequests. Not language aware: a request is a single record.
+name: variabel/dealer-request
+table: tx_sonnentuch_dealerrequest
+labelField:
+  - last_name
+  - first_name
+sortField:
+  - identifier: crdate
+    order: desc
+languageAware: false
+restriction:
+  disabled: false
+  startTime: false
+  endTime: false
+  userGroup: false
+fields:
+  - identifier: first_name
+    type: Text
+  - identifier: last_name
+    type: Text
+  - identifier: email
+    type: Email
+  # As entered: «9200», or «9200 Gossau SG» once the dealer count has filled it in.
+  - identifier: postcode
+    type: Text
+  - identifier: products
+    type: Text
+  - identifier: remark
+    type: Textarea

@@ -1,0 +1,2 @@
+# Folder of the dealer requests: the form definition cannot read site settings, TypoScript can.
+plugin.tx_form.settings.formDefinitionOverrides.dealerSearch.finishers.0.options.databaseColumnMappings.pid.value = {$sonnentuch.pages.dealerRequests}
