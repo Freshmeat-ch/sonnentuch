@@ -233,10 +233,10 @@ final class CreatePageTreeCommand extends Command
         $this->process([
             'tt_content' => [
                 'NEWresultlist' => [
-                    'pid' => $searchPageId,
+                    // Negative pid: below the search box; DataHandler ignores a given sorting.
+                    'pid' => -$ids['NEWsearchbox'],
                     'CType' => 'ke_search_pi2',
                     'pi_flexform' => ['data' => ['MAIN' => ['lDEF' => ['loadFlexformsFromOtherCE' => ['vDEF' => $ids['NEWsearchbox']]]]]],
-                    'sorting' => 512,
                 ],
             ],
         ]);
