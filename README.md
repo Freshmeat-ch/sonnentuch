@@ -160,6 +160,23 @@ den Site-Settings `sonnentuch.contact.*`.
 - Seite, Ordner und Gruppe legt der Upgrade-Wizard `sonnentuchInternArea` mit den uids der Site-Settings
   `sonnentuch.pages.intern`, `sonnentuch.pages.internUsers` und `sonnentuch.internGroup` an.
 
+#### Kundenkarte
+
+- Ersetzt die Kundenkarte der alten Website (`/intern/` und `/_standorte/`). Element «Kundenkarte» auf der Seite
+  `/intern`: Suche nach PLZ oder Ort im Umkreis, Kunden oder Fachhändler, Liste und Google-Karte mit den Pins der
+  Kundenkategorien (Icons `Resources/Public/Icons/InternMap/st0–st7.png`).
+- Daten: `fileadmin/standorte/kunden.xml` und `fachhaendler.xml` (KML aus NAV), Orte aus `geoip_plz.json`, gelesen
+  von `DealerLocator`. Ersetzen über die Dateiliste, Dateinamen beibehalten.
+- Die Karte holt die Treffer von `/api/intern-map` (`InternMap\InternMapRoute`). Die Route antwortet nur Benutzern der
+  Gruppe `sonnentuch.internGroup`, sonst 403; die Daten stehen nie im HTML der Seite.
+- Google Maps JavaScript API über `@googlemaps/js-api-loader` (v2) in `js/intern-map.js`, Karte als `<gmp-map>` mit
+  Advanced Markers. Das Flyout zeichnet Google im Shadow DOM: Tailwind wirkt dort nicht, es wird im Template mit den
+  Theme-Variablen gestylt.
+- Site-Settings `sonnentuch.googleMaps.apiKey` und `sonnentuch.googleMaps.mapId` (Werte der alten Karte). Advanced
+  Markers brauchen die Map ID. In der Google Cloud Console den Schlüssel auf die Maps JavaScript API und die HTTP-Referrer
+  `www.sonnentuch.ch/*`, `sonnentuch.pixelarium.ch/*` und `sonnentuch.ddev.site/*` beschränken. Ein abgelehnter Schlüssel
+  erscheint als Meldung über der Karte und in der Browser-Konsole.
+
 ## Code-Qualität
 
 ```bash
@@ -284,4 +301,7 @@ Aus `DOWNLOADCENTER-PLAN.md` (4.2, 4.3, 4.5) zusammengetragen:
 - [ ] `curl -I https://www.sonnentuch.ch/fileadmin/standorte/fachhaendler.xml` → 403.
 - [ ] `fileadmin/standorte/kunden.xml` von der alten Website (`_standorte/data/kunden.xml`) kopiert,
   `curl -I https://www.sonnentuch.ch/fileadmin/standorte/kunden.xml` → 403.
+- [ ] Google Maps: Referrer des Schlüssels `sonnentuch.googleMaps.apiKey` lassen `www.sonnentuch.ch/*` zu. Auf `/intern`
+  zeigt die Kundenkarte als interner Benutzer Pins und Liste, die Browser-Konsole meldet keinen Google-Fehler.
+- [ ] Element «Kundenkarte» auf `/intern` angelegt, Zugriff «Intern».
 - [ ] Die Scheduler-Tasks sind im Scheduler-Modul ohne Fehler gelaufen.
