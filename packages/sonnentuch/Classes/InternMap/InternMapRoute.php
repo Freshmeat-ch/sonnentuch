@@ -60,6 +60,7 @@ final readonly class InternMapRoute implements MiddlewareInterface
                 'distance' => $placemark['distance'],
                 'html' => $description['html'],
                 'contact' => $description['contact'],
+                'category' => $description['category'],
                 'route' => $placemark['address'] === ''
                     ? ''
                     : 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($placemark['address']),

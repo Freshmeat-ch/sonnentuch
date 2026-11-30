@@ -6,11 +6,15 @@
 <section class="container-page py-section" data-intern-map
          data-url="/api/intern-map"
          data-api-key="{settings.googleMaps.apiKey}"
-         data-icon-base="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Icons/InternMap/', useCacheBusting: false)}">
+         data-icon-base="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Icons/InternMap/', useCacheBusting: false)}"
+         data-text-found="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.found')}"
+         data-text-not-found="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.notFound')}"
+         data-text-load-error="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.loadError')}"
+         data-text-map-error="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.mapError')}">
     <f:render partial="ContentHeader" arguments="{data: data, class: 'mb-8 lg:mb-12'}" />
 
     <form class="flex flex-wrap items-end gap-4 sm:flex-nowrap" data-intern-map-form>
-        <div class="w-full sm:w-auto sm:max-w-80 sm:flex-1">
+        <div class="w-full sm:w-auto sm:flex-1">
             <label class="form-label" for="intern-map-q-{data.uid}">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.query')}</label>
             <input class="form-input" type="text" name="q" id="intern-map-q-{data.uid}" value="9200" required autocomplete="off">
         </div>
@@ -37,11 +41,47 @@
         <button class="btn btn-yellow shrink-0 [--btn-height:--spacing(10)]" type="submit">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}</button>
     </form>
 
-    <p class="mt-4 text-caption text-secondary" role="status" data-intern-map-status></p>
+    <p class="mt-4 text-caption text-secondary data-error:text-error" role="status" data-intern-map-status></p>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(18rem,1fr)_3fr]">
         <ol class="max-h-[70vh] overflow-y-auto" data-intern-map-list></ol>
         <gmp-map class="block h-[70vh] min-h-100" center="47.42202,9.25489" zoom="10" map-id="{settings.googleMaps.mapId}"></gmp-map>
     </div>
+
+    <f:comment>Cloned by intern-map.js per place. contact and html are built and escaped by PlaceDescription.</f:comment>
+    <template data-intern-map-item>
+        <li class="relative border-b border-sand py-4 pr-8 text-caption first:pt-0">
+            <button class="text-left font-bold hover:underline" type="button" data-name></button>
+            <span class="text-secondary" data-distance></span>
+            <div class="mt-1 [&_a]:underline" data-contact></div>
+            <p class="flex items-center gap-2" data-category>
+                <span class="size-2.5 shrink-0 rounded-full ring-1 ring-line" data-category-dot></span>
+                <span data-category-text></span>
+            </p>
+            <button class="absolute right-0 bottom-4 rounded-full p-1 hover:bg-sand focus-visible:outline-2 focus-visible:outline-charcoal" type="button"
+                    aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.details')}"
+                    title="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.details')}" data-info>
+                <f:render partial="Icon/Info"/>
+            </button>
+        </li>
+    </template>
+    <f:comment>
+        Google draws the info window inside the shadow DOM of gmp-map: Tailwind classes don't reach it, but the theme
+        variables do. The style element goes into the shadow DOM along with the content and also styles the title.
+    </f:comment>
+    <template data-intern-map-info>
+        <div class="intern-map-info">
+            <style>
+                .intern-map-info, .intern-map-info-title { font-family: var(--font-sans); color: var(--color-primary); }
+                .intern-map-info { max-width: 20rem; font-size: var(--text-caption); line-height: var(--text-caption--line-height); }
+                .intern-map-info-title { font-size: var(--text-body-s); font-weight: 700; }
+                .intern-map-info a { color: inherit; text-decoration: underline; }
+                .intern-map-info hr { margin: 0.5rem 0; border: 0; border-top: 1px solid var(--color-line); }
+                .intern-map-info p { margin: 0.75rem 0 0; }
+            </style>
+            <div data-html></div>
+            <p><a target="_blank" rel="noopener noreferrer" data-route>{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.route')}</a></p>
+        </div>
+    </template>
 </section>
 </html>

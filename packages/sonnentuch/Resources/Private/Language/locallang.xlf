@@ -158,6 +158,24 @@
       <trans-unit id="internMap.search">
         <source>Search</source>
       </trans-unit>
+      <trans-unit id="internMap.found">
+        <source>{count} hits within {radius} km of {place}</source>
+      </trans-unit>
+      <trans-unit id="internMap.notFound">
+        <source>«{query}» was not found.</source>
+      </trans-unit>
+      <trans-unit id="internMap.loadError">
+        <source>The data could not be loaded.</source>
+      </trans-unit>
+      <trans-unit id="internMap.mapError">
+        <source>The map could not be loaded.</source>
+      </trans-unit>
+      <trans-unit id="internMap.route">
+        <source>Get directions</source>
+      </trans-unit>
+      <trans-unit id="internMap.details">
+        <source>Show details</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

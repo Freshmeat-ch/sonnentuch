@@ -10,12 +10,18 @@ namespace Variabel\Sonnentuch\InternMap;
  */
 final class PlaceDescription
 {
-    /** @return array{html: string, contact: string} the full description and its first block, the contact */
+    /**
+     * @return array{html: string, contact: string, category: string} the full description; its first block, the contact,
+     *     without the category line; the category line as plain text
+     */
     public static function format(string $raw): array
     {
         $blocks = [];
+        $contact = '';
+        $category = '';
         foreach (preg_split('~<hr\s*/?>~i', $raw) ?: [] as $block) {
             $lines = [];
+            $contactLines = [];
             foreach (preg_split('~<br\s*/?>~i', $block) ?: [] as $line) {
                 $isBold = preg_match('~^\s*<b>.*</b>\s*$~is', $line) === 1;
                 $text = html_entity_decode(strip_tags($line), ENT_QUOTES | ENT_HTML5, 'UTF-8');
@@ -23,13 +29,23 @@ final class PlaceDescription
                 if ($text === '') {
                     continue;
                 }
-                $lines[] = $isBold ? '<b>' . self::linkify($text) . '</b>' : self::linkify($text);
+                $html = $isBold ? '<b>' . self::linkify($text) . '</b>' : self::linkify($text);
+                $lines[] = $html;
+                // «200631 / DM / Rot»: customer number, field staff and the category, which is also the pin colour.
+                if ($blocks === [] && $category === '' && preg_match('~^\d+\s*/[^/]*/~', $text) === 1) {
+                    $category = $text;
+                } else {
+                    $contactLines[] = $html;
+                }
             }
             if ($lines !== []) {
+                if ($blocks === []) {
+                    $contact = implode('<br>', $contactLines);
+                }
                 $blocks[] = implode('<br>', $lines);
             }
         }
-        return ['html' => implode('<hr>', $blocks), 'contact' => $blocks[0] ?? ''];
+        return ['html' => implode('<hr>', $blocks), 'contact' => $contact, 'category' => $category];
     }
 
     private static function linkify(string $text): string
@@ -37,9 +53,11 @@ final class PlaceDescription
         if (filter_var($text, FILTER_VALIDATE_EMAIL) !== false) {
             return '<a href="mailto:' . self::escape($text) . '">' . self::escape($text) . '</a>';
         }
-        if (preg_match('~^(?:https?://)?www\.[^\s<>"]+$~i', $text) === 1) {
+        if (preg_match('~^(?:https?://|www\.)[^\s<>"]+$~i', $text) === 1) {
             $url = preg_match('~^https?://~i', $text) === 1 ? $text : 'https://' . $text;
-            return '<a href="' . self::escape($url) . '" target="_blank" rel="noopener noreferrer">' . self::escape($text) . '</a>';
+            // Shown as «example.ch»: NAV holds «www.example.ch» as well as «https://example.ch/».
+            $label = rtrim((string)preg_replace('~^(?:https?://)?(?:www\.)?~i', '', $text), '/');
+            return '<a href="' . self::escape($url) . '" target="_blank" rel="noopener noreferrer">' . self::escape($label) . '</a>';
         }
         if (preg_match('~^(Tel\.?|Telefon|Mobile?|Fax)\s*(\+?[\d\s/.()-]{6,})$~i', $text, $match) === 1) {
             $number = (string)preg_replace('/[^\d+]/', '', $match[2]);

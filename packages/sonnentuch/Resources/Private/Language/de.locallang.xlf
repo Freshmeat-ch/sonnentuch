@@ -210,6 +210,30 @@
         <source>Search</source>
         <target>Suchen</target>
       </trans-unit>
+      <trans-unit id="internMap.found">
+        <source>{count} hits within {radius} km of {place}</source>
+        <target>{count} Treffer im Umkreis von {radius} km um {place}</target>
+      </trans-unit>
+      <trans-unit id="internMap.notFound">
+        <source>«{query}» was not found.</source>
+        <target>«{query}» wurde nicht gefunden.</target>
+      </trans-unit>
+      <trans-unit id="internMap.loadError">
+        <source>The data could not be loaded.</source>
+        <target>Die Daten konnten nicht geladen werden.</target>
+      </trans-unit>
+      <trans-unit id="internMap.mapError">
+        <source>The map could not be loaded.</source>
+        <target>Die Karte konnte nicht geladen werden.</target>
+      </trans-unit>
+      <trans-unit id="internMap.route">
+        <source>Get directions</source>
+        <target>Route berechnen</target>
+      </trans-unit>
+      <trans-unit id="internMap.details">
+        <source>Show details</source>
+        <target>Details anzeigen</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
