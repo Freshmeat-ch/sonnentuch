@@ -1,15 +1,23 @@
 @layer components {
-    /* Figma: 34px high, 24px side padding, 3px top padding to optically centre the caps.
-       With Vectora in the browser 3px puts the caps 0.8px low; 2px leaves 0.3px (measured). */
+    /* Figma: 34px high (--btn-height), 24px side padding, caps centred.
+       Firefox sets Vectora about 1px lower in its line box than Chrome, so a centred line box is never centred in both.
+       Instead the text sits on the baseline of the ::after spacer, half a cap height below the middle: within 0.3px
+       in both (measured). text-box would do the same, but Chrome does not apply it inside <button>. */
     .btn {
-        @apply inline-flex h-8.5 items-center justify-center rounded-full px-6 pt-0.5 text-label leading-none whitespace-nowrap uppercase;
+        --btn-height: --spacing(8.5);
+        @apply inline-flex h-(--btn-height) items-baseline justify-center rounded-full px-6 text-label leading-none whitespace-nowrap uppercase;
         @apply transition-[padding] duration-200 ease-out motion-reduce:transition-none;
         @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal;
 
+        &::after {
+            @apply h-[calc((var(--btn-height)+1cap)/2)];
+            content: "";
+        }
+
         /* Hover dot (Figma «Hover-Punkt», 12px, 10px to the text). The negative margin parks it in the left padding,
-           so the default layout is untouched; lifted like .dot to sit on the caps centre. */
+           so the default layout is untouched; the middle of the button is the middle of the caps. */
         &::before {
-            @apply -ml-5.5 mr-2.5 size-3 shrink-0 -translate-y-[0.6px] scale-0 rounded-full bg-yellow;
+            @apply -ml-5.5 mr-2.5 size-3 shrink-0 self-center scale-0 rounded-full bg-yellow;
             @apply transition-[scale] duration-200 ease-out motion-reduce:transition-none;
             content: "";
         }
