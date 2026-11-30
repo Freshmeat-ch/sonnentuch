@@ -22,7 +22,13 @@ felogin:
   pid: '93'
   showForgotPassword: true
   showPermaLogin: true
-  showLogoutFormAfterLogin: true
+  # Back to the login page after login and logout: a clean URL, F5 does not send the form again. felogin redirects
+  # after login only with showLogoutFormAfterLogin off; the reloaded page shows the logout form anyway.
+  # The internal area overrides the page in TypoScript/Extensions/Felogin.typoscript.
+  showLogoutFormAfterLogin: false
+  redirectMode: 'login,logout'
+  redirectPageLogin: 65
+  redirectPageLogout: 65
   view:
     templateRootPath: 'EXT:sonnentuch/Resources/Private/Templates/Felogin/'
     partialRootPath: 'EXT:sonnentuch/Resources/Private/Templates/Felogin/Partials/'

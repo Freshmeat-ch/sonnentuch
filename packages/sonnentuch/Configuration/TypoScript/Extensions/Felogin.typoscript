@@ -35,6 +35,8 @@ lib.loginAreaBar {
     area = internArea
     # Customer data: no «stay logged in» here, the dealer area keeps it.
     showPermaLogin = 0
+    redirectPageLogin = {$sonnentuch.pages.intern}
+    redirectPageLogout = {$sonnentuch.pages.intern}
   }
 
   lib.loginAreaBar.10.variables.area.value = internArea
