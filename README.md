@@ -94,19 +94,20 @@ Seite. Im Overlay steckt der bestehende Stoffgenerator unverändert als iframe
 
 - Seite «Suche» enthält Suchbox (`ke_search_pi1`) und Resultatliste
   (`ke_search_pi2`).
-- Index und Indexer-Konfiguration «Seiten» liegen im Ordner «Suchindex».
+- Der Index liegt im Ordner «Suchindex». Die Indexer-Konfiguration «Seiten»
+  ist kein Datensatz, sondern versioniert im Sitepackage
+  (`Configuration/KeSearch/IndexerConfigurations/pages.yaml`): normale Seiten,
+  News- und Produktseiten mit den Content Blocks dieser Site.
 - Suchdialog im Header und Suchfeld der mobilen Navigation senden
   `tx_kesearch_pi1[sword]` an die Seite «Suche».
 - Index aufbauen: `ddev exec vendor/bin/typo3 ke_search:indexing`. Seiten ohne
-  Inhaltselemente werden nicht indexiert – der Index ist leer, bis es Inhalte
-  gibt.
+  Inhaltselemente werden nicht indexiert.
 - Ohne `fluid_styled_content` fehlt `lib.contentElement`, über das ke_search
-  seine Plugins rendert. Es ist im Sitepackage definiert (`setup.typoscript`,
-  Template `Templates/ContentElements/Generic.fluid.html`), wie im
-  Content-Blocks-Guide «Installation without Fluid Styled Content» beschrieben.
-- Noch offen: Content-Block-CTypes in der Indexer-Konfiguration (Feld «Content
-  element types») ergänzen, sobald es sie gibt; Templates und Styling der Suche
-  (heute ke_search-Standard).
+  seine Plugins rendert. Es ist im Sitepackage definiert
+  (`TypoScript/Extensions/KeSearch.typoscript`, Template
+  `Templates/ContentElements/Generic.fluid.html`), wie im Content-Blocks-Guide
+  «Installation without Fluid Styled Content» beschrieben.
+- Noch offen: Templates und Styling der Suche (heute ke_search-Standard).
 
 ## Code-Qualität
 
