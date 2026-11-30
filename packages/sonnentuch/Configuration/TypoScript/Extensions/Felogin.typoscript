@@ -13,15 +13,17 @@ plugin.tx_felogin_login {
 
 # Bar above the breadcrumb of the login pages (Pages/Default). Uncached, as it greets the logged-in user by name.
 lib.loginAreaBar = COA_INT
-lib.loginAreaBar.10 = FLUIDTEMPLATE
-lib.loginAreaBar.10 {
-  file = EXT:sonnentuch/Resources/Private/Templates/Partials/LoginAreaBar.fluid.html
-  partialRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/Partials/
-  variables {
-    area = TEXT
-    area.value = dealerArea
-    userName = TEXT
-    userName.data = TSFE:fe_user|user|name
+lib.loginAreaBar {
+  10 = FLUIDTEMPLATE
+  10 {
+    file = EXT:sonnentuch/Resources/Private/Templates/Partials/LoginAreaBar.fluid.html
+    partialRootPaths.0 = EXT:sonnentuch/Resources/Private/Templates/Partials/
+    variables {
+      area = TEXT
+      area.value = dealerArea
+      userName = TEXT
+      userName.data = TSFE:fe_user|user|name
+    }
   }
 }
 
