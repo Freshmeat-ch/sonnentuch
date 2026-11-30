@@ -1,0 +1,12 @@
+#!/bin/sh
+# Staging: Symfony passes the real recipients after "--"; drop them and deliver to the test address only.
+from=
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -f) from="$2"; shift 2 ;;
+        -f*) from="${1#-f}"; shift ;;
+        --) break ;;
+        *) shift ;;
+    esac
+done
+exec /usr/sbin/sendmail -i ${from:+-f "$from"} cornel.widmer@pixelarium.ch

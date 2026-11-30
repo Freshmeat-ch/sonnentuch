@@ -35,3 +35,8 @@ $GLOBALS['TYPO3_CONF_VARS']['GFX']['processor_path_lzw'] = '/usr/local/bin/';
 
 // EXTENSIONS
 $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['vite_asset_collector']['useDevServer'] = false;
+
+// MAIL — staging never mails real recipients: copy sendmail-redirect.sh.example to
+// {{deploy_path}}/shared/bin/sendmail-redirect.sh (chmod 755) and set the test address there.
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['transport'] = 'sendmail';
+$GLOBALS['TYPO3_CONF_VARS']['MAIL']['transport_sendmail_command'] = 'CHANGME_deploy_path/shared/bin/sendmail-redirect.sh -t -i';
