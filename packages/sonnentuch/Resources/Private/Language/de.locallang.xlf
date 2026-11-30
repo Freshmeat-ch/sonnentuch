@@ -18,6 +18,10 @@
         <source>Breadcrumb</source>
         <target>Brotkrümelnavigation</target>
       </trans-unit>
+      <trans-unit id="nav.breadcrumbExpand">
+        <source>Show the whole path</source>
+        <target>Ganzen Pfad anzeigen</target>
+      </trans-unit>
       <trans-unit id="nav.footer">
         <source>Footer</source>
         <target>Footer</target>

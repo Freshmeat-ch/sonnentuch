@@ -1,0 +1,41 @@
+@layer components {
+    /* Here and not as utilities on the list: the collapse rules below must outweigh them, and a component never
+       outweighs a utility. */
+    .breadcrumb li {
+        @apply flex gap-3;
+    }
+
+    /* Empty alt text, so screen readers skip the slashes. */
+    .breadcrumb li:not(:first-child)::before {
+        content: "/" / "";
+    }
+
+    /* Collapsed breadcrumb below xl (Partials/Breadcrumb): the current page and the levels before the last two hide
+       until the arrow (breadcrumb.js) is pressed, below md also the second-to-last parent. The first visible level
+       drops its slash, it follows the arrow. */
+    .breadcrumb:not(:has([aria-expanded="true"])) {
+        @variant max-xl {
+            [data-collapse="all"] {
+                display: none;
+            }
+        }
+
+        @variant max-md {
+            [data-collapse="mobile"] {
+                display: none;
+            }
+
+            li:not([data-collapse])::before {
+                content: none;
+            }
+        }
+
+        @variant md {
+            @variant max-xl {
+                [data-collapse="mobile"]::before {
+                    content: none;
+                }
+            }
+        }
+    }
+}
