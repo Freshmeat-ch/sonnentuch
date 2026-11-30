@@ -6,7 +6,7 @@ Guten Tag {form.firstName} {form.lastName}
 Unser Innendienst prüft Ihre Angaben und meldet sich in der Regel innert 1–2 Arbeitstagen mit einer persönlichen Empfehlung für einen Fachhändler in Ihrer Region.
 
 Ihre Angaben
-Postleitzahl: {result.postcode} {result.place}
+Ort: {result.postcode} {result.place}
 Produkte: <f:if condition="{form.products}"><f:then>{form.products -> f:join(separator: ', ')}</f:then><f:else>-</f:else></f:if>
 Bemerkung:
 {form.remark -> f:or(alternative: '-')}

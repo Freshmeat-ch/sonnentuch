@@ -1,12 +1,12 @@
 <f:comment>Text part of DealerRequest.fluid.html. Plain text, so nothing is HTML-escaped (f:format.raw).</f:comment>{namespace st=Variabel\Sonnentuch\ViewHelpers}<f:layout name="SystemEmail" />
 <f:section name="Title">Anfrage Fachhändlersuche</f:section>
 <f:section name="Main"><f:format.raw><st:dealerSearch postcode="{form.postcode}" as="result">
-Postleitzahl: {result.postcode} {result.place}
-Fachhändler im Umkreis von {result.radius} km: {result.count}
 Vorname: {form.firstName}
 Nachname: {form.lastName}
+Ort: {result.postcode} {result.place}
 E-Mail: {form.email}
 Produkte: <f:if condition="{form.products}"><f:then>{form.products -> f:join(separator: ', ')}</f:then><f:else>-</f:else></f:if>
+
 Bemerkung:
 {form.remark -> f:or(alternative: '-')}
 </st:dealerSearch></f:format.raw></f:section>

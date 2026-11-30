@@ -10,11 +10,11 @@
         <p style="margin: 0 0 32px;">Unser Innendienst prüft Ihre Angaben und meldet sich in der Regel innert 1–2 Arbeitstagen mit einer persönlichen Empfehlung für einen Fachhändler in Ihrer Region.</p>
         <p style="margin: 0 0 8px; font-weight: bold;">Ihre Angaben</p>
         <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: 0 0 32px;">
-            <f:render partial="Row" arguments="{label: 'Postleitzahl', value: '{result.postcode} {result.place}', first: 1}" />
+            <f:render partial="Row" arguments="{label: 'Ort', value: '{result.postcode} {result.place}', first: 1}" />
             <f:render partial="Row" arguments="{label: 'Produkte', value: '{products -> f:or(alternative: \'-\')}'}" />
             <f:render partial="Row" arguments="{label: 'Bemerkung', html: '{form.remark -> f:format.htmlspecialchars() -> f:format.nl2br()}', value: '-'}" />
         </table>
-        <p style="margin: 0;">Freundliche Grüsse<br>Sonnentuch AG</p>
+        <p style="margin: 32px 0 0;">Freundliche Grüsse<br>Sonnentuch AG</p>
     </st:dealerSearch>
 </f:section>
 </html>
