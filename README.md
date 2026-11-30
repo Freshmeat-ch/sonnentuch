@@ -282,4 +282,6 @@ Aus `DOWNLOADCENTER-PLAN.md` (4.2, 4.3, 4.5) zusammengetragen:
 - [ ] Interner Bereich: Ein Benutzer aus «Interne Benutzer» kann sich auf `/intern` anmelden und danach die Downloads
   im Fachhändlerbereich sehen. Ein Fachhändler kann sich auf `/intern` nicht anmelden.
 - [ ] `curl -I https://www.sonnentuch.ch/fileadmin/standorte/fachhaendler.xml` → 403.
+- [ ] `fileadmin/standorte/kunden.xml` von der alten Website (`_standorte/data/kunden.xml`) kopiert,
+  `curl -I https://www.sonnentuch.ch/fileadmin/standorte/kunden.xml` → 403.
 - [ ] Die Scheduler-Tasks sind im Scheduler-Modul ohne Fehler gelaufen.
