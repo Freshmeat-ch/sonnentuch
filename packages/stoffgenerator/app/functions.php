@@ -27,10 +27,10 @@ if(isset($_SESSION["stoff"])){
 		$source = $_SESSION["stoff"];
 	}
 }
-if(isset($_SESSION["source"])){
-	if(isset($_GET["source"])){
-		if(strval($_GET["source"]) != ""){$source = $_GET["source"];}
-	}
+// Patch: nothing sets $_SESSION["source"], so rendermarkise.php rendered the previous fabric; the old site hid it
+// with a full image cache. Only fabric images are taken.
+if(isset($_GET["source"]) && preg_match('/^stoffe\/[A-Za-z0-9_]+\.png$/', strval($_GET["source"]))){
+	$source = $_GET["source"];
 }
 if(!isset($source) || $source == ""){
 	$source = "stoffe/G_5001.png";

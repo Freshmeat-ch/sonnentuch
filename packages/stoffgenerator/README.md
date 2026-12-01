@@ -26,6 +26,7 @@ unchanged import.
 | `rename.php` | Removed | Renamed fabric files for any visitor |
 | `classes/translate.php`, `small.img.php`, `.htaccess` | Paths relative to the code instead of `DOCUMENT_ROOT/_stoffgenerator` | Served at `/stoffgenerator/` now |
 | `index.php` | Link «Zum Menu …» points to `/inspiration/stoffkollektionen` | The old page `/produkte-und-informationen/stoffe-und-dessins/` is gone |
+| `functions.php` | `?source=` (a fabric image only) chooses the fabric to render | It was read only if `$_SESSION["source"]` was set, which nothing does, so `rendermarkise.php` rendered the previous fabric and a fabric without a cached image showed none. The old site hid this with its full image cache |
 
 `stoffe/G_5001.png`, the fabric of a new session, is missing (already on the old site); its cached image
 `temp/G_5001_final.png` is committed so the generator still starts with an awning. PHP 8.2+ logs deprecations for
