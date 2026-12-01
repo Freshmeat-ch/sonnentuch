@@ -38,6 +38,8 @@ final class LegacyImportContentCommand extends Command
     /** Pages whose placeholder elements (text, text with image, gallery) the old content replaces. */
     private const PLACEHOLDER_PAGES = [62];
     private const PLACEHOLDER_TYPES = ['variabel_text', 'variabel_textimage', 'variabel_gallery'];
+    /** New pages whose texts get all images of their gallery beside them instead of a gallery below. */
+    private const IMAGES_BESIDE_TEXT = [92];
     /** Old page => new page, for links in the texts. */
     private const LINKED_PAGES = [7 => 45];
 
@@ -127,6 +129,7 @@ final class LegacyImportContentCommand extends Command
                 $texts = $this->texts($connection, $oldPage);
                 $maps = $this->elements($connection, $oldPage, ['html']);
                 $gallery = $this->images($connection, $oldPage, 'dce_dceuid8');
+                $imagesBesideText = count($gallery) === 1 || ($gallery !== [] && in_array($newPage, self::IMAGES_BESIDE_TEXT, true));
                 // The addresses are separated by rules; each map belongs to the address before it.
                 $parts = $maps === [] ? $texts : (preg_split('#\s*<hr />\s*#', implode('', $texts)) ?: []);
                 $header = count($oldPages) > 1 ? $this->oldPageTitle($connection, $oldPage) : '';
@@ -137,6 +140,16 @@ final class LegacyImportContentCommand extends Command
                     if ($index === 0 && count($gallery) === 1) {
                         $record = [...$record, 'CType' => 'variabel_textimage', 'image' => $references($gallery, 'NEWimage' . $oldPage)];
                         $line = sprintf('Text mit Bild %s aus alter Seite %d', $gallery[0]['identifier'], $oldPage);
+                    } elseif ($index === 0 && $imagesBesideText) {
+                        // Narrow column with lightbox, as for several images beside a text on «Über uns».
+                        $record = [
+                            ...$record,
+                            'CType' => 'variabel_textimage',
+                            'image' => $references($gallery, 'NEWimage' . $oldPage),
+                            'variabel_textimage_lightbox' => 1,
+                            'variabel_textimage_image_width' => '33',
+                        ];
+                        $line = sprintf('Text mit %d Bildern aus alter Seite %d', count($gallery), $oldPage);
                     }
                     $add($id, $record, $line);
                     if (isset($maps[$index])) {
@@ -154,7 +167,7 @@ final class LegacyImportContentCommand extends Command
                         ], sprintf('Karte (Iframe) aus alter Seite %d', $oldPage));
                     }
                 }
-                if (count($gallery) > 1) {
+                if (!$imagesBesideText && count($gallery) > 1) {
                     $add('NEWgallery' . $oldPage, [
                         'CType' => 'variabel_gallery',
                         'image' => $references($gallery, 'NEWgalleryimage' . $oldPage),
