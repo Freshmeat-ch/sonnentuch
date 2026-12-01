@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/iframe">
+    <body>
+      <trans-unit id="title">
+        <source>Iframe</source>
+        <target>Iframe</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Embedded page such as a Google map</source>
+        <target>Eingebettete Seite wie eine Google-Karte</target>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="header.description">
+        <source>Not shown on the page; screen readers announce it as the title of the embedded page</source>
+        <target>Wird auf der Seite nicht angezeigt; Screenreader lesen ihn als Titel der eingebetteten Seite vor</target>
+      </trans-unit>
+      <trans-unit id="url.label">
+        <source>URL</source>
+        <target>URL</target>
+      </trans-unit>
+      <trans-unit id="url.description">
+        <source>For Google Maps: «Share» › «Embed a map», the address in src="…"</source>
+        <target>Bei Google Maps: «Teilen» › «Karte einbetten», die Adresse in src="…"</target>
+      </trans-unit>
+      <trans-unit id="height.label">
+        <source>Height in pixels</source>
+        <target>Höhe in Pixel</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

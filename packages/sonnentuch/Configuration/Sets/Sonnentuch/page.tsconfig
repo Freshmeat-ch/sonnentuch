@@ -10,8 +10,8 @@ TCEMAIN.permissions {
 
 TCEFORM {
   tt_content {
-    # Editors only get the Content Blocks and plugins of this site, and HTML for embeds such as maps.
-    CType.removeItems := addToList(header, text, textpic, image, textmedia, bullets, table, uploads, menu_abstract, menu_categorized_content, menu_categorized_pages, menu_pages, menu_subpages, menu_recently_updated, menu_related_pages, menu_section, menu_section_pages, menu_sitemap, menu_sitemap_pages, shortcut, div)
+    # Editors only get the Content Blocks and plugins of this site.
+    CType.removeItems := addToList(header, text, textpic, image, textmedia, bullets, table, uploads, html, menu_abstract, menu_categorized_content, menu_categorized_pages, menu_pages, menu_subpages, menu_recently_updated, menu_related_pages, menu_section, menu_section_pages, menu_sitemap, menu_sitemap_pages, shortcut, div)
 
     # The content elements render header_layout as heading level (Partials/ContentHeader).
     # Labels here, not in the Content Blocks: those replace the core items by position, not by value.

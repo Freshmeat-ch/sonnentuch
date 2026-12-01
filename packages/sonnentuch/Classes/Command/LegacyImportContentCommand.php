@@ -130,11 +130,18 @@ final class LegacyImportContentCommand extends Command
                     }
                     $add($id, $record, $line);
                     if (isset($maps[$index])) {
+                        $iframe = (string)$maps[$index]['bodytext'];
+                        if (!preg_match('#<iframe\b[^>]*\bsrc="([^"]+)"#i', $iframe, $src)) {
+                            $io->error(sprintf('Old map %d is no iframe: %s', $maps[$index]['uid'], $iframe));
+                            return Command::FAILURE;
+                        }
+                        preg_match('#\bheight="(\d+)"#i', $iframe, $height);
                         $add('NEWmap' . $maps[$index]['uid'], [
-                            'CType' => 'html',
+                            'CType' => 'variabel_iframe',
                             'header' => 'Karte ' . strip_tags(explode('<br', $bodytext)[0]),
-                            'bodytext' => (string)$maps[$index]['bodytext'],
-                        ], sprintf('Karte (HTML) aus alter Seite %d', $oldPage));
+                            'variabel_iframe_url' => html_entity_decode($src[1]),
+                            'variabel_iframe_height' => (int)($height[1] ?? 350),
+                        ], sprintf('Karte (Iframe) aus alter Seite %d', $oldPage));
                     }
                 }
                 if (count($gallery) > 1) {

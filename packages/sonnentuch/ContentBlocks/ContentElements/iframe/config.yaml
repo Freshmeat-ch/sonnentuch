@@ -1,0 +1,21 @@
+name: variabel/iframe
+typeName: variabel_iframe
+group: sonnentuch_text
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: header
+    useExistingField: true
+    required: true
+  - identifier: url
+    type: Link
+    allowedTypes:
+      - url
+    required: true
+  - identifier: height
+    type: Number
+    default: 350
+    required: true
+    range:
+      lower: 100
+      upper: 1200
