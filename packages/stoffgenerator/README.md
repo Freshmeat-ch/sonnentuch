@@ -12,7 +12,7 @@ unchanged import.
 - `public/.htaccess` redirects the old URL `/_stoffgenerator/…` (301, query string kept, e.g. `?oem=true`, `?language=fr`).
 - `app/temp/` is the image cache. It must be writable by the web server, is not committed (but for
   `G_5001_final.png`) and is rebuilt on demand, also after each deploy.
-- The content element «Stoffgenerator» embeds it as an iframe (947 × 620, scrolls sideways on small screens).
+- The sitepackage opens it in an overlay (partial `FabricGenerator`) from every link to the Stoffgenerator page.
 - Fabric data comes from `app/data/stoffe.xls`, fabric images from `app/stoffe/<name with _>.png`.
 
 ## Changes to the old code

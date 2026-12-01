@@ -1,11 +1,10 @@
 {
 	"name": "variabel/stoffgenerator",
 	"type": "typo3-cms-extension",
-	"description": "Stoffgenerator of the old website (frozen, served at /stoffgenerator/) and its content element",
+	"description": "Stoffgenerator of the old website (frozen, served at /stoffgenerator/)",
 	"license": "proprietary",
 	"require": {
-		"typo3/cms-core": "^14.3",
-		"friendsoftypo3/content-blocks": "^2.4"
+		"typo3/cms-core": "^14.3"
 	},
 	"authors": [
 		{

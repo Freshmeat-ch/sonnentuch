@@ -8469,10 +8469,9 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/stoffgenerator",
-                "reference": "f1c7562e8e8b1e112d85e793945d01ce15b3d916"
+                "reference": "f4da928f4031cda50c48e13aa9ebc3ebc57b5b68"
             },
             "require": {
-                "friendsoftypo3/content-blocks": "^2.4",
                 "typo3/cms-core": "^14.3"
             },
             "type": "typo3-cms-extension",
@@ -8495,7 +8494,7 @@
                     "role": "Developer"
                 }
             ],
-            "description": "Stoffgenerator of the old website (frozen, served at /stoffgenerator/) and its content element",
+            "description": "Stoffgenerator of the old website (frozen, served at /stoffgenerator/)",
             "transport-options": {
                 "relative": true
             }
