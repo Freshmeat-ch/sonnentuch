@@ -189,6 +189,8 @@ tt_content {
     21 < .20
     21 {
       special = directory
+      # The drives below Smart Home are hidden in menus, like the product pages.
+      includeNotInMenu = 1
       if {
         value = subpages
         negate = 0
