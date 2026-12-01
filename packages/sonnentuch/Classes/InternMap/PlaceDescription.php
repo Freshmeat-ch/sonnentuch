@@ -53,7 +53,10 @@ final class PlaceDescription
         if (filter_var($text, FILTER_VALIDATE_EMAIL) !== false) {
             return '<a href="mailto:' . self::escape($text) . '">' . self::escape($text) . '</a>';
         }
-        if (preg_match('~^(?:https?://|www\.)[^\s<>"]+$~i', $text) === 1) {
+        // NAV also holds bare domains («example.ch»); lower case only, so «St.Gallen» stays text.
+        if (preg_match('~^(?:https?://|www\.)[^\s<>"]+$~i', $text) === 1
+            || preg_match('~^(?:[a-z0-9-]+\.)+[a-z]{2,6}(?:/[^\s<>"]*)?$~', $text) === 1
+        ) {
             $url = preg_match('~^https?://~i', $text) === 1 ? $text : 'https://' . $text;
             // Shown as «example.ch»: NAV holds «www.example.ch» as well as «https://example.ch/».
             $label = rtrim((string)preg_replace('~^(?:https?://)?(?:www\.)?~i', '', $text), '/');
