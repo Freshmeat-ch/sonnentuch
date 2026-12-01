@@ -67,6 +67,14 @@ page {
 }
 
 tt_content {
+  # b13/container: children_201 (left) and children_202 (right) with their rendered content.
+  variabel_twocolumns =< lib.contentElement
+  variabel_twocolumns {
+    templateName = TwoColumns
+    partialRootPaths.10 = EXT:sonnentuch/Resources/Private/Templates/Partials/
+    dataProcessing.10 = B13\Container\DataProcessing\ContainerProcessor
+  }
+
   # The button target is a site setting, not a field: editors don't pick it per element.
   variabel_dealersearch.settings.dealerSearchPage = {$sonnentuch.pages.dealerSearch}
 

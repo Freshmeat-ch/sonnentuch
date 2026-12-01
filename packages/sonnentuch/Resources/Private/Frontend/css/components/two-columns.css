@@ -1,0 +1,18 @@
+/* Children of the two-columns container (ContentElements/TwoColumns) render as full sections of their own: inside a
+   column they lose the page width, the section padding and their own background, the container provides those. */
+@layer utilities {
+    .two-columns-column > [data-background] {
+        background-color: transparent;
+        color: inherit;
+    }
+
+    /* At any depth: some children are the section themselves (iframe), others wrap it in their background. */
+    .two-columns-column .container-page {
+        max-width: none;
+        padding-inline: 0;
+    }
+
+    .two-columns-column .py-section {
+        padding-block: 0;
+    }
+}

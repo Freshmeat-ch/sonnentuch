@@ -4,6 +4,7 @@
 	"description": "Sitepackage Sonnentuch AG",
 	"license": "proprietary",
 	"require": {
+		"b13/container": "^4.1",
 		"typo3/cms-core": "^14.3",
 		"friendsoftypo3/content-blocks": "^2.4",
 		"helhum/typo3-console": "^9.0",

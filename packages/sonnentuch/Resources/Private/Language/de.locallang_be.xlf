@@ -122,6 +122,38 @@
         <source>Product page</source>
         <target>Produktseite</target>
       </trans-unit>
+      <trans-unit id="tt_content.CType.variabel_twocolumns">
+        <source>Two columns</source>
+        <target>Zwei Spalten</target>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.variabel_twocolumns.description">
+        <source>Any content elements in two columns side by side</source>
+        <target>Beliebige Inhaltselemente in zwei Spalten nebeneinander</target>
+      </trans-unit>
+      <trans-unit id="tt_content.variabel_twocolumns.left">
+        <source>Left column</source>
+        <target>Linke Spalte</target>
+      </trans-unit>
+      <trans-unit id="tt_content.variabel_twocolumns.right">
+        <source>Right column</source>
+        <target>Rechte Spalte</target>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_sonnentuch_column_width">
+        <source>Width of the left column</source>
+        <target>Breite der linken Spalte</target>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_sonnentuch_column_width.33">
+        <source>1/3</source>
+        <target>1/3</target>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_sonnentuch_column_width.50">
+        <source>1/2</source>
+        <target>1/2</target>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_sonnentuch_column_width.66">
+        <source>2/3</source>
+        <target>2/3</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

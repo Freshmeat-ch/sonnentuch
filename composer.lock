@@ -7,6 +7,74 @@
     "content-hash": "bfc0bf750f17d87f2123692c5378a72c",
     "packages": [
         {
+            "name": "b13/container",
+            "version": "4.1.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/b13/container.git",
+                "reference": "a75e756150daa38765ca32f714f12a307a00253a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/b13/container/zipball/a75e756150daa38765ca32f714f12a307a00253a",
+                "reference": "a75e756150daa38765ca32f714f12a307a00253a",
+                "shasum": ""
+            },
+            "require": {
+                "typo3/cms-backend": "^13.4 || ^14.3",
+                "typo3/cms-core": "^13.4 || ^14.3"
+            },
+            "replace": {
+                "typo3-ter/container": "self.version"
+            },
+            "require-dev": {
+                "b13/container-example": "dev-master",
+                "codeception/codeception": "^5.1",
+                "codeception/module-asserts": "^3.0",
+                "codeception/module-db": "^3.1",
+                "codeception/module-webdriver": "^4.0",
+                "friendsofphp/php-cs-fixer": "^3.51",
+                "phpstan/phpstan": "^1.10",
+                "phpunit/phpunit": "^11.3",
+                "typo3/cms-fluid-styled-content": "^13.4 || ^14.3",
+                "typo3/cms-info": "^13.4 || ^14.3",
+                "typo3/cms-install": "^13.4 || ^14.3",
+                "typo3/cms-workspaces": "^13.4 || ^14.3",
+                "typo3/coding-standards": "^0.5.5",
+                "typo3/testing-framework": "^9.1"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "Package": {
+                        "providesPackages": []
+                    },
+                    "app-dir": ".Build",
+                    "version": "4.1.2",
+                    "web-dir": ".Build/Web",
+                    "extension-key": "container",
+                    "cms-package-dir": "{$vendor-dir}/typo3/cms"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "B13\\Container\\": "Classes/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "Container Content Elements - Create Custom Container Content Elements for TYPO3",
+            "homepage": "https://b13.com",
+            "support": {
+                "issues": "https://github.com/b13/container/issues",
+                "source": "https://github.com/b13/container/tree/4.1.2"
+            },
+            "time": "2026-11-04T11:28:22+00:00",
+            "published-time": "2026-11-04T11:28:45+00:00"
+        },
+        {
             "name": "bacon/bacon-qr-code",
             "version": "v3.1.1",
             "source": {
@@ -8361,9 +8429,10 @@
             "dist": {
                 "type": "path",
                 "url": "./packages/sonnentuch",
-                "reference": "5697cd685244e1acead69ca89af9601eaa28b5d5"
+                "reference": "b3065a5c8ca833328e410027f12fb3cb2cb32247"
             },
             "require": {
+                "b13/container": "^4.1",
                 "friendsoftypo3/content-blocks": "^2.4",
                 "helhum/typo3-console": "^9.0",
                 "praetorius/vite-asset-collector": "^2.0",

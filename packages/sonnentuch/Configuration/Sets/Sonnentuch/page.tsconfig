@@ -30,10 +30,11 @@ TCEFORM {
         variabel_text.removeItems = 2, 4, 5
         variabel_textimage.removeItems = 2, 4, 5
         variabel_gallery.removeItems = 2, 4, 5
+        variabel_twocolumns.removeItems = 2, 4, 5
       }
     }
 
-    # Background of text, text-image and gallery (Partials/Background); only those Content Blocks show the field.
+    # Background of text, text-image, gallery and two columns (Partials/Background); only those elements show the field.
     layout.altLabels {
       0 = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.layout.white
       1 = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.layout.sand

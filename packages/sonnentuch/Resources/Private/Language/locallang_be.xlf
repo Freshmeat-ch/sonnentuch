@@ -92,6 +92,30 @@
       <trans-unit id="tt_content.CType.group.product">
         <source>Product page</source>
       </trans-unit>
+      <trans-unit id="tt_content.CType.variabel_twocolumns">
+        <source>Two columns</source>
+      </trans-unit>
+      <trans-unit id="tt_content.CType.variabel_twocolumns.description">
+        <source>Any content elements in two columns side by side</source>
+      </trans-unit>
+      <trans-unit id="tt_content.variabel_twocolumns.left">
+        <source>Left column</source>
+      </trans-unit>
+      <trans-unit id="tt_content.variabel_twocolumns.right">
+        <source>Right column</source>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_sonnentuch_column_width">
+        <source>Width of the left column</source>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_sonnentuch_column_width.33">
+        <source>1/3</source>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_sonnentuch_column_width.50">
+        <source>1/2</source>
+      </trans-unit>
+      <trans-unit id="tt_content.tx_sonnentuch_column_width.66">
+        <source>2/3</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
