@@ -8,6 +8,10 @@
 .claude/
 CLAUDE.md
 
+# Working notes in the root stay local
+/*.md
+!/README.md
+
 # Misc
 /vendor
 /var
