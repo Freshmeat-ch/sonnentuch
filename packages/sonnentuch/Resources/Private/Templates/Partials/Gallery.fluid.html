@@ -7,7 +7,7 @@
 </f:comment>
 <f:variable name="count" value="{images -> f:count()}" />
 <f:comment>Measured on the product pages; in a text-image column the images are smaller, the browser then takes a larger file than needed.</f:comment>
-<f:variable name="slideSizes" value="(min-width: 1440px) 680px, (min-width: 1280px) 47vw, 87vw" />
+<f:variable name="slideSizes" value="(min-width: 1440px) 792px, (min-width: 1280px) 55vw, 90vw" />
 <f:if condition="{count} > 1">
     <f:then>
         <div class="flex min-w-0 flex-col gap-2 sm:gap-4 xl:flex-1" data-gallery>
@@ -33,7 +33,7 @@
             <div class="gallery-thumbs">
                 <ul data-gallery-thumbs>
                     <f:for each="{images}" as="image" iteration="iteration">
-                        <li><button class="gallery-thumb" type="button" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:gallery.show', arguments: {0: iteration.cycle, 1: count})}"><f:image image="{image}" width="1360c" height="1020c" srcset="{st:srcset(image: image, width: 1360, height: 1020)}" sizes="(min-width: 1440px) 158px, (min-width: 1280px) 11vw, 20vw" alt="" loading="lazy" /></button></li>
+                        <li><button class="gallery-thumb" type="button" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:gallery.show', arguments: {0: iteration.cycle, 1: count})}"><f:image image="{image}" width="1360c" height="1020c" srcset="{st:srcset(image: image, width: 1360, height: 1020)}" sizes="(min-width: 1440px) 186px, (min-width: 1280px) 13vw, 22vw" alt="" loading="lazy" /></button></li>
                     </f:for>
                 </ul>
                 <span class="gallery-frame" aria-hidden="true"></span>

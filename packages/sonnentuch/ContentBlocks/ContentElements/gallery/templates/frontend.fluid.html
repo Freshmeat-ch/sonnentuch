@@ -4,10 +4,10 @@
 <f:variable name="width" value="800" />
 <f:variable name="height" value="600" />
 <f:switch expression="{data.columns}">
-    <f:case value="1"><f:variable name="columnClasses" value="" /><f:variable name="sizes" value="(min-width: 1440px) 1200px, 87vw" /><f:variable name="width" value="1360" /><f:variable name="height" value="1020" /></f:case>
-    <f:case value="2"><f:variable name="columnClasses" value="sm:grid-cols-2" /><f:variable name="sizes" value="(min-width: 1440px) 584px, (min-width: 640px) 41vw, 87vw" /></f:case>
-    <f:case value="4"><f:variable name="columnClasses" value="sm:grid-cols-2 lg:grid-cols-4" /><f:variable name="sizes" value="(min-width: 1440px) 276px, (min-width: 1024px) 20vw, (min-width: 640px) 41vw, 87vw" /></f:case>
-    <f:defaultCase><f:variable name="columnClasses" value="sm:grid-cols-2 lg:grid-cols-3" /><f:variable name="sizes" value="(min-width: 1440px) 379px, (min-width: 1024px) 27vw, (min-width: 640px) 41vw, 87vw" /></f:defaultCase>
+    <f:case value="1"><f:variable name="columnClasses" value="" /><f:variable name="sizes" value="(min-width: 1440px) 1312px, 87vw" /><f:variable name="width" value="1360" /><f:variable name="height" value="1020" /></f:case>
+    <f:case value="2"><f:variable name="columnClasses" value="sm:grid-cols-2" /><f:variable name="sizes" value="(min-width: 1440px) 640px, (min-width: 640px) 44vw, 87vw" /></f:case>
+    <f:case value="4"><f:variable name="columnClasses" value="sm:grid-cols-2 lg:grid-cols-4" /><f:variable name="sizes" value="(min-width: 1440px) 304px, (min-width: 1024px) 21vw, (min-width: 640px) 43vw, 87vw" /></f:case>
+    <f:defaultCase><f:variable name="columnClasses" value="sm:grid-cols-2 lg:grid-cols-3" /><f:variable name="sizes" value="(min-width: 1440px) 416px, (min-width: 1024px) 29vw, (min-width: 640px) 43vw, 87vw" /></f:defaultCase>
 </f:switch>
 
 <div class="{f:render(partial: 'Background', arguments: {layout: data.layout}) -> f:format.trim()}" data-background="{data.layout}">

@@ -3,9 +3,9 @@
     images stand one below the other, or form the carousel of the product pages (Partials/Gallery) with «Slider».
     Full class names per option, Tailwind only generates classes it finds in the source.</f:comment>
 <f:switch expression="{data.image_width}">
-    <f:case value="33"><f:variable name="grid" value="lg:grid-cols-3" /><f:variable name="textSpan" value="lg:col-span-2" /><f:variable name="imageSpan" value="" /><f:variable name="sizes" value="(min-width: 1440px) 352px, (min-width: 1024px) 25vw, 87vw" /></f:case>
-    <f:case value="66"><f:variable name="grid" value="lg:grid-cols-3" /><f:variable name="textSpan" value="" /><f:variable name="imageSpan" value=" lg:col-span-2" /><f:variable name="sizes" value="(min-width: 1440px) 776px, (min-width: 1024px) 54vw, 87vw" /></f:case>
-    <f:defaultCase><f:variable name="grid" value="lg:grid-cols-2" /><f:variable name="textSpan" value="" /><f:variable name="imageSpan" value="" /><f:variable name="sizes" value="(min-width: 1440px) 564px, (min-width: 1024px) 40vw, 87vw" /></f:defaultCase>
+    <f:case value="33"><f:variable name="grid" value="lg:grid-cols-3" /><f:variable name="textSpan" value="lg:col-span-2" /><f:variable name="imageSpan" value="" /><f:variable name="sizes" value="(min-width: 1440px) 390px, (min-width: 1024px) 28vw, 87vw" /></f:case>
+    <f:case value="66"><f:variable name="grid" value="lg:grid-cols-3" /><f:variable name="textSpan" value="" /><f:variable name="imageSpan" value=" lg:col-span-2" /><f:variable name="sizes" value="(min-width: 1440px) 851px, (min-width: 1024px) 59vw, 87vw" /></f:case>
+    <f:defaultCase><f:variable name="grid" value="lg:grid-cols-2" /><f:variable name="textSpan" value="" /><f:variable name="imageSpan" value="" /><f:variable name="sizes" value="(min-width: 1440px) 620px, (min-width: 1024px) 43vw, 87vw" /></f:defaultCase>
 </f:switch>
 <div class="{f:render(partial: 'Background', arguments: {layout: data.layout}) -> f:format.trim()}" data-background="{data.layout}">
     <div class="container-page grid gap-10 py-section {grid} lg:items-start xl:gap-18">
