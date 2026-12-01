@@ -1,5 +1,5 @@
-name: variabel/company
-typeName: variabel_company
+name: variabel/image-teaser
+typeName: variabel_imageteaser
 group: sonnentuch_teaser
 prefixFields: true
 prefixType: full

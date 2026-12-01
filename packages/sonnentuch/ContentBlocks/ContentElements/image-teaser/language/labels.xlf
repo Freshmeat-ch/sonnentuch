@@ -1,54 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/company">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/image-teaser">
     <body>
       <trans-unit id="title">
-        <source>Company</source>
-        <target>Unternehmen</target>
+        <source>Teaser with image</source>
       </trans-unit>
       <trans-unit id="description">
         <source>Text with image to the page edge and up to two buttons</source>
-        <target>Text mit Bild bis zum Seitenrand und bis zu zwei Buttons</target>
       </trans-unit>
       <trans-unit id="title.label">
         <source>Title</source>
-        <target>Titel</target>
       </trans-unit>
       <trans-unit id="bodytext.label">
         <source>Lead text</source>
-        <target>Lead-Text</target>
       </trans-unit>
       <trans-unit id="image.label">
         <source>Image</source>
-        <target>Bild</target>
       </trans-unit>
       <trans-unit id="tabs.buttons">
         <source>Buttons</source>
-        <target>Buttons</target>
       </trans-unit>
       <trans-unit id="palettes.first_button.label">
         <source>First button</source>
-        <target>Erster Button</target>
       </trans-unit>
       <trans-unit id="first_label.label">
         <source>Label</source>
-        <target>Beschriftung</target>
       </trans-unit>
       <trans-unit id="first_link.label">
         <source>Link</source>
-        <target>Link</target>
       </trans-unit>
       <trans-unit id="palettes.second_button.label">
         <source>Second button</source>
-        <target>Zweiter Button</target>
       </trans-unit>
       <trans-unit id="second_label.label">
         <source>Label</source>
-        <target>Beschriftung</target>
       </trans-unit>
       <trans-unit id="second_link.label">
         <source>Link</source>
-        <target>Link</target>
       </trans-unit>
     </body>
   </file>

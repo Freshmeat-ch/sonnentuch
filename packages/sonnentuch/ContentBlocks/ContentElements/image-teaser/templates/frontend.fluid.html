@@ -1,6 +1,6 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>Split section: text aligned with the page content, photo running to the right viewport edge (Figma 640/1440 = 4/9).</f:comment>
-<section class="flex flex-col bg-sand lg:min-h-150 lg:flex-row" aria-labelledby="company-title-{data.uid}">
+<section class="flex flex-col bg-sand lg:min-h-150 lg:flex-row" aria-labelledby="image-teaser-title-{data.uid}">
     <f:if condition="{data.image.0}">
         <div class="h-85 lg:order-2 lg:h-auto lg:w-4/9 lg:shrink-0">
             <f:image image="{data.image.0}" width="1600" srcset="{st:srcset(image: data.image.0, width: 1600)}" sizes="(min-width: 1024px) 44vw, 100vw" loading="lazy" class="size-full object-cover" />
@@ -9,7 +9,7 @@
 
     <div class="ps-content flex flex-col justify-center pe-gutter pt-10 pb-14 lg:order-1 lg:flex-1 lg:py-25 lg:pe-25">
         <div class="flex max-w-145 flex-col items-start gap-6">
-            <h2 id="company-title-{data.uid}">{data.title -> f:format.nl2br()}</h2>
+            <h2 id="image-teaser-title-{data.uid}">{data.title -> f:format.nl2br()}</h2>
             <f:if condition="{data.bodytext}">
                 <p class="text-secondary">{data.bodytext -> f:format.nl2br()}</p>
             </f:if>
