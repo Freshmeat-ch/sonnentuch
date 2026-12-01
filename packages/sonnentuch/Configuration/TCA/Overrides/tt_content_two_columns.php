@@ -4,6 +4,7 @@ use B13\Container\Tca\ContainerConfiguration;
 use B13\Container\Tca\Registry;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use Variabel\Sonnentuch\Backend\Preview\TwoColumnsPreviewRenderer;
 
 defined('TYPO3') or die();
 
@@ -45,3 +46,4 @@ ExtensionManagementUtility::addTCAcolumns('tt_content', [
 $GLOBALS['TCA']['tt_content']['types']['variabel_twocolumns']['showitem'] = '
     layout, header, header_layout, tx_sonnentuch_column_width,
 ';
+$GLOBALS['TCA']['tt_content']['types']['variabel_twocolumns']['previewRenderer'] = TwoColumnsPreviewRenderer::class;

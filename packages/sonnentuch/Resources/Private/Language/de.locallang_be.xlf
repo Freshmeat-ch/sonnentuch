@@ -22,6 +22,10 @@
         <source>Breadcrumb</source>
         <target>Breadcrumb</target>
       </trans-unit>
+      <trans-unit id="preview.background">
+        <source>Background</source>
+        <target>Hintergrund</target>
+      </trans-unit>
       <trans-unit id="backendLayout.column.main">
         <source>Content</source>
         <target>Inhalt</target>

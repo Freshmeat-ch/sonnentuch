@@ -6,3 +6,8 @@ services:
 
   Variabel\Sonnentuch\:
     resource: '../Classes/*'
+
+  # Keeps the core footer below the Footer section of the Content Blocks previews (see the class).
+  TYPO3\CMS\ContentBlocks\Backend\Preview\PreviewRenderer:
+    class: Variabel\Sonnentuch\Backend\Preview\ContentBlockPreviewRenderer
+    public: true

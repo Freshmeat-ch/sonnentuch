@@ -1,0 +1,12 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module footer: the background from the core field layout (Partials/Background), nothing for the default
+    white. Params: layout
+</f:comment>
+<f:switch expression="{layout}">
+    <f:case value="1"><f:variable name="color" value="sand" /></f:case>
+    <f:case value="2"><f:variable name="color" value="yellow" /></f:case>
+    <f:case value="3"><f:variable name="color" value="slate" /></f:case>
+</f:switch>
+<f:if condition="{color}"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:preview.background"/>: <f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.layout.{color}"/></f:if>
+</html>

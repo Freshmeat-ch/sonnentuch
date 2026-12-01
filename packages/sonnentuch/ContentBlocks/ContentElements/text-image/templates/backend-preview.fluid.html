@@ -23,6 +23,7 @@
     <f:translate key="{cb:languagePath()}:image_width.label"/>: <f:translate key="{cb:languagePath()}:image_width.items.{imageWidth}.label"/>
     <f:if condition="{data.slider}"> &nbsp;|&nbsp; <f:translate key="{cb:languagePath()}:slider.label"/></f:if>
     <f:if condition="{data.lightbox}"> &nbsp;|&nbsp; <f:translate key="{cb:languagePath()}:lightbox.label"/></f:if>
+    <f:if condition="{data.layout}"> &nbsp;|&nbsp; <f:render partial="Backend/Background" arguments="{layout: data.layout}" /></f:if>
 </f:section>
 
 </html>
