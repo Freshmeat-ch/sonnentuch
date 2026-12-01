@@ -15,3 +15,5 @@ fields:
     useExistingField: true
     enableRichtext: true
     required: true
+  - identifier: layout
+    useExistingField: true

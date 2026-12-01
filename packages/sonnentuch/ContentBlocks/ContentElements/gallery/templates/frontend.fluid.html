@@ -6,17 +6,19 @@
     <f:defaultCase><f:variable name="columnClasses" value="sm:grid-cols-2 lg:grid-cols-3" /><f:variable name="sizes" value="(min-width: 1440px) 379px, (min-width: 1024px) 27vw, (min-width: 640px) 41vw, 87vw" /></f:defaultCase>
 </f:switch>
 
-<div class="container-page py-section">
-    <f:render partial="ContentHeader" arguments="{data: data, class: 'mb-8 lg:mb-12'}" />
-    <f:comment>Each link opens the image in the lightbox (lightbox.js); without JS it leads to the large image.</f:comment>
-    <ul class="grid gap-5 lg:gap-8 {columnClasses}" data-lightbox-group>
-        <f:for each="{data.image}" as="image">
-            <li>
-                <a class="group block overflow-hidden outline-offset-2 outline-charcoal focus-visible:outline-2" href="{f:uri.image(image: image, maxWidth: 1920, maxHeight: 1920)}" aria-haspopup="dialog" data-lightbox data-caption="{image.description}">
-                    <f:image image="{image}" width="800c" height="600c" srcset="{st:srcset(image: image, width: 800, height: 600)}" sizes="{sizes}" loading="lazy" class="aspect-4/3 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-focus-visible:scale-110" />
-                </a>
-            </li>
-        </f:for>
-    </ul>
+<div class="{f:render(partial: 'Background', arguments: {layout: data.layout}) -> f:format.trim()}" data-background="{data.layout}">
+    <div class="container-page py-section">
+        <f:render partial="ContentHeader" arguments="{data: data, class: 'mb-8 lg:mb-12'}" />
+        <f:comment>Each link opens the image in the lightbox (lightbox.js); without JS it leads to the large image.</f:comment>
+        <ul class="grid gap-5 lg:gap-8 {columnClasses}" data-lightbox-group>
+            <f:for each="{data.image}" as="image">
+                <li>
+                    <a class="group block overflow-hidden outline-offset-2 outline-charcoal focus-visible:outline-2" href="{f:uri.image(image: image, maxWidth: 1920, maxHeight: 1920)}" aria-haspopup="dialog" data-lightbox data-caption="{image.description}">
+                        <f:image image="{image}" width="800c" height="600c" srcset="{st:srcset(image: image, width: 800, height: 600)}" sizes="{sizes}" loading="lazy" class="aspect-4/3 w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-focus-visible:scale-110" />
+                    </a>
+                </li>
+            </f:for>
+        </ul>
+    </div>
 </div>
 </html>

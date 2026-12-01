@@ -18,6 +18,10 @@
         <source>Text</source>
         <target>Text</target>
       </trans-unit>
+      <trans-unit id="layout.label">
+        <source>Background</source>
+        <target>Hintergrund</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

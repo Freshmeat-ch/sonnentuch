@@ -17,15 +17,16 @@
     <f:comment>The working area: «Grosse Karte» moves it into the dialog below and back, see intern-map.js. The
         in-[dialog] classes let it fill the dialog from lg; on small screens the dialog content scrolls.</f:comment>
     <div class="lg:in-[dialog]:flex lg:in-[dialog]:h-full lg:in-[dialog]:flex-col" data-intern-map-body>
-        <f:comment>From sm all in one line. Below, the place shares its line with the buttons and radius and set get the
-            second line, on narrow phones radius above set (order, the wrappers are display: contents from sm).</f:comment>
-        <form class="flex flex-wrap items-end gap-4 sm:flex-nowrap" data-intern-map-form>
+        <f:comment>From lg all in one line; narrower, the place field would shrink to nothing. Below lg the place shares
+            its line with the buttons, radius and set get the second line, on narrow phones radius above set (order;
+            the wrappers are display: contents from lg).</f:comment>
+        <form class="flex flex-wrap items-end gap-4 lg:flex-nowrap" data-intern-map-form>
             <div class="min-w-0 flex-1">
                 <label class="form-label" for="intern-map-q-{data.uid}">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.query')}</label>
                 <input class="form-input" type="text" name="q" id="intern-map-q-{data.uid}" value="9200" required autocomplete="off">
             </div>
-            <div class="order-1 flex w-full flex-wrap items-end gap-4 sm:contents">
-                <div class="min-w-28 flex-1 sm:w-32 sm:flex-none">
+            <div class="order-1 flex w-full flex-wrap items-end gap-4 lg:contents">
+                <div class="min-w-28 flex-1 lg:w-32 lg:flex-none">
                     <label class="form-label" for="intern-map-radius-{data.uid}">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.radius')}</label>
                     <div class="grid">
                         <select class="form-input col-start-1 row-start-1 cursor-pointer appearance-none pr-10" name="radius" id="intern-map-radius-{data.uid}">
@@ -46,7 +47,7 @@
                     </f:for>
                 </fieldset>
             </div>
-            <div class="flex gap-2 sm:contents">
+            <div class="flex gap-2 lg:contents">
                 <button class="grid size-10 shrink-0 place-items-center rounded-full bg-yellow transition-colors hover:bg-yellow-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal" type="submit"
                         aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}" title="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}">
                     <f:render partial="Icon/Search" arguments="{class: 'size-5'}"/>

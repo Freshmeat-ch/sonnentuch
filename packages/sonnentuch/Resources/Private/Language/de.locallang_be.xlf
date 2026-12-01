@@ -86,6 +86,22 @@
         <source>H3</source>
         <target>H3</target>
       </trans-unit>
+      <trans-unit id="tt_content.layout.white">
+        <source>White (default)</source>
+        <target>Weiss (Standard)</target>
+      </trans-unit>
+      <trans-unit id="tt_content.layout.sand">
+        <source>Sand</source>
+        <target>Sand</target>
+      </trans-unit>
+      <trans-unit id="tt_content.layout.yellow">
+        <source>Yellow</source>
+        <target>Gelb</target>
+      </trans-unit>
+      <trans-unit id="tt_content.layout.slate">
+        <source>Dark grey</source>
+        <target>Dunkelgrau</target>
+      </trans-unit>
       <trans-unit id="tt_content.CType.group.header">
         <source>Page header</source>
         <target>Seitenkopf</target>

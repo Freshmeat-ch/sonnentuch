@@ -32,6 +32,14 @@ TCEFORM {
         variabel_gallery.removeItems = 2, 4, 5
       }
     }
+
+    # Background of text, text-image and gallery (Partials/Background); only those Content Blocks show the field.
+    layout.altLabels {
+      0 = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.layout.white
+      1 = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.layout.sand
+      2 = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.layout.yellow
+      3 = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.layout.slate
+    }
   }
 
   # Set by SetBackendLayoutHook for news and product pages.

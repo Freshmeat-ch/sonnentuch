@@ -56,6 +56,9 @@
       <trans-unit id="image_width.items.66.label">
         <source>2/3 (text 1/3)</source>
       </trans-unit>
+      <trans-unit id="layout.label">
+        <source>Background</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

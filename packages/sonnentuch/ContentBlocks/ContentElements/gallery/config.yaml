@@ -28,3 +28,5 @@ fields:
         value: 3
       - label: '4'
         value: 4
+  - identifier: layout
+    useExistingField: true

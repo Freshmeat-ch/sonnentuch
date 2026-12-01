@@ -45,3 +45,5 @@ fields:
         value: '50'
       - label: '2/3'
         value: '66'
+  - identifier: layout
+    useExistingField: true

@@ -65,6 +65,18 @@
       <trans-unit id="tt_content.header_layout.h3">
         <source>H3</source>
       </trans-unit>
+      <trans-unit id="tt_content.layout.white">
+        <source>White (default)</source>
+      </trans-unit>
+      <trans-unit id="tt_content.layout.sand">
+        <source>Sand</source>
+      </trans-unit>
+      <trans-unit id="tt_content.layout.yellow">
+        <source>Yellow</source>
+      </trans-unit>
+      <trans-unit id="tt_content.layout.slate">
+        <source>Dark grey</source>
+      </trans-unit>
       <trans-unit id="tt_content.CType.group.header">
         <source>Page header</source>
       </trans-unit>

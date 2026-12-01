@@ -38,6 +38,10 @@
         <source>4</source>
         <target>4</target>
       </trans-unit>
+      <trans-unit id="layout.label">
+        <source>Background</source>
+        <target>Hintergrund</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
