@@ -2,7 +2,7 @@
 <section class="bg-sand py-section" aria-labelledby="categories-title-{data.uid}" data-slider>
     <div class="container-page flex items-end justify-between gap-4">
         <h2 id="categories-title-{data.uid}">{data.title -> f:format.nl2br()}</h2>
-        <div class="flex shrink-0 gap-2.25 lg:gap-3">
+        <div class="flex shrink-0 gap-2.25 lg:gap-3" data-slider-arrows>
             <button class="slider-arrow slider-arrow-prev" type="button" aria-label="Vorherige Kategorien" aria-controls="categories-track-{data.uid}" data-slider-prev>
                 <svg class="size-5.25 -scale-x-100 lg:size-7" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h16M15.5 7.5L22 14l-6.5 6.5"/></svg>
             </button>
@@ -20,8 +20,9 @@
 
     <f:comment>Progress: the dark part is one tile wide and moves with the scroll position.
         Mouse and touch can click or drag it like a scrollbar (slider.js); the padding enlarges the hit area
-        without moving the line. Hidden from assistive tech: the arrow buttons do the same.</f:comment>
-    <div class="container-page mt-8 lg:mt-14" aria-hidden="true">
+        without moving the line. Hidden from assistive tech: the arrow buttons do the same.
+        slider.js hides it with its margin, and the arrows, while all tiles fit.</f:comment>
+    <div class="container-page mt-8 lg:mt-14" aria-hidden="true" data-slider-scrollbar>
         <div class="group -my-3 cursor-pointer touch-pan-y py-3" data-slider-bar>
             <f:comment>Thickens and rounds on hover and while held. The line is centred absolutely in a placeholder
                 of its resting height, so growing does not move anything below.

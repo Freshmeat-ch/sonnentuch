@@ -109,6 +109,8 @@ export function initSliders() {
     const prev = root.querySelector('[data-slider-prev]');
     const next = root.querySelector('[data-slider-next]');
     const progress = root.querySelector('[data-slider-progress]');
+    const scrollbar = root.querySelector('[data-slider-scrollbar]');
+    const arrows = root.querySelector('[data-slider-arrows]');
     const items = track.children;
 
     // One step = distance between two tiles, so gap and tile width come from the CSS.
@@ -125,6 +127,8 @@ export function initSliders() {
 
     const update = () => {
       const max = track.scrollWidth - track.clientWidth;
+      scrollbar.hidden = max <= 0;
+      arrows.hidden = max <= 0;
       const ratio = max > 0 ? track.scrollLeft / max : 0;
       // The bar is 1/n wide; translate in its own widths so it ends flush at 100%.
       progress.style.translate = `${ratio * (items.length - 1) * 100}% 0`;
