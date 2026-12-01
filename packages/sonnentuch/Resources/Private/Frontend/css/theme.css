@@ -26,12 +26,14 @@
        the header width minus its gutter at full size. Desktop section paddings vary in Figma (90–140px) and are unified here. */
     --container-page: 82rem;
     --spacing-gutter: var(--spacing-header-gutter);
-    /* Fluid values: «min» at the 390px frame (24.375rem), «max» at 1440px, linear in between (1050px = 65.625rem). */
-    --spacing-section: clamp(4rem, calc(4rem + (7.5 - 4) * (100vw - 24.375rem) / 65.625), 7.5rem);
+    /* Fluid values: «min» at the 390px frame (24.375rem), «max» at 1440px, linear in between (1050px = 65.625rem).
+       --fluid grows from 0 to 1rem over that range, so each value reads min + (max - min) * --fluid. */
+    --fluid: calc((100vw - 24.375rem) / 65.625);
+    --spacing-section: clamp(4rem, calc(4rem + (7.5 - 4) * var(--fluid)), 7.5rem);
 
     /* Header is wider than the content: 24px at 390, 64px at 1440, max 1440px incl. gutter. */
     --container-header: 90rem;
-    --spacing-header-gutter: clamp(1.5rem, calc(1.5rem + (4 - 1.5) * (100vw - 24.375rem) / 65.625), 4rem);
+    --spacing-header-gutter: clamp(1.5rem, calc(1.5rem + (4 - 1.5) * var(--fluid)), 4rem);
     --shadow-header: 0 8px 28px rgb(0 0 0 / 0.22);
 
     /* The Figma frame width. The desktop header only fits at full size from here;
@@ -49,20 +51,20 @@
        Figma letter spacing is in percent, hence em. */
     --text-*: initial;
 
-    --text-h1: clamp(2.125rem, calc(2.125rem + (4 - 2.125) * (100vw - 24.375rem) / 65.625), 4rem);
+    --text-h1: clamp(2.125rem, calc(2.125rem + (4 - 2.125) * var(--fluid)), 4rem);
     --text-h1--line-height: 1;
     --text-h1--letter-spacing: -0.005em;
 
     /* Key figures in Rajdhani (Figma 44 → 72px). */
-    --text-figure: clamp(2.75rem, calc(2.75rem + (4.5 - 2.75) * (100vw - 24.375rem) / 65.625), 4.5rem);
+    --text-figure: clamp(2.75rem, calc(2.75rem + (4.5 - 2.75) * var(--fluid)), 4.5rem);
     --text-figure--line-height: 1;
     --text-figure--letter-spacing: -0.005em;
 
-    --text-h2: clamp(1.875rem, calc(1.875rem + (2.5 - 1.875) * (100vw - 24.375rem) / 65.625), 2.5rem);
+    --text-h2: clamp(1.875rem, calc(1.875rem + (2.5 - 1.875) * var(--fluid)), 2.5rem);
     --text-h2--line-height: 1.05;
     --text-h2--font-weight: 400;
 
-    --text-h3: clamp(1.375rem, calc(1.375rem + (1.75 - 1.375) * (100vw - 24.375rem) / 65.625), 1.75rem);
+    --text-h3: clamp(1.375rem, calc(1.375rem + (1.75 - 1.375) * var(--fluid)), 1.75rem);
     --text-h3--line-height: 1.15;
     --text-h3--font-weight: 700;
 
@@ -70,10 +72,10 @@
     --text-h4--line-height: 1.3;
     --text-h4--font-weight: 700;
 
-    --text-lead: clamp(1.125rem, calc(1.125rem + (1.4375 - 1.125) * (100vw - 24.375rem) / 65.625), 1.4375rem);
+    --text-lead: clamp(1.125rem, calc(1.125rem + (1.4375 - 1.125) * var(--fluid)), 1.4375rem);
     --text-lead--line-height: 1.4;
 
-    --text-body: clamp(1rem, calc(1rem + (1.1875 - 1) * (100vw - 24.375rem) / 65.625), 1.1875rem);
+    --text-body: clamp(1rem, calc(1rem + (1.1875 - 1) * var(--fluid)), 1.1875rem);
     --text-body--line-height: 1.5;
 
     --text-body-s: 1.0625rem;
