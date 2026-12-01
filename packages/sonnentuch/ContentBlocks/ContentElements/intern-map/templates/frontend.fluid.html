@@ -17,39 +17,45 @@
     <f:comment>The working area: «Grosse Karte» moves it into the dialog below and back, see intern-map.js. The
         in-[dialog] classes let it fill the dialog from lg; on small screens the dialog content scrolls.</f:comment>
     <div class="lg:in-[dialog]:flex lg:in-[dialog]:h-full lg:in-[dialog]:flex-col" data-intern-map-body>
+        <f:comment>From sm all in one line. Below, the place shares its line with the buttons and radius and set get the
+            second line, on narrow phones radius above set (order, the wrappers are display: contents from sm).</f:comment>
         <form class="flex flex-wrap items-end gap-4 sm:flex-nowrap" data-intern-map-form>
-            <div class="w-full sm:w-auto sm:flex-1">
+            <div class="min-w-0 flex-1">
                 <label class="form-label" for="intern-map-q-{data.uid}">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.query')}</label>
                 <input class="form-input" type="text" name="q" id="intern-map-q-{data.uid}" value="9200" required autocomplete="off">
             </div>
-            <div class="w-32 shrink-0">
-                <label class="form-label" for="intern-map-radius-{data.uid}">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.radius')}</label>
-                <div class="grid">
-                    <select class="form-input col-start-1 row-start-1 cursor-pointer appearance-none pr-10" name="radius" id="intern-map-radius-{data.uid}">
-                        <f:for each="{0: 5, 1: 10, 2: 15, 3: 20, 4: 25, 5: 30, 6: 40, 7: 50, 8: 75, 9: 100, 10: 125, 11: 250}" as="km">
-                            <option value="{km}" {f:if(condition: '{km} == 15', then: 'selected')}>{km} km</option>
-                        </f:for>
-                    </select>
-                    <f:render partial="Icon/Chevron" arguments="{class: 'pointer-events-none col-start-1 row-start-1 mr-4 size-4 self-center justify-self-end'}"/>
+            <div class="order-1 flex w-full flex-wrap items-end gap-4 sm:contents">
+                <div class="min-w-28 flex-1 sm:w-32 sm:flex-none">
+                    <label class="form-label" for="intern-map-radius-{data.uid}">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.radius')}</label>
+                    <div class="grid">
+                        <select class="form-input col-start-1 row-start-1 cursor-pointer appearance-none pr-10" name="radius" id="intern-map-radius-{data.uid}">
+                            <f:for each="{0: 5, 1: 10, 2: 15, 3: 20, 4: 25, 5: 30, 6: 40, 7: 50, 8: 75, 9: 100, 10: 125, 11: 250}" as="km">
+                                <option value="{km}" {f:if(condition: '{km} == 15', then: 'selected')}>{km} km</option>
+                            </f:for>
+                        </select>
+                        <f:render partial="Icon/Chevron" arguments="{class: 'pointer-events-none col-start-1 row-start-1 mr-4 size-4 self-center justify-self-end'}"/>
+                    </div>
                 </div>
+                <fieldset class="flex shrink-0 gap-2">
+                    <legend class="sr-only">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.set')}</legend>
+                    <f:for each="{0: 'customers', 1: 'dealers'}" as="set">
+                        <label class="inline-flex h-10 cursor-pointer items-center rounded-full bg-sand px-5 text-body-s has-checked:bg-slate has-checked:text-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal">
+                            <input class="sr-only" type="radio" name="set" value="{set}" {f:if(condition: '{set} == \'customers\'', then: 'checked')}>
+                            {f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.{set}')}
+                        </label>
+                    </f:for>
+                </fieldset>
             </div>
-            <fieldset class="flex shrink-0 gap-2">
-                <legend class="sr-only">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.set')}</legend>
-                <f:for each="{0: 'customers', 1: 'dealers'}" as="set">
-                    <label class="inline-flex h-10 cursor-pointer items-center rounded-full bg-sand px-5 text-body-s has-checked:bg-slate has-checked:text-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal">
-                        <input class="sr-only" type="radio" name="set" value="{set}" {f:if(condition: '{set} == \'customers\'', then: 'checked')}>
-                        {f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.{set}')}
-                    </label>
-                </f:for>
-            </fieldset>
-            <button class="grid size-10 shrink-0 place-items-center rounded-full bg-yellow transition-colors hover:bg-yellow-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal" type="submit"
-                    aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}" title="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}">
-                <f:render partial="Icon/Search" arguments="{class: 'size-5'}"/>
-            </button>
-            <button class="grid size-10 shrink-0 place-items-center rounded-full bg-sand transition-colors hover:bg-yellow-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal in-[dialog]:hidden" type="button"
-                    aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.enlarge')}" title="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.enlarge')}" data-intern-map-enlarge>
-                <f:render partial="Icon/Expand"/>
-            </button>
+            <div class="flex gap-2 sm:contents">
+                <button class="grid size-10 shrink-0 place-items-center rounded-full bg-yellow transition-colors hover:bg-yellow-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal" type="submit"
+                        aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}" title="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.search')}">
+                    <f:render partial="Icon/Search" arguments="{class: 'size-5'}"/>
+                </button>
+                <button class="grid size-10 shrink-0 place-items-center rounded-full bg-sand transition-colors hover:bg-yellow-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal in-[dialog]:hidden" type="button"
+                        aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.enlarge')}" title="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.enlarge')}" data-intern-map-enlarge>
+                    <f:render partial="Icon/Expand"/>
+                </button>
+            </div>
         </form>
 
         <f:comment>
