@@ -8,3 +8,4 @@ parameters:
 		- packages/download/Configuration
 		- packages/sonnentuch/Classes
 		- packages/sonnentuch/Configuration
+		- packages/stoffgenerator/Classes
