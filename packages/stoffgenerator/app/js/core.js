@@ -144,11 +144,7 @@
 			b = 255-$( "#black" ).slider("value"),
 			b = parseInt(((b*100)/255)/10)/10;
 			$("#debug").html(b);
-			if ($.browser.msie  && parseInt($.browser.version, 10) === 8) {
-				$("#wandschwarz").css("background-image","url(pagemedia/black/"+b+".png)");
-			} else {
-				$("#wandschwarz").css("background","rgba(0,0,0,"+b+")");
-			}
+			$("#wandschwarz").css("background","rgba(0,0,0,"+b+")");
 			//$("#wandschwarz").css("background","rgba(0,0,0,"+b+")");
 
             setMultiParam({
@@ -162,11 +158,7 @@
 			b = 255-$( "#black" ).slider("value"),
 			b = parseInt(((b*100)/255)/10)/10;
 			$("#debug").html("url(pagemedia/black/"+b+".png)");
-			if ($.browser.msie  && parseInt($.browser.version, 10) === 8) {						
-				 $("#wandschwarz").css("background-image","url(pagemedia/black/"+b+".png)");
-			} else {
-				 $("#wandschwarz").css("background","rgba(0,0,0,"+b+")");
-			}
+			$("#wandschwarz").css("background","rgba(0,0,0,"+b+")");
 		}
                 
 		$(function() {

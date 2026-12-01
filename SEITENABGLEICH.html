@@ -13,7 +13,7 @@
    COLOUR stone ground, black ink, brick for missing, ochre for merged, deep green for 1:1
    TYPE Schibsted Grotesk throughout
    LAYOUT finding + figures on top, grid full width, then the ruled table; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211f1c);--ink:light-dark(#141414,#ece8e1);--mute:light-dark(#5d5850,#a29b90);--rule:light-dark(#cfcac2,#38342f);--ok:light-dark(#1f6b4f,#4fb38c);--mrg:light-dark(#6fae8f,#2e7a5c);--miss:light-dark(#c8371e,#f0674c)}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211f1c);--ink:light-dark(#141414,#ece8e1);--mute:light-dark(#5d5850,#a29b90);--rule:light-dark(#cfcac2,#38342f);--ok:light-dark(#1f6b4f,#4fb38c);--mrg:light-dark(#6fae8f,#2e7a5c);--miss:light-dark(#c8371e,#f0674c);--neu:light-dark(#2f5fa8,#7ea6e6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -27,7 +27,7 @@ h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
 .fg{padding:10px 12px 6px 0;border-bottom:1px solid var(--rule)}
 .fg b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
 .fg span{font-size:14px;color:var(--mute)}
-.ok{color:var(--ok)}.mrg{color:var(--mrg)}.miss{color:var(--miss)}
+.ok{color:var(--ok)}.mrg{color:var(--mrg)}.miss{color:var(--miss)}.neu{color:var(--neu)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 22px;margin-top:28px;background:var(--panel);padding:20px;border:1px solid var(--rule)}
 .grp h3{font-size:14px;font-weight:500;margin:0 0 6px;color:var(--mute)}
 .cells{display:flex;flex-wrap:wrap;gap:4px}
@@ -48,7 +48,7 @@ tr.sec td{background:color-mix(in srgb,var(--bg) 60%,var(--panel));font-weight:7
 tr.hl td{background:color-mix(in srgb,var(--mrg) 18%,transparent)}
 code{font-size:13px;overflow-wrap:anywhere}
 .pill{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;white-space:nowrap;color:#fff}
-.pill.s-ok{background:var(--ok)}.pill.s-mrg{background:var(--mrg)}.pill.s-miss{background:var(--miss)}
+.pill.s-ok{background:var(--ok)}.pill.s-mrg{background:var(--mrg)}.pill.s-miss{background:var(--miss)}.pill.s-neu{background:var(--neu)}
 .note{color:var(--mute)}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .box{background:var(--panel);border:1px solid var(--rule);padding:18px 20px}
@@ -79,19 +79,16 @@ ul{margin:0;padding-left:20px}li{margin:4px 0}
     <button data-f="all" aria-pressed="true">Alle</button>
     <button data-f="ok" aria-pressed="false">Erledigt</button>
     <button data-f="miss" aria-pressed="false">Fehlt</button>
+    <button data-f="neu" aria-pressed="false">Nur neu</button>
     <input id="q" type="search" placeholder="Pfad oder Titel suchen" aria-label="Suchen">
   </div>
   <div class="scroll"><table class="stack"><thead><tr><th>Live-URL</th><th>Lokal (uid, Slug)</th><th>Status</th><th>Bemerkung</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap cols">
+<section class="band" style="padding-top:0"><div class="wrap">
   <div class="box warn">
     <h2>Vor dem Go-Live: Redirects</h2>
-    <p style="margin-top:0">Nur <code>/login</code> hat einen Redirect ins neue System. Die vorhandenen Einträge in <code>sys_redirect</code> betreffen nur Umbenennungen innerhalb der neuen Seite, z. B. <code>gelenkarm-kassettenmarkisen</code>. Ohne weitere Redirects führen die anderen 57 alten URLs auf 404. Die Tabelle oben kann direkt als Redirect-Liste dienen.</p>
-  </div>
-  <div class="box">
-    <h2>Nur im neuen Projekt</h2>
-    <ul id="neu"></ul>
+    <p style="margin-top:0">Nur <code>/login</code> hat einen Redirect ins neue System. Die vorhandenen Einträge in <code>sys_redirect</code> betreffen nur Umbenennungen innerhalb der neuen Seite, z. B. <code>gelenkarm-kassettenmarkisen</code>. Ohne weitere Redirects führen die anderen 57 alten URLs auf 404. Die Tabelle oben kann direkt als Redirect-Liste dienen. Die Zeilen «Nur im neuen Projekt» am Ende haben keine Live-Entsprechung.</p>
   </div>
 </div></section>
 
@@ -158,17 +155,48 @@ const S=[
   ['/rechtlichesagb/impressum','73 /impressum','ok',''],
   ['/sitemap','','miss','Weder Seite noch Sitemap-Element vorhanden']]]
 ];
-const NEU=['/inspiration mit Referenzen, Kundenstimmen und Instagram','/produkte/tuchersatz','/produkte/terrasse-balkon/seitenbeschattungen','/service/produkteratgeber','/service/infocenter/hilfsmittel','/ueber-uns/unser-team','/ueber-uns/fachhaendler-werden','News: 50 Jahre, Calmina 250, Ausstellung Gossau (ohne Inhalt)','News: Lero Zip 130 II (mit Inhalt)'];
-const LBL={ok:'Erledigt',mrg:'Erledigt (Abschnitt)',miss:'Fehlt'};
+const NEU=[
+ [2,'/produkte','Übersicht, 3 Elemente'],
+ [3,'/produkte/terrasse-balkon','Kategorie, 2 Elemente'],
+ [19,'/produkte/terrasse-balkon/seitenbeschattungen','Ohne Inhalt'],
+ [20,'/produkte/terrasse-balkon/sonnenschirme','Kategorie, 1 Element'],
+ [21,'/produkte/fenster-fassade','Kategorie, 2 Elemente'],
+ [29,'/produkte/fenster-fassade/rollos','Kategorie, 1 Element'],
+ [33,'/produkte/fenster-fassade/korbmarkisen','Kategorie, 1 Element'],
+ [36,'/produkte/sonderloesungen/wandklappschirm','Kategorie, ohne Inhalt'],
+ [37,'/produkte/sonderloesungen/sicht-und-windwand','Kategorie, 1 Element'],
+ [39,'/produkte/tuchersatz','Ohne Inhalt. Auf der Live-Seite erwähnt keine Seite Tuchersatz, Ersatztuch, Neubespannung oder Tuchwechsel.'],
+ [44,'/service','Ohne Inhalt'],
+ [48,'/service/infocenter','Ohne Inhalt'],
+ [47,'/service/produkteratgeber','Ohne Inhalt'],
+ [51,'/service/infocenter/hilfsmittel','Ohne Inhalt'],
+ [52,'/inspiration','Ohne Inhalt'],
+ [53,'/inspiration/referenzen','Ohne Inhalt'],
+ [54,'/inspiration/kundenstimmen','Ohne Inhalt'],
+ [56,'/inspiration/instagram','Externer Link'],
+ [57,'/ueber-uns','Ohne Inhalt'],
+ [58,'/ueber-uns/unser-team','Ohne Inhalt'],
+ [60,'/ueber-uns/fachhaendler-werden','Ohne Inhalt'],
+ [64,'/ueber-uns/sonnentuch-ag/news','News-Übersicht, 1 Element'],
+ [79,'/ueber-uns/sonnentuch-ag/news/50-jahre-sonnentuch','News, ohne Inhalt'],
+ [78,'/ueber-uns/sonnentuch-ag/news/neu-im-sortiment-calmina-250','News, ohne Inhalt'],
+ [83,'/ueber-uns/sonnentuch-ag/news/neue-ausstellung-in-gossau','News, ohne Inhalt'],
+ [80,'/ueber-uns/sonnentuch-ag/news/senkrechtmarkise-lero-zip-130-ii','News, 1 Element'],
+ [66,'/suche','Suchseite'],
+ [67,'/seite-nicht-gefunden','404-Seite'],
+ [95,'/intern','Im Menü ausgeblendet, 2 Elemente']
+];
+const LBL={ok:'Erledigt',mrg:'Erledigt (Abschnitt)',miss:'Fehlt',neu:'Nur neu'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let id=0;const rows=[];S.forEach(([g,list])=>list.forEach(r=>rows.push({id:id++,g,live:r[0],loc:r[1],st:r[2],note:r[3]})));
+const LIVE=rows.length;
+NEU.forEach(([u,s,n])=>rows.push({id:id++,g:'Nur im neuen Projekt',live:'',loc:u+' '+s,st:'neu',note:n}));
 const cnt=k=>rows.filter(r=>r.st===k).length;
-document.getElementById('figs').innerHTML=[[rows.length,'Live-Seiten',''],[cnt('ok')+cnt('mrg'),'erledigt','ok'],[cnt('mrg'),'davon als Abschnitt','ok'],[cnt('miss'),'fehlen','miss'],['1 / '+rows.length,'mit Redirect','miss']].map(([n,l,c])=>`<div class="fg"><b class="${c}">${n}</b><span>${l}</span></div>`).join('');
+document.getElementById('figs').innerHTML=[[LIVE,'Live-Seiten',''],[cnt('ok')+cnt('mrg'),'erledigt','ok'],[cnt('mrg'),'davon als Abschnitt','ok'],[cnt('miss'),'fehlen','miss'],['1 / '+LIVE,'mit Redirect','miss'],[cnt('neu'),'nur im neuen Projekt','neu']].map(([n,l,c])=>`<div class="fg"><b class="${c}">${n}</b><span>${l}</span></div>`).join('');
 document.getElementById('grid').innerHTML=S.map(([g])=>`<div class="grp"><h3>${esc(g)}</h3><div class="cells">${rows.filter(r=>r.g===g).map(r=>`<button class="c s-${r.st}" data-id="${r.id}" title="${esc(r.live)} – ${LBL[r.st]}" aria-label="${esc(r.live)}: ${LBL[r.st]}"></button>`).join('')}</div></div>`).join('');
-document.getElementById('neu').innerHTML=NEU.map(n=>`<li><code>${esc(n)}</code></li>`).join('');
 const tb=document.getElementById('tb');let f='all',q='',hl=-1;
-const render=()=>{let out='',last='';rows.forEach(r=>{if(f==='ok'&&r.st==='miss')return;if(f==='miss'&&r.st!=='miss')return;if(q&&!(r.live+' '+r.loc+' '+r.note).toLowerCase().includes(q))return;if(r.g!==last){out+=`<tr class="sec"><td colspan="4">${esc(r.g)}</td></tr>`;last=r.g}
- out+=`<tr id="r${r.id}" class="${r.id===hl?'hl':''}"><td data-l="Live"><code>${esc(r.live)}</code></td><td data-l="Lokal"><code>${esc(r.loc||'–')}</code></td><td data-l="Status"><span class="pill s-${r.st}">${LBL[r.st]}</span></td><td data-l="Bemerkung" class="note"><span>${esc(r.note)}</span></td></tr>`});
+const render=()=>{let out='',last='';rows.forEach(r=>{if(f!=='all'&&!(r.st===f||(f==='ok'&&r.st==='mrg')))return;if(q&&!(r.live+' '+r.loc+' '+r.note).toLowerCase().includes(q))return;if(r.g!==last){out+=`<tr class="sec"><td colspan="4">${esc(r.g)}</td></tr>`;last=r.g}
+ out+=`<tr id="r${r.id}" class="${r.id===hl?'hl':''}"><td data-l="Live"><code>${esc(r.live||'–')}</code></td><td data-l="Lokal"><code>${esc(r.loc||'–')}</code></td><td data-l="Status"><span class="pill s-${r.st}">${LBL[r.st]}</span></td><td data-l="Bemerkung" class="note"><span>${esc(r.note)}</span></td></tr>`});
  tb.innerHTML=out||'<tr><td colspan="4" class="note">Keine Treffer.</td></tr>'};
 document.getElementById('bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;document.querySelectorAll('#bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});

@@ -70,12 +70,9 @@ ob_start();
 		var pstoff 			= '<?=$previewstoff?>';
 		</script>
         <script type="text/javascript" src="js/json.js"></script>
-        <script language="javascript" type="text/javascript" src="js/jquery-1.8.0.js"></script>
-        <script language="javascript" type="text/javascript" src="js/jquery.tools.1.2.7.min.js"></script>
-		<script language="javascript" type="text/javascript" src="js/jquery.ui.core.js"></script>
-        <script language="javascript" type="text/javascript" src="js/jquery.ui.widget.js"></script>
-        <script language="javascript" type="text/javascript" src="js/jquery.ui.mouse.js"></script>
-        <script language="javascript" type="text/javascript" src="js/jquery.ui.slider.js"></script>
+        <script language="javascript" type="text/javascript" src="js/jquery-3.7.1.min.js"></script>
+        <script language="javascript" type="text/javascript" src="js/jquery.tools.scrollable-1.2.7.js"></script>
+		<script language="javascript" type="text/javascript" src="js/jquery-ui-1.14.1.min.js"></script>
         <script language="javascript" type="text/javascript" src="js/core.js"></script>            
 		<script language="javascript">
 		jQuery(document).ready(function($) {
@@ -88,11 +85,7 @@ ob_start();
 			});			
 			
 			$("#wandfarbe").css("background-image","url(pagemedia/textures/"+structure+")");
-			if ($.browser.msie  && parseInt($.browser.version, 10) === 8) {
-				$("#wandschwarz").css("background-image","url(pagemedia/black/"+alpha+".png)");
-			} else {
-				$("#wandschwarz").css("background","rgba(0,0,0,"+alpha+")");
-			}			
+			$("#wandschwarz").css("background","rgba(0,0,0,"+alpha+")");			
 			
 			$('.wandstruktur a[title="'+structure+'"]').attr('class','active');
 			$("#kategorie").load('ug_filter.php?action=kategorie&kat='+qkategorie+'', null, initKategorie);
