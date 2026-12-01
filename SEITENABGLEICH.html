@@ -88,7 +88,7 @@ ul{margin:0;padding-left:20px}li{margin:4px 0}
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="box warn">
     <h2>Vor dem Go-Live: Redirects</h2>
-    <p style="margin-top:0">Nur <code>/login</code> hat einen Redirect ins neue System. Die vorhandenen Einträge in <code>sys_redirect</code> betreffen nur Umbenennungen innerhalb der neuen Seite, z. B. <code>gelenkarm-kassettenmarkisen</code>. Ohne weitere Redirects führen die anderen 57 alten URLs auf 404. Die Tabelle oben kann direkt als Redirect-Liste dienen. Die Zeilen «Nur im neuen Projekt» am Ende haben keine Live-Entsprechung.</p>
+    <p style="margin-top:0">Jede alte URL ausser der Startseite hat einen Redirect: <code>sonnentuch:legacy:import-redirects</code> legt sie an, die Liste steht im README unter Go-live › Redirects. Die Zeilen «Nur im neuen Projekt» am Ende haben keine Live-Entsprechung.</p>
   </div>
 </div></section>
 
@@ -109,7 +109,9 @@ const S=[
   ['/firma/sonnentuch-ag/chronik','63 /ueber-uns/sonnentuch-ag/chronik','ok','']]],
  ['Stellen',[
   ['/offene-stellen/stelleninserate','59 /ueber-uns/wir-suchen','ok',''],
-  ['/offene-stellen/stelleninserate/produktionsmitarbeiter','59','mrg','Inserat als Text plus Download']]],
+  ['/offene-stellen/stelleninserate/produktionsmitarbeiter','59','mrg','Inserat als Text plus Download'],
+  ['/offene-stellen/news/matic-impulsschweissanlage','64 /ueber-uns/sonnentuch-ag/news','ok','News von 2016, live versteckt; bewusst nicht übernommen, Redirect auf die News'],
+  ['/offene-stellen/news/rocca-300400','64 /ueber-uns/sonnentuch-ag/news','ok','News von 2017, live versteckt, wiederholt die Produktseiten; bewusst nicht übernommen, Redirect auf die News']]],
  ['Antriebe',[
   [P+'/antriebe-und-steuerungen','40 /produkte/smart-home','ok','Seite hat keinen Inhalt'],
   [P+'/antriebe-und-steuerungen/elero','43 /produkte/smart-home/elero','ok',''],
@@ -122,7 +124,7 @@ const S=[
   [P+'/gelenkarmmarkisen','4 /produkte/terrasse-balkon/gelenkarmmarkisen','ok',''],
   ...[['comfort',7],['comfort-duo-sitzplatz',8],['normara',5],['varietta',9],['wandara',6]].map(([s,u])=>[P+'/gelenkarmmarkisen/'+s,u+' /produkte/terrasse-balkon/gelenkarmmarkisen/'+s,'ok',''])]],
  ['Kassettenmarkisen',[
-  [P+'/kassettenmarkisen','','miss','Keine eigene Kategorie mehr, die Produkte liegen unter Gelenkarmmarkisen. Vermutlich gewollt.'],
+  [P+'/kassettenmarkisen','4','ok','Live nur ein Teaser der Unterseiten. Keine eigene Kategorie mehr, die Produkte liegen unter Gelenkarm- & Kassettenmarkisen'],
   ...[['calmina-250',11],['excellino',14],['releva',15],['rocca-300',12],['rocca-400',13]].map(([s,u])=>[P+'/kassettenmarkisen/'+s,u+' /produkte/terrasse-balkon/gelenkarmmarkisen/'+s,'ok','Jetzt unter Gelenkarmmarkisen'])]],
  ['Spezialprodukte',[
   [P+'/spezialprodukte','34 /produkte/sonderloesungen','ok',''],
@@ -150,11 +152,11 @@ const S=[
   [P+'/innenbeschattungen','49','mrg','Live nur eine leere Seite mit dem Titel «Bedienungsanleitung für Endkunden»'],
   ['/login','65 /fachhaendlerbereich','ok','Redirect vorhanden']]],
  ['Rechtliches & Sonstiges',[
-  ['/rechtlichesagb','','miss','Lokal nur ein Ordner (72). Inhaltlich fehlt nichts, aber die URL ist tot.'],
+  ['/rechtlichesagb','75 /agb','ok','Live nur ein Teaser der Unterseiten; Redirect auf die AGB'],
   ['/rechtlichesagb/agb','75 /agb','ok',''],
   ['/rechtlichesagb/datenschutz','74 /datenschutz','ok',''],
   ['/rechtlichesagb/impressum','73 /impressum','ok',''],
-  ['/sitemap','','miss','Weder Seite noch Sitemap-Element vorhanden']]]
+  ['/sitemap','1 /','ok','Live nur ein automatisches Menü, bewusst nicht übernommen; Redirect auf die Startseite']]]
 ];
 const NEU=[
  [2,'/produkte','Übersicht, 3 Elemente'],
@@ -193,7 +195,7 @@ let id=0;const rows=[];S.forEach(([g,list])=>list.forEach(r=>rows.push({id:id++,
 const LIVE=rows.length;
 NEU.forEach(([u,s,n])=>rows.push({id:id++,g:'Nur im neuen Projekt',live:'',loc:u+' '+s,st:'neu',note:n}));
 const cnt=k=>rows.filter(r=>r.st===k).length;
-document.getElementById('figs').innerHTML=[[LIVE,'Live-Seiten',''],[cnt('ok')+cnt('mrg'),'erledigt','ok'],[cnt('mrg'),'davon als Abschnitt','ok'],[cnt('miss'),'fehlen','miss'],['1 / '+LIVE,'mit Redirect','miss'],[cnt('neu'),'nur im neuen Projekt','neu']].map(([n,l,c])=>`<div class="fg"><b class="${c}">${n}</b><span>${l}</span></div>`).join('');
+document.getElementById('figs').innerHTML=[[LIVE,'Live-Seiten',''],[cnt('ok')+cnt('mrg'),'erledigt','ok'],[cnt('mrg'),'davon als Abschnitt','ok'],[cnt('miss'),'fehlen','miss'],[(LIVE-1)+' / '+LIVE,'mit Redirect','ok'],[cnt('neu'),'nur im neuen Projekt','neu']].map(([n,l,c])=>`<div class="fg"><b class="${c}">${n}</b><span>${l}</span></div>`).join('');
 document.getElementById('grid').innerHTML=S.map(([g])=>`<div class="grp"><h3>${esc(g)}</h3><div class="cells">${rows.filter(r=>r.g===g).map(r=>`<button class="c s-${r.st}" data-id="${r.id}" title="${esc(r.live)} – ${LBL[r.st]}" aria-label="${esc(r.live)}: ${LBL[r.st]}"></button>`).join('')}</div></div>`).join('');
 const tb=document.getElementById('tb');let f='all',q='',hl=-1;
 const render=()=>{let out='',last='';rows.forEach(r=>{if(f!=='all'&&!(r.st===f||(f==='ok'&&r.st==='mrg')))return;if(q&&!(r.live+' '+r.loc+' '+r.note).toLowerCase().includes(q))return;if(r.g!==last){out+=`<tr class="sec"><td colspan="4">${esc(r.g)}</td></tr>`;last=r.g}
