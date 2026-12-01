@@ -7,9 +7,10 @@
         <f:cObject typoscriptObjectPath="lib.loginAreaBar"/>
     </f:if>
     <f:comment>Set per page (Display tab). Takes the sand of the first element, so both read as one area; only light
-        sand, the breadcrumb colours do not work on dark or yellow sections. The page head gets its sand from its own CSS class.</f:comment>
+        sand, the breadcrumb colours do not work on dark or yellow sections. The page head gets its sand from its own CSS class.
+        A first section starts like the product and news detail, so the h1 is at the same height on all pages with breadcrumb.</f:comment>
     <f:if condition="{data.breadcrumb}">
-        <div class="[&:has(+.bg-sand,+.page-head)]:bg-sand">
+        <div class="[&:has(+.bg-sand,+.page-head)]:bg-sand [&+.py-section]:pt-16">
             <f:render partial="Breadcrumb" arguments="{breadcrumb: breadcrumb}" />
         </div>
     </f:if>
