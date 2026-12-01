@@ -16,7 +16,7 @@
                 <h2 id="related-news-title"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:news.related" /></h2>
                 <f:render partial="LinkDot" arguments="{label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:news.all\')}', href: parent.link}" />
             </div>
-            <div class="mt-8 grid gap-5 lg:mt-12 lg:grid-cols-3 lg:gap-8">
+            <div class="mt-8 grid gap-6 lg:mt-12 lg:grid-cols-3">
                 <f:for each="{news}" as="item">
                     <f:render partial="News/Card" arguments="{item: item}" />
                 </f:for>
