@@ -35,8 +35,8 @@
         <target>Seiten</target>
       </trans-unit>
       <trans-unit id="pages.description">
-        <source>Selected pages: one tile each. Subpages: the subpages of the selected page that are shown in menus. The tile image is the image in the page properties.</source>
-        <target>Ausgewählte Seiten: je eine Kachel. Unterseiten: die Unterseiten der gewählten Seite, die im Menü erscheinen. Das Kachelbild ist das Bild in den Seiteneigenschaften.</target>
+        <source>Selected pages: one tile each. Subpages: all subpages of the selected page, also those hidden in menus. The tile image is the image in the page properties.</source>
+        <target>Ausgewählte Seiten: je eine Kachel. Unterseiten: alle Unterseiten der gewählten Seite, auch die im Menü ausgeblendeten. Das Kachelbild ist das Bild in den Seiteneigenschaften.</target>
       </trans-unit>
       <trans-unit id="preview.no_image">
         <source>No image</source>

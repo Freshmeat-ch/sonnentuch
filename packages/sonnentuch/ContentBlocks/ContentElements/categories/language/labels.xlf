@@ -27,7 +27,7 @@
         <source>Pages</source>
       </trans-unit>
       <trans-unit id="pages.description">
-        <source>Selected pages: one tile each. Subpages: the subpages of the selected page that are shown in menus. The tile image is the image in the page properties.</source></trans-unit>
+        <source>Selected pages: one tile each. Subpages: all subpages of the selected page, also those hidden in menus. The tile image is the image in the page properties.</source></trans-unit>
       <trans-unit id="preview.no_image">
         <source>No image</source>
       </trans-unit>
