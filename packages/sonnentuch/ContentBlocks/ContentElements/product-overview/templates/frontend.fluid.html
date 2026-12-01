@@ -35,6 +35,16 @@
 <f:if condition="{products} || {hasGroups}">
     <div class="bg-sand py-section">
         <div class="container-page flex flex-col gap-16 lg:gap-24">
+            <f:comment>Product type page (products directly below, «current» mode): title and abstract are its page head.
+                Category pages have no direct products and a page head element instead, so there is one h1.</f:comment>
+            <f:if condition="{products} && {page.0}">
+                <div class="flex max-w-175 flex-col gap-6">
+                    <h1>{page.0.title}</h1>
+                    <f:if condition="{page.0.data.abstract}">
+                        <p class="text-lead">{page.0.data.abstract}</p>
+                    </f:if>
+                </div>
+            </f:if>
             <f:if condition="{products}">
                 <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     <f:for each="{products}" as="product">

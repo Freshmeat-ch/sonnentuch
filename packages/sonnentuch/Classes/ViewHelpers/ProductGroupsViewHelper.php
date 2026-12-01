@@ -14,7 +14,8 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 /**
  * Groups and product pages below a category page, for the backend preview of the product overview.
  * The frontend gets them from TypoScript menus, which do not run in the backend; keep both filters in sync.
- * Product pages directly below the page come first as a group without page (no title, like in the frontend).
+ * Product pages directly below the page come first as a group without page (no group title, like in the frontend);
+ * its «head» is the page itself, whose title and abstract the frontend shows as page head.
  * With groupPages, those pages are the groups and there are no direct products (mode «Selected pages as groups»).
  * Hidden pages are included and flagged, so editors see what is missing in the frontend.
  *
@@ -56,7 +57,7 @@ final class ProductGroupsViewHelper extends AbstractViewHelper
             $pageUid = (int)$this->arguments['pageUid'];
             $directProducts = $this->fetchProducts($pageUid);
             if ($directProducts !== []) {
-                $groups[] = ['page' => null, 'products' => $directProducts];
+                $groups[] = ['page' => null, 'head' => $this->fetchPagesByUid([$pageUid])[0] ?? null, 'products' => $directProducts];
             }
             $groupPages = $this->fetchPages($pageUid, false);
         }
@@ -85,7 +86,7 @@ final class ProductGroupsViewHelper extends AbstractViewHelper
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('pages');
         $queryBuilder->getRestrictions()->removeAll()->add(new DeletedRestriction());
         $rows = $queryBuilder
-            ->select('uid', 'title', 'hidden')
+            ->select('uid', 'title', 'abstract', 'hidden')
             ->from('pages')
             ->where($queryBuilder->expr()->in('uid', $queryBuilder->createNamedParameter($uids, Connection::PARAM_INT_ARRAY)))
             ->executeQuery()

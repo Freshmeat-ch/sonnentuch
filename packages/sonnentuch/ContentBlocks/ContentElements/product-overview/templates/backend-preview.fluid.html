@@ -29,6 +29,12 @@
     <f:if condition="{groups}">
         <f:then>
             <f:for each="{groups}" as="group">
+                <f:if condition="{group.head}">
+                    <p style="margin:16px 0 0; font-size:16px; font-weight:bold;">{group.head.title}</p>
+                    <f:if condition="{group.head.abstract}">
+                        <p style="margin:4px 0 0; font-size:13px;">{group.head.abstract}</p>
+                    </f:if>
+                </f:if>
                 <f:if condition="{group.page}">
                     <p style="margin:24px 0 0; font-size:14px; font-weight:bold;{f:if(condition: group.page.hidden, then: ' opacity:.4;')}">{group.page.title} ({group.products -> f:count()})</p>
                 </f:if>
