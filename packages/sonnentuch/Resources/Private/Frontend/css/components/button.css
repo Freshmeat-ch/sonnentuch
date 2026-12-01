@@ -5,12 +5,16 @@
        in both (measured). text-box would do the same, but Chrome does not apply it inside <button>. */
     .btn {
         --btn-height: --spacing(8.5);
-        @apply inline-flex h-(--btn-height) items-baseline justify-center rounded-full px-6 text-label leading-none whitespace-nowrap uppercase;
+        /* Editors put long labels into texts: where one line does not fit (mobile) the label wraps instead of
+           widening the page, the min height keeps single-line buttons at Figma size. Wrapped text fills the button,
+           so it is left-aligned: centred, the hover dot would sit far from it. The vertical padding is symmetric, so the
+           centred dot stays in the middle; the ::after spacer is shorter by the top padding. */
+        @apply inline-flex min-h-(--btn-height) max-w-full items-baseline justify-center rounded-full px-6 py-2 text-label leading-none uppercase;
         @apply transition-[padding] duration-200 ease-out motion-reduce:transition-none;
         @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal;
 
         &::after {
-            @apply h-[calc((var(--btn-height)+1cap)/2)];
+            @apply h-[calc((var(--btn-height)+1cap)/2-var(--spacing)*2)];
             content: "";
         }
 
