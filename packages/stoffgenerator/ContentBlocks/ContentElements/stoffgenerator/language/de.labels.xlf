@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/stoffgenerator">
+    <body>
+      <trans-unit id="title">
+        <source>Stoffgenerator</source>
+        <target>Stoffgenerator</target>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Fabric on an awning in front of a chosen facade</source>
+        <target>Stoff auf einer Markise vor einer wählbaren Fassade</target>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="header.description">
+        <source>Not shown on the page; screen readers announce it as the title of the Stoffgenerator</source>
+        <target>Wird auf der Seite nicht angezeigt; Screenreader lesen ihn als Titel des Stoffgenerators vor</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

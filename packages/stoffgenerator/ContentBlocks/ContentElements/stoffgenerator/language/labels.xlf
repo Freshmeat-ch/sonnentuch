@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/stoffgenerator">
+    <body>
+      <trans-unit id="title">
+        <source>Stoffgenerator</source>
+      </trans-unit>
+      <trans-unit id="description">
+        <source>Fabric on an awning in front of a chosen facade</source>
+      </trans-unit>
+      <trans-unit id="header.label">
+        <source>Name</source>
+      </trans-unit>
+      <trans-unit id="header.description">
+        <source>Not shown on the page; screen readers announce it as the title of the Stoffgenerator</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -8,6 +8,7 @@
 @source "../../../Private/Forms/*.yaml";
 @source "../../../../../download/Resources/Private/**/*.html";
 @source "../../../../../download/ContentBlocks/**/*.html";
+@source "../../../../../stoffgenerator/ContentBlocks/**/*.html";
 @import "./theme.css";
 @import "./base.css";
 @import "./components/button.css";

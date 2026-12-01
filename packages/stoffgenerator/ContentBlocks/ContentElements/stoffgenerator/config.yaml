@@ -1,0 +1,9 @@
+name: variabel/stoffgenerator
+typeName: variabel_stoffgenerator
+group: sonnentuch_text
+prefixFields: true
+prefixType: full
+fields:
+  - identifier: header
+    useExistingField: true
+    required: true
