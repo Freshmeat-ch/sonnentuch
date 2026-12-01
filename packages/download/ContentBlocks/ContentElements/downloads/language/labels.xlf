@@ -68,6 +68,9 @@
       <trans-unit id="groups.flat.description">
         <source>The content is shown directly instead of in an accordion entry with this title; the subfolders of a folder become the top entries. The title is then only used in the backend.</source>
       </trans-unit>
+      <trans-unit id="layout.label">
+        <source>Background</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

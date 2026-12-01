@@ -10,8 +10,8 @@
     content (empty folders, no files) the whole section is left out.</f:comment>
 <f:variable name="groups" value="{f:render(section: 'Groups', arguments: {data: data})}"/>
 <f:if condition="{groups -> f:format.trim()}">
-    <section class="py-section" aria-labelledby="c{data.uid}-title">
-        <div class="container-page flex flex-col gap-8 lg:flex-row lg:gap-12 xl:gap-20">
+    <section class="{f:render(partial: 'Background', arguments: {layout: data.layout}) -> f:format.trim()}" data-background="{data.layout}" aria-labelledby="c{data.uid}-title">
+        <div class="container-page py-section flex flex-col gap-8 lg:flex-row lg:gap-12 xl:gap-20">
             <div class="flex flex-col gap-4 lg:w-90 lg:shrink-0">
                 <h2 id="c{data.uid}-title">{data.header}</h2>
                 <f:if condition="{data.bodytext}">

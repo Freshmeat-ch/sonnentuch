@@ -90,6 +90,10 @@
         <source>The content is shown directly instead of in an accordion entry with this title; the subfolders of a folder become the top entries. The title is then only used in the backend.</source>
         <target>Der Inhalt erscheint direkt statt in einem Akkordeon-Eintrag mit diesem Titel; die Unterordner eines Ordners werden zu den obersten Einträgen. Der Titel dient dann nur im Backend.</target>
       </trans-unit>
+      <trans-unit id="layout.label">
+        <source>Background</source>
+        <target>Hintergrund</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -7,6 +7,8 @@ prefixType: full
 # a folder of fileadmin/downloads/: its subfolders become nested accordion entries. A group without an entry of
 # its own («flat») shows its content directly, so a folder's subfolders become the top entries (download center).
 fields:
+  - identifier: layout
+    useExistingField: true
   - identifier: header
     useExistingField: true
     required: true

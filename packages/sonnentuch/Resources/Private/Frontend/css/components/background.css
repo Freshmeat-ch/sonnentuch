@@ -1,4 +1,4 @@
-/* Selectable background of text, text-image and gallery (data-background from tt_content.layout, Partials/Background).
+/* Selectable background of text, text-image, gallery, two columns and downloads (data-background from tt_content.layout, Partials/Background).
    Not in Figma: the yellow and dark variants re-colour what would vanish on them. */
 @layer components {
     [data-background="2"] {
@@ -35,6 +35,31 @@
     /* Charcoal focus outlines are invisible on dark grey; they are utilities, so the override is one too. */
     [data-background="3"] :focus-visible {
         outline-color: var(--color-white);
+    }
+
+    /* Download rows (Partials/Download/File) hover light yellow, which vanishes on sand and yellow. */
+    :is([data-background="1"], [data-background="2"]) [data-download-item] > a:is(:hover, :focus-visible) {
+        background-color: var(--color-white);
+    }
+
+    [data-background="3"] {
+        [data-download-item] > a:is(:hover, :focus-visible) {
+            background-color: var(--color-yellow);
+            color: var(--color-primary);
+        }
+
+        [data-download-item] > a:not(:hover, :focus-visible) .text-gray {
+            color: var(--color-line);
+        }
+
+        /* Open folder heads are light grey or sand (Partials/Download/Folder): white text would vanish on them. */
+        details[name^="downloads-"][open] > summary {
+            color: var(--color-primary);
+        }
+
+        [data-download-filter-input]::placeholder {
+            color: var(--color-line);
+        }
     }
 
     /* Two areas of the same colour read as one: the second drops its top padding. Also after a block with a fixed
