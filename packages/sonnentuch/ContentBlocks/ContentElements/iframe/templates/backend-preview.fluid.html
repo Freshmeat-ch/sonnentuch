@@ -1,6 +1,7 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 
@@ -8,8 +9,12 @@
 
 <f:section name="Content">
     <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
-        <p style="margin:0; font-size:12px; color:#6b7280; overflow-wrap:anywhere;">{data.url.url -> f:format.crop(maxCharacters: 120, append: '…')} &nbsp;|&nbsp; {data.height} px</p>
+        <p style="margin:0; font-size:12px; color:#6b7280; overflow-wrap:anywhere;">{data.url.url -> f:format.crop(maxCharacters: 120, append: '…')}</p>
     </be:link.editRecord>
+</f:section>
+
+<f:section name="Footer">
+    <f:translate key="{cb:languagePath()}:height.label"/>: {data.height}
 </f:section>
 
 </html>
