@@ -285,7 +285,7 @@ Aus `DOWNLOADCENTER-PLAN.md` (4.2, 4.3, 4.5) zusammengetragen:
   `sonnentuch:legacy:import-fe-users --pid=93` (läuft nur in leere Tabellen) und
   `sonnentuch:legacy:import-downloads`.
 - [ ] Redirect `/login` → Fachhändlerbereich (`t3://page?uid=65`) im Redirect-Modul anlegen, er liegt nur in der DB.
-- [ ] Die Redirects der alten URLs anlegen (siehe Redirects unten), die Vorschläge vorher mit dem Kunden klären.
+- [ ] `sonnentuch:legacy:import-redirects` (siehe Redirects unten), die Vorschläge vorher mit dem Kunden klären.
 - [ ] Die Redirects mit Host `sonnentuch.ddev.site` (automatisch beim Umbenennen von Slugs lokal entstanden) nicht übernehmen.
 - [ ] Scheduler-Task «Tabellen-Müllabfuhr» für `tx_download_log` (1 Jahr Aufbewahrung), täglich 04:30.
 - [ ] Scheduler-Task «Dateiindex aktualisieren» für `fileadmin`, alle 15 Minuten.
@@ -299,8 +299,9 @@ www.sonnentuch.ch abgefragt und über `SEITENABGLEICH.html` den neuen Seiten zug
 - Quelle mit Host `*`, Status 301, Ziel `t3://page?uid=<uid>`, bei Abschnitten mit Anker
   (`t3://page?uid=61#c364`, lokal getestet). Ein Schrägstrich am Ende der alten URL braucht keinen eigenen
   Redirect, TYPO3 findet beide Varianten.
-- Die Anker sind uids von Inhaltselementen. Falls die Inhalte vor dem Go-live neu importiert werden, die uids
-  nachführen.
+- `sonnentuch:legacy:import-redirects` (`--dry-run` zeigt die Liste) legt die Tabelle an. Abschnitte findet
+  der Command über ihre Überschrift auf der Zielseite. Die Anker in der Tabelle sind die uids vom 01.12.2026.
+  Redirects, deren Quelle es schon gibt, überspringt er; er kann also wiederholt laufen.
 - Unter `/stoffgenerator/` läuft neu die App (Apache liefert sie vor TYPO3 aus). Dafür braucht es keinen Redirect.
 - `/login` existiert schon (siehe oben).
 - Kein Redirect für URLs, die live schon 404 liefern (14 Seiten, 12 alte Redirects, v. a. alte Stelleninserate
