@@ -1,9 +1,9 @@
 <?php
 session_start();
-$language = $_GET["language"];
-
-if(!isset($language)){
-	$language = "de";
+// Security patch: the language becomes part of included file names, so only de and fr (as in index.php).
+$language = "de";
+if(isset($_GET["language"]) && $_GET["language"] == "fr"){
+	$language = "fr";
 }
 $_SESSION["language"] = $language;
 require_once("functions.php");

@@ -1,4 +1,9 @@
 <?php
+// Security patch: seo names a file below the document root that is read back, so only fabric images pass.
+if(!isset($_GET["seo"]) || !preg_match('/^_stoffgenerator\/stoffe\/[A-Za-z0-9_]+\.png$/', $_GET["seo"])){
+	http_response_code(404);
+	exit;
+}
 header('Content-Type: image/png');
 $tempimage = str_replace("stoffe/","stoffe/small/",$_GET["seo"]);
 

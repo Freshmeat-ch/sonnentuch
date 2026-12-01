@@ -44,7 +44,7 @@ class Translater{
 			$translated = $uebersetzungen[$str];
 			if(strval($translated."") == ""){
 				$translated = $str."*";
-				$this->addTranslation($str);
+				// Security patch: no addTranslation() here, it wrote page content into this PHP include.
 			}
 			return $translated;
 		}
