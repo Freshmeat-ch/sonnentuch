@@ -1,0 +1,13 @@
+# GET SEO PAGE URL
+RewriteEngine on
+RewriteBase /
+
+RewriteRule ^(.*)/small/(.*)\.png _stoffgenerator/small.img.php?seo=_stoffgenerator/$1/$2\.png&%{QUERY_STRING}
+
+
+#@__HCP_END__@#
+# Anything after the comment above is left alone
+<IfModule mod_php.c>
+   php_value error_reporting 22527
+   php_flag display_errors Off
+</IfModule>

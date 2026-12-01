@@ -1,0 +1,493 @@
+@import "base/jquery-ui.css";
+@import url(https://fonts.googleapis.com/css?family=Rajdhani:400,300,500,600,700);
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: 'Rajdhani', sans-serif;
+	font-size:10pt;
+	color:#666666;
+	background-color:#FFFFFF;
+}
+
+#maincontainer{
+	width:946px;
+	background-color:#FFFFFF;
+	height:620px;
+	overflow:hidden;
+}
+
+h3{
+	float: left;
+	clear: none;
+	display:block;
+	margin:0px;
+	width:125px;
+	padding:2px 2px 2px 7px;
+	font-size:10pt;
+	line-height:1.0em;
+	background-image:url(../pagemedia/bull.png);
+	background-repeat:no-repeat;
+	background-position:left 5px;
+	
+}
+#left_container a{
+color:#333333;
+text-decoration:none;
+
+}
+#left_container h3{
+margin-top:4px;
+}
+#left_container h3:first-child{
+margin-top:5px;
+}
+#left_container {
+	float: left;
+	clear: none;
+	width: 298px;
+	padding: 0px;
+	margin:0px 10px 0px 10px;
+}
+
+#left_container #block_description{
+	float: left;
+	clear: none;
+	width: 298px;
+	height: 115px;
+	max-height: 15px;
+	min-height: 115px;
+	overflow: hidden;
+}
+
+#left_container #block_filter {
+	float: left;
+	clear: none;
+	width:144px;
+	padding: 0px;
+	margin:0px 5px 5px 0px;
+	background-color:#e3e4e5;
+	min-height: 398px;
+	max-height: 398px;
+	height: 398px;
+	border-bottom:none;
+	overflow: hidden;
+}
+
+#left_container #block_second{
+	float: left;
+	clear: none;
+	padding: 0px;
+	margin:0px;	
+	width:149px;
+	background-color:#e3e4e5;
+	min-height: 398px;
+	max-height: 398px;
+	height: 398px;
+	border-bottom:none;
+	overflow: hidden;
+}
+#left_container #block_suche,#left_container #block_link,#left_container #block_wand,#left_container #block_struktur {
+	float: left;
+	clear: none;
+	width:149px;
+	padding: 0px;
+	margin:0px 0px 0px 0px;
+	background-color:#e3e4e5;
+	border-bottom:none;
+}
+#left_container #block_wand{
+border-bottom:none;
+}
+
+.dessinfeld{
+	width:144px;
+	margin:0px;
+	padding:0px;
+}
+
+
+#right_container {
+	float: left;
+	clear: none;
+	width: 628px;
+}
+
+#footer_container {
+	float: left;
+	clear: both;
+	width: 936px;
+	height: 75px;
+	margin: 0 10px 0 10px;
+	background-color: #ececed;
+}
+
+
+/*********** STORE ***********/
+#wand {
+	float: left;
+	clear: none;
+	width: 628px;
+	height: 345px;
+	background-image: url(../pagemedia/wand.png);
+	background-position: top left;
+	background-repeat: no-repeat;
+	text-align: center;
+	font-size: 14px;
+	font-weight: bold;
+}
+
+#store{
+	float: left;
+	clear: none;
+	width: 628px;
+	margin-top: 28px;
+}
+
+#store img{
+	float: left;
+	clear: none;
+	width: 588px;
+	margin-left:20px;
+}
+
+#wand a {
+	display:inline-block;
+	width:120px;
+	background-color: black;
+	border: 1px solid white;
+	color: #ffffff;
+	text-decoration: none;
+	margin-top:170px;
+	padding: 2px 10px 2px 10px;
+}
+#wandtext{
+	float: left;
+	clear:none;
+	width: 628px;
+	background-color: #e3e4e5;
+}
+#wandtext_titel {
+	float: left;
+	clear: both;
+	margin: 0px;
+	padding: 0px 10px 0px 10px;
+	width: 608px;
+	background-color: #aaa9a6;
+	color: #000000;
+	font-weight: bold;
+	border-bottom: 5px solid #fff;
+	min-height: 20px;
+	height: 20px;
+	max-height: 20px;
+	line-height: 20px;
+	overflow: hidden;
+}
+
+#wandtext_li {
+	float: left;
+	clear: both;
+	padding: 0px 5px 0px 10px;
+	width: 299px;
+	background-color: #e3e4e5;
+	color: #58585a;
+}
+
+#wandtext_re {
+	float: left;
+	clear: none;
+	padding: 0px 10px 0px 5px;
+	width: 299px;
+	background-color: #e3e4e5;
+	color: #58585a;
+}
+#wandtext_li p,#wandtext_re p{
+margin-top:3px;
+margin-bottom:3px;
+}
+
+#wandtext_li ul,#wandtext_re ul{
+margin-top:3px;
+margin-bottom:3px;
+}
+
+#wandtext_li p,#wandtext_re p, #block_description p{
+margin-top:3px;
+margin-bottom:10px;
+}
+
+#description{
+	float: left;
+	clear: none;
+	min-height: 99px;
+	max-height: 99px;
+	height: 99px;
+	overflow: hidden;
+}
+
+#description ul{
+	margin-left: 0px;
+	padding-left: 15px;
+}
+
+#description li{
+
+	list-style-type: square;
+	
+}
+
+
+#preview{
+	float: left;
+	clear: none;
+	padding: 0px;
+	margin-top:5px;
+	width: 628px;
+	height:38px;
+	background-color:#FFFFFF;
+	background-repeat:no-repeat;
+	background-size: 628px;
+	background-position: bottom;
+}
+
+#wandfarbe {
+	float: left;
+	clear: none;
+	width: 628px;
+	height: 345px;
+	background-image: url(../pagemedia/000_blank.png);
+	background-position: top left;
+	background-repeat: repeat;
+}
+
+#wandschwarz {
+	float: left;
+	clear: none;
+	width: 628px;
+	height: 345px;
+}
+
+/*********** FOOTER-FILTER ***********/
+
+
+.stoffbox {
+	display:block;
+	float: left;
+	clear: none;
+	background-color: white;
+	width: 144px;
+	margin: 5px 5px 5px 5px;
+	text-align: center;
+	text-decoration:none;
+	line-height: 11pt;
+}
+
+.stoffabdeckung {
+	float: left;
+	clear: none;
+	width: 144px;
+	height: 50px;
+	background-image: url(../pagemedia/stoffabdeckung.png);
+	background-position: top left;
+	background-repeat: no-repeat;
+}
+
+/*SCROLLER MWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMW*/ 
+
+#slider{
+	padding:0px 10px 0px 10px;
+	float:left;
+	clear:none;
+	width:925px;
+	height:85px;
+}
+
+#slider a{
+	color:#000000;
+}
+	
+.scrollable {
+	position:relative;
+	overflow:hidden;
+	width: 855px;
+	height:75px;
+	float:left;
+}
+.scrollable .items {
+	width:20000em;
+	position:absolute;
+}
+.items div {
+	float:left;
+	clear:none;
+}
+
+.stoffmuster {
+	float: left;
+	clear: none;
+	width: 144px;
+	height: 50px;
+	background-color:transparent;
+	background-repeat:repeat;
+	
+}
+/*BUTTONS MWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMW*/
+#slider a.browse {
+	display:block;
+	width:30px;
+	height:75px;
+	float:left;
+	margin:0px 0px;
+	cursor:pointer;
+	font-size:10pt;
+}
+#slider a.nobrowse {
+	display:block;
+	width:30px;
+	height:75px;
+	float:left;
+	margin:0px 0px;
+	cursor:pointer;
+	font-size:10pt;
+	background-color:#B4B4B4;
+	background:none;
+}
+
+#slider a.right{
+	background:url(../pagemedia/pfeil_re.jpg) no-repeat center;
+} 
+/* left */
+#slider a.left
+{
+	background:url(../pagemedia/pfeil_li.jpg) no-repeat center;
+	margin-left: 0px;
+} 
+/*BUTTONS MWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMW*/
+/*.pagemedia/pfeil_li.jpg
+pagemedia/pfeil_re.jpg
+*/
+
+h1 {
+	margin: 0 0 4px 0;
+	padding: 0;
+	font-weight: bold;
+	font-size: 16px;
+}
+
+
+/*LOADER MWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMW*/
+#loader{
+	display:none;
+	position:absolute;
+	z-index:500;
+	left:0px;
+	top:0px;
+	width:100%;
+	height:100%;
+	background-image:url(../pagemedia/50_percent_black.png);
+	background-repeat:repeat;
+	text-align:center;
+}
+#loader img{
+	margin-top:20%;
+}
+
+/*MWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMWMW*/
+#red, #green, #blue, #black {
+	float: left;
+	clear: none;
+	width: 10px;
+	height:100px;
+	margin: 10px;
+	background-color:#666666;
+}
+
+#red .ui-slider-range { background: #ef2929; }
+#red .ui-slider-handle { border-color: #ef2929; }
+#green .ui-slider-range { background: #8ae234; }
+#green .ui-slider-handle { border-color: #8ae234; }
+#blue .ui-slider-range { background: #729fcf; }
+#blue .ui-slider-handle { border-color: #729fcf; }
+#black .ui-slider-range { background: #000000; }
+#black .ui-slider-handle { border-color: #000000; }
+
+div.wandfarbe {
+	float: left;
+	clear: none;
+	width:129px;
+	padding: 5px 10px 5px 10px !important;
+}
+
+
+div.wandstruktur, 
+#muster,
+#farben, 
+#kategorie {
+	float: left;
+	clear: none;
+	width:134px;
+	padding: 0px 0px 0px 10px !important;
+}
+
+#muster,
+#kategorie {
+	margin-bottom: 10px;
+}
+
+#muster a, 
+#farben a,
+#kategorie a, 
+div.wandstruktur a{
+	font-size:10pt;
+	display:block;
+	padding:1px 0px 0px 7px;
+	width:125px;
+	margin:0px 0px 1px 0px;
+	color:#333333;
+	text-decoration:none;
+	background-image:url(../pagemedia/bull.png);
+	background-repeat:no-repeat;
+	background-position:left center;
+}
+
+#muster a.active, 
+#farben a.active, 
+#kategorie a.active,
+div.wandstruktur a.active{
+/*background-color:#FFFFFF;*/
+	color:#000000;
+	font-weight:bold;
+	background-image:url(../pagemedia/bull_active.png);
+	background-repeat:no-repeat;
+}
+
+
+/*MWMW*/
+
+
+.modal_disabled{
+	position: fixed;
+	left:0px;
+	top:0px;
+	right:0px;
+	bottom:0px;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0,0,0,0.5);
+}
+
+.modal_content{
+	text-align: center;
+	font-size: 18px;
+	font-weight: normal;
+	position: absolute;
+	top:50%;
+	left:50%;
+	width: 360px;
+	height: 160px;
+	margin: -80px -180px;;
+	padding: 20px;
+	background-color: rgb(255,255,255);
+}
+
+

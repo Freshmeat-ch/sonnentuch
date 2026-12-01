@@ -1,0 +1,146 @@
+@import "base/jquery-ui.css";
+@import "base/jquery-ui.css";
+@import url(https://fonts.googleapis.com/css?family=Rajdhani:400,300,500,600,700);
+
+@page {
+	size: landscape;
+}
+body {
+	margin: 0;
+	padding: 0;
+	font-family: 'Rajdhani', sans-serif;
+	font-size:13px;
+	color:#666666;
+	background-color:#FFFFFF;
+}
+p{
+	display:block;
+	margin:0px 0px 10px 0px;
+	padding:0px;
+}
+
+ul{
+	display:block;
+	margin-top:0px;
+	padding-top:0px;
+	margin-bottom:0px;
+	padding-bottom:0px;
+}
+
+#right_container {
+	float: left;
+	clear: none;
+	width: 1000px;
+	background-color:#FFFFFF;
+}
+
+
+#wandfarbe {
+	float: left;
+	clear: none;
+	width: 1000px;
+	height: 549px;
+	background-image: url(../pagemedia/000_blank.png);
+	background-position: top left;
+	background-repeat: repeat;
+}
+
+#wandschwarz {
+	float: left;
+	clear: none;
+	width: 1000px;
+	height: 549px;
+}
+
+
+/*********** STORE ***********/
+#wand {
+	float: left;
+	clear: none;
+	width: 1000px;
+	height: 549px;
+	background-image: url(../pagemedia/wand_gross.png);
+	background-position: top left;
+	background-repeat: no-repeat;
+	text-align: center;
+	font-size: 14px;
+	font-weight: bold;
+}
+
+#store{
+	float: left;
+	clear: none;
+	width: 1000px;
+	margin-top: 28px;
+}
+
+#store img{
+	float: left;
+	clear: none;
+	width: 960px;
+	margin-left:20px;
+}
+
+
+#wandtext{
+	float: left;
+	clear:none;
+	width: 1000px;
+	background-color: #e3e4e5;
+}
+#wandtext_titel {
+	float: left;
+	clear: none;
+	margin-top: 0px;
+	padding: 3px 10px 3px 10px;
+	width: 980px;
+	background-color: #aaa9a6;
+	color: #000000;
+	font-weight: bold;
+}
+
+#wandtext_li {
+	float: left;
+	clear: none;
+	padding: 2px 5px 2px 10px;
+	width: 480px;
+	background-color: #e3e4e5;
+	color: #58585a;
+}
+
+#wandtext_re {
+	float: left;
+	clear: none;
+	padding: 2px 10px 2px 5px;
+	width: 480px;
+	background-color: #e3e4e5;
+	color: #58585a;
+}
+
+
+#preview{
+	float: left;
+	clear: none;
+	padding: 0px;
+	width: 1000px;
+	margin-top:0px;
+	height:40px;
+	background-color:#58585a;
+	background-repeat:repeat;
+}
+
+.preview_container {
+	width: 1000px;
+	display: flex;
+	overflow: hidden;
+}
+
+.preview_container	img {
+		float: left;
+		display: inline-block;
+}
+
+#description li{
+	list-style-type: square;
+}
+
