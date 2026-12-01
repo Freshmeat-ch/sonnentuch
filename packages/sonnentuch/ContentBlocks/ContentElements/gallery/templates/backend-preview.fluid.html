@@ -1,6 +1,7 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 
@@ -14,6 +15,11 @@
             </f:for>
         </div>
     </be:link.editRecord>
+</f:section>
+
+<f:section name="Footer">
+    <f:translate key="{cb:languagePath()}:columns.label"/>: <f:translate key="{cb:languagePath()}:columns.items.{data.columns}.label"/>
+    <f:if condition="{data.layout}"> &nbsp;|&nbsp; <f:render partial="Backend/Background" arguments="{layout: data.layout}" /></f:if>
 </f:section>
 
 </html>

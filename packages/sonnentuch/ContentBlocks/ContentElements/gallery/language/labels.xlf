@@ -20,6 +20,9 @@
       <trans-unit id="columns.label">
         <source>Columns (from 1024px)</source>
       </trans-unit>
+      <trans-unit id="columns.items.1.label">
+        <source>1</source>
+      </trans-unit>
       <trans-unit id="columns.items.2.label">
         <source>2</source>
       </trans-unit>
