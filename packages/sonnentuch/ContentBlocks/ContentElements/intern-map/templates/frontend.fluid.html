@@ -55,8 +55,9 @@
         <f:comment>
             Status left, category filter right; wrap-reverse puts the filter above the status when both don't fit in
             one line. The filter holds the customer categories of the current hits, built by intern-map.js; none for dealers.
+            min-h-8 keeps the height of a pill row, so list and map don't jump when the filter goes.
         </f:comment>
-        <div class="mt-4 flex flex-wrap-reverse items-center justify-between gap-x-6 gap-y-3">
+        <div class="mt-4 flex min-h-8 flex-wrap-reverse items-center justify-between gap-x-6 gap-y-3">
             <p class="text-caption text-secondary data-error:text-error" role="status" data-intern-map-status></p>
             <fieldset class="flex flex-wrap gap-2" hidden data-intern-map-filter>
                 <legend class="sr-only">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.categories')}</legend>
