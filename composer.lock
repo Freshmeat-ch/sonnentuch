@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bfc0bf750f17d87f2123692c5378a72c",
+    "content-hash": "8ae0f724b54b4f1efc0dd0e71dd42b82",
     "packages": [
         {
             "name": "b13/container",
@@ -8464,6 +8464,43 @@
             }
         },
         {
+            "name": "variabel/stoffgenerator",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "./packages/stoffgenerator",
+                "reference": "f1c7562e8e8b1e112d85e793945d01ce15b3d916"
+            },
+            "require": {
+                "friendsoftypo3/content-blocks": "^2.4",
+                "typo3/cms-core": "^14.3"
+            },
+            "type": "typo3-cms-extension",
+            "extra": {
+                "typo3/cms": {
+                    "extension-key": "stoffgenerator"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Variabel\\Stoffgenerator\\": "Classes"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "authors": [
+                {
+                    "name": "Cornel Widmer",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Stoffgenerator of the old website (frozen, served at /stoffgenerator/) and its content element",
+            "transport-options": {
+                "relative": true
+            }
+        },
+        {
             "name": "webmozart/assert",
             "version": "2.5.1",
             "source": {
@@ -10054,7 +10091,8 @@
     "minimum-stability": "stable",
     "stability-flags": {
         "variabel/download": 20,
-        "variabel/sonnentuch": 20
+        "variabel/sonnentuch": 20,
+        "variabel/stoffgenerator": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,

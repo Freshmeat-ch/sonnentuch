@@ -1,8 +1,7 @@
 # GET SEO PAGE URL
 RewriteEngine on
-RewriteBase /
 
-RewriteRule ^(.*)/small/(.*)\.png _stoffgenerator/small.img.php?seo=_stoffgenerator/$1/$2\.png&%{QUERY_STRING}
+RewriteRule ^(.*)/small/(.*)\.png small.img.php?seo=$1/$2\.png&%{QUERY_STRING}
 
 
 #@__HCP_END__@#

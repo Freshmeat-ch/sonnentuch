@@ -5,7 +5,7 @@ class Translater{
 	private $root 				= "";
 	public function __construct($language){
 		$this->language = $language;
-		$this->root = $_SERVER['DOCUMENT_ROOT']."/_stoffgenerator/classes";
+		$this->root = __DIR__;
 	}
 	public function setLanguage($language){
 		$this->language = strtolower($language);	

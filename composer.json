@@ -39,7 +39,8 @@
 		"typo3/cms-tstemplate": "^14.3",
 		"typo3/cms-viewpage": "^14.3",
 		"variabel/download": "@dev",
-		"variabel/sonnentuch": "@dev"
+		"variabel/sonnentuch": "@dev",
+		"variabel/stoffgenerator": "@dev"
 	},
 	"scripts": {
 		"post-update-cmd": [

@@ -138,7 +138,7 @@ ob_start();
              </div>
              <?php if($oem == false){ ?>
              <div id="block_link">
-             <h3><a href="/produkte-und-informationen/stoffe-und-dessins/" target="_parent">{{Zum Menu «Stoffe und Zubehör»}}</a></h3>
+             <h3><a href="/inspiration/stoffkollektionen" target="_parent">{{Zum Menu «Stoffe und Zubehör»}}</a></h3>
              </div>
              <?php } ?> 
              <div id="block_struktur"> 

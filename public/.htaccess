@@ -316,6 +316,9 @@ AddDefaultCharset utf-8
 	RewriteRule ^etpl\.pdf$ https://%{HTTP_HOST}/fileadmin/downloads/6_KUNDENDOKUMENTE/etpl.pdf [R=301,L]
 	RewriteRule ^pl\.pdf$ https://%{HTTP_HOST}/fileadmin/downloads/6_KUNDENDOKUMENTE/pl.pdf [R=301,L]
 
+	# The Stoffgenerator of the old website, also embedded by partners (?oem=true), lives at /stoffgenerator/ now.
+	RewriteRule ^_stoffgenerator/(.*)$ https://%{HTTP_HOST}/stoffgenerator/$1 [R=301,L]
+
 	# Downloads are served by the download route only: TYPO3 redirects old file URLs to it.
 	# Web images stay public because content references them directly, except in the login area.
 	# Kept here rather than in fileadmin, where an SFTP sync could silently remove the rules.

@@ -21,6 +21,13 @@ CLAUDE.md
 /public/*
 !/public/.htaccess
 !/public/robots.txt
+!/public/stoffgenerator
+
+# Stoffgenerator image cache, rebuilt on demand
+/packages/stoffgenerator/app/temp/*
+!/packages/stoffgenerator/app/temp/.gitkeep
+# The fabric of a new session is gone from stoffe/, only its cached image is left
+!/packages/stoffgenerator/app/temp/G_5001_final.png
 
 
 # Environment secrets
