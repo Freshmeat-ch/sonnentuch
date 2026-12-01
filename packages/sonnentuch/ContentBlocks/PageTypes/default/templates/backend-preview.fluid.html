@@ -10,6 +10,19 @@
     <f:render partial="Backend/BreadcrumbPill" arguments="{title: data.title, editUid: data.uid}" />
 </f:if>
 
+<f:comment>Abstract (megamenu teaser, page head of product type pages) and teaser link label are in the Navigation tab.</f:comment>
+<f:if condition="{data.abstract} || {data.tx_sonnentuch_nav_link_label}">
+    <be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="abstract,tx_sonnentuch_nav_link_label" style="display:block; margin-bottom:1rem; padding:12px 16px; border:1px dashed #9ca3af; border-radius:12px; color:inherit; text-decoration:none;">
+        <p style="margin:0; font-size:12px; font-weight:bold; text-transform:uppercase;"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:pages.palette.navigation"/></p>
+        <f:if condition="{data.abstract}">
+            <p style="margin:8px 0 0;">{data.abstract}</p>
+        </f:if>
+        <f:if condition="{data.tx_sonnentuch_nav_link_label}">
+            <p style="margin:8px 0 0; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;"><span style="display:inline-block; width:8px; height:8px; margin-right:8px; border-radius:50%; background:#ffd400;"></span>{data.tx_sonnentuch_nav_link_label}</p>
+        </f:if>
+    </be:link.editRecord>
+</f:if>
+
 <f:comment>Image and short text of the tile in overviews, laid out like the product and news previews.</f:comment>
 <f:if condition="{data.media} || {data.overview_text}">
     <be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="media,variabel_default_overview_text">
