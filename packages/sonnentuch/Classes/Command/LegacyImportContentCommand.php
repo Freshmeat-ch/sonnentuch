@@ -33,7 +33,7 @@ final class LegacyImportContentCommand extends Command
     /** New page => old pages, in the order they appear on it. Same mapping as the downloads. */
     private const PAGES = [
         41 => [39], 42 => [40], 43 => [41], 49 => [125], 59 => [124], 61 => [86, 147, 88], 62 => [89], 63 => [91],
-        73 => [10], 74 => [117], 75 => [119],
+        73 => [10], 74 => [117], 75 => [119], 92 => [60, 62],
     ];
     /** Pages whose placeholder elements (text, text with image, gallery) the old content replaces. */
     private const PLACEHOLDER_PAGES = [62];
@@ -52,6 +52,7 @@ final class LegacyImportContentCommand extends Command
     {
         $this->addOption('connection', null, InputOption::VALUE_REQUIRED, 'TYPO3 database connection of the old website', 'Legacy');
         $this->addOption('dry-run', null, InputOption::VALUE_NONE, 'Only list what would be created');
+        $this->addOption('page', null, InputOption::VALUE_REQUIRED, 'Only import this new page, e.g. one added after the first run');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -59,8 +60,17 @@ final class LegacyImportContentCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $dryRun = (bool)$input->getOption('dry-run');
         $connection = (string)$input->getOption('connection');
+        $pages = self::PAGES;
+        if ($input->getOption('page') !== null) {
+            $page = (int)$input->getOption('page');
+            if (!isset(self::PAGES[$page])) {
+                $io->error(sprintf('Page %d is not in the mapping.', $page));
+                return Command::FAILURE;
+            }
+            $pages = [$page => self::PAGES[$page]];
+        }
 
-        $blocking = $this->blockingElements();
+        $blocking = $this->blockingElements(array_keys($pages));
         if ($blocking !== []) {
             $io->error(['The target pages already have content besides downloads, the import only runs once:', ...$blocking]);
             return Command::FAILURE;
@@ -70,7 +80,7 @@ final class LegacyImportContentCommand extends Command
         $commandMap = [];
         $report = [];
         $missingFiles = [];
-        foreach (self::PAGES as $newPage => $oldPages) {
+        foreach ($pages as $newPage => $oldPages) {
             $previous = null;
             $add = function (string $id, array $record, string $line) use (&$dataMap, &$previous, &$report, $newPage): void {
                 // The first element goes to the top of the page, above the downloads; the others follow it.
@@ -153,7 +163,7 @@ final class LegacyImportContentCommand extends Command
             }
         }
 
-        foreach ($this->placeholders() as $placeholder) {
+        foreach ($this->placeholders(array_keys($pages)) as $placeholder) {
             $commandMap['tt_content'][$placeholder['uid']]['delete'] = 1;
             $report[] = [(string)$placeholder['pid'], sprintf('Platzhalter gelöscht: %d «%s»', $placeholder['uid'], $placeholder['header'])];
         }
@@ -184,21 +194,22 @@ final class LegacyImportContentCommand extends Command
     /**
      * Elements on the target pages other than downloads and the placeholders to replace.
      *
+     * @param list<int> $pages
      * @return list<string>
      */
-    private function blockingElements(): array
+    private function blockingElements(array $pages): array
     {
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tt_content');
         $rows = $queryBuilder
             ->select('uid', 'pid', 'CType')
             ->from('tt_content')
             ->where(
-                $queryBuilder->expr()->in('pid', array_keys(self::PAGES)),
+                $queryBuilder->expr()->in('pid', $pages),
                 $queryBuilder->expr()->neq('CType', $queryBuilder->createNamedParameter('variabel_downloads')),
             )
             ->executeQuery()
             ->fetchAllAssociative();
-        $placeholderUids = array_column($this->placeholders(), 'uid');
+        $placeholderUids = array_column($this->placeholders($pages), 'uid');
         return array_values(array_map(
             static fn(array $row): string => sprintf('page %d, element %d (%s)', $row['pid'], $row['uid'], $row['CType']),
             array_filter($rows, static fn(array $row): bool => !in_array($row['uid'], $placeholderUids, true))
@@ -206,16 +217,21 @@ final class LegacyImportContentCommand extends Command
     }
 
     /**
+     * @param list<int> $pages
      * @return list<array<string, mixed>>
      */
-    private function placeholders(): array
+    private function placeholders(array $pages): array
     {
+        $placeholderPages = array_values(array_intersect(self::PLACEHOLDER_PAGES, $pages));
+        if ($placeholderPages === []) {
+            return [];
+        }
         $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tt_content');
         return $queryBuilder
             ->select('uid', 'pid', 'header')
             ->from('tt_content')
             ->where(
-                $queryBuilder->expr()->in('pid', self::PLACEHOLDER_PAGES),
+                $queryBuilder->expr()->in('pid', $placeholderPages),
                 $queryBuilder->expr()->in('CType', $queryBuilder->createNamedParameter(self::PLACEHOLDER_TYPES, Connection::PARAM_STR_ARRAY)),
             )
             ->orderBy('sorting')
