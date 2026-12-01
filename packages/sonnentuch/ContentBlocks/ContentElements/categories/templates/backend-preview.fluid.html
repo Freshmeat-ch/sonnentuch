@@ -2,6 +2,7 @@
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
     xmlns:cb="http://typo3.org/ns/TYPO3/CMS/ContentBlocks/ViewHelpers"
+    xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
 
@@ -13,31 +14,32 @@
 <f:section name="Content">
     <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
         <p style="margin:0; font-weight:bold;">{data.title -> f:format.nl2br()}</p>
-        <f:comment>The subpages are only known to the frontend menu; tiles of the parent page would mislead.</f:comment>
-        <f:if condition="{data.mode} == 'subpages' || {data.mode} == 'current'">
-            <f:then>
-                <p style="margin:8px 0 0; font-size:12px; color:#6b7280;">
-                    <f:if condition="{data.mode} == 'current'">
-                        <f:then><f:translate key="{cb:languagePath()}:preview.current"/></f:then>
-                        <f:else><f:translate key="{cb:languagePath()}:preview.subpages" arguments="{0: data.pages.0.title}"/></f:else>
-                    </f:if>
-                </p>
-            </f:then>
-            <f:else>
-                <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:12px; margin-top:16px;">
-                    <f:for each="{data.pages}" as="page">
-                        <div style="border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; font-size:12px;">
-                            <f:if condition="{page.media}">
-                                <f:then><f:image image="{page.media.0}" width="200c" height="280c" style="display:block; width:100%; height:auto;"/></f:then>
-                                <f:else><div style="aspect-ratio:5/7; background:#f3f4f6; display:flex; align-items:center; justify-content:center; color:#9ca3af;"><f:translate key="{cb:languagePath()}:preview.no_image"/></div></f:else>
-                            </f:if>
-                            <p style="margin:0; padding:8px 10px; font-weight:bold;">{page.title}</p>
-                        </div>
-                    </f:for>
-                </div>
-            </f:else>
-        </f:if>
+        <f:switch expression="{data.mode}">
+            <f:case value="subpages">
+                <p style="margin:8px 0 0; font-size:12px; color:#6b7280;"><f:translate key="{cb:languagePath()}:preview.subpages" arguments="{0: data.pages.0.title}"/></p>
+                <st:subpages pageUid="{data.pages.0.uid}" as="pages"><f:render section="Tiles" arguments="{pages: pages}"/></st:subpages>
+            </f:case>
+            <f:case value="current">
+                <p style="margin:8px 0 0; font-size:12px; color:#6b7280;"><f:translate key="{cb:languagePath()}:preview.current"/></p>
+                <st:subpages pageUid="{data.pid}" as="pages"><f:render section="Tiles" arguments="{pages: pages}"/></st:subpages>
+            </f:case>
+            <f:defaultCase><f:render section="Tiles" arguments="{pages: data.pages}"/></f:defaultCase>
+        </f:switch>
     </be:link.editRecord>
+</f:section>
+
+<f:section name="Tiles">
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:12px; margin-top:16px;">
+        <f:for each="{pages}" as="page">
+            <div style="border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; font-size:12px;">
+                <f:if condition="{page.media}">
+                    <f:then><f:image image="{page.media.0}" width="200c" height="280c" style="display:block; width:100%; height:auto;"/></f:then>
+                    <f:else><div style="aspect-ratio:5/7; background:#f3f4f6; display:flex; align-items:center; justify-content:center; color:#9ca3af;"><f:translate key="{cb:languagePath()}:preview.no_image"/></div></f:else>
+                </f:if>
+                <p style="margin:0; padding:8px 10px; font-weight:bold;">{page.title}</p>
+            </div>
+        </f:for>
+    </div>
 </f:section>
 
 <f:section name="Footer">
