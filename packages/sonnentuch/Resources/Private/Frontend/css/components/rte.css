@@ -30,12 +30,12 @@
             @apply flex list-decimal flex-col gap-5 pl-4.5 marker:font-bold;
         }
 
-        /* Links as in the footer (.link-pill: pill on hover), plus a light grey underline so they stand out in running
-           text without hover (WCAG 1.4.1); buttons are chosen in the link browser. box-decoration-clone keeps the pill
-           rounded on every line of a wrapped link. */
+        /* Links with a light grey underline so they stand out in running text without hover (WCAG 1.4.1); buttons are
+           chosen in the link browser. On hover the underline turns thicker; a pill with padding would cover the
+           neighbouring text. */
         & a:not(.btn) {
-            @apply -mx-3 box-decoration-clone rounded-full px-3 py-1 underline decoration-gray decoration-1 underline-offset-4 transition-colors;
-            @apply hover:bg-yellow-light focus-visible:bg-yellow-light;
+            @apply underline decoration-gray decoration-1 underline-offset-4 transition-[text-decoration-thickness];
+            @apply hover:decoration-2 focus-visible:decoration-2;
         }
     }
 }

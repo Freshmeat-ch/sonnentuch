@@ -6,10 +6,6 @@
             @apply bg-slate;
         }
 
-        .rte a:not(.btn) {
-            @apply hover:bg-white focus-visible:bg-white;
-        }
-
         .btn-yellow {
             @apply bg-slate text-inverse before:bg-yellow;
         }
@@ -24,10 +20,6 @@
     }
 
     [data-background="3"] {
-        .rte a:not(.btn) {
-            @apply hover:bg-yellow hover:text-primary focus-visible:bg-yellow focus-visible:text-primary;
-        }
-
         .btn-primary {
             @apply bg-white text-primary;
         }
