@@ -232,7 +232,7 @@ für neue Seiten).
 
 Nächste Schritte (noch nicht gebaut, hängen vom Inventar ab): Inhalte pro CType
 in die Content Blocks übernehmen, `fileadmin` kopieren und FAL-Referenzen
-übertragen, Redirects alte URL → neue Seite aus `pages.csv` erzeugen.
+übertragen. Die Redirects der alten URLs stehen unter Go-live › Redirects.
 
 ## Entscheide
 
@@ -267,7 +267,7 @@ Am 23.11.2026 durchgegangen.
 
 - Link «Made in St.Gallen» fehlt (Site-Setting `sonnentuch.contact.madeInSg`,
   heute `#`).
-- Produkte: Noch nicht zugeordnet: Kontaktseite; unklar, ob Seitenbeschattungen einem alten Produkt entspricht.
+- Produkte: Unklar, ob Seitenbeschattungen einem alten Produkt entspricht.
 - Produkte: «Terrassen- & Wintergartenmarkisen» in zwei Seiten aufteilen
   (Piktogramme `pikto_terrassenmarkise` und `pikto_wintergartenmarkise`); bis
   dahin zeigt die Seite das Terrassenmarkisen-Piktogramm.
@@ -285,12 +285,116 @@ Aus `DOWNLOADCENTER-PLAN.md` (4.2, 4.3, 4.5) zusammengetragen:
   `sonnentuch:legacy:import-fe-users --pid=93` (läuft nur in leere Tabellen) und
   `sonnentuch:legacy:import-downloads`.
 - [ ] Redirect `/login` → Fachhändlerbereich (`t3://page?uid=65`) im Redirect-Modul anlegen, er liegt nur in der DB.
+- [ ] Die Redirects der alten URLs anlegen (siehe Redirects unten), die Vorschläge vorher mit dem Kunden klären.
+- [ ] Die Redirects mit Host `sonnentuch.ddev.site` (automatisch beim Umbenennen von Slugs lokal entstanden) nicht übernehmen.
 - [ ] Scheduler-Task «Tabellen-Müllabfuhr» für `tx_download_log` (1 Jahr Aufbewahrung), täglich 04:30.
 - [ ] Scheduler-Task «Dateiindex aktualisieren» für `fileadmin`, alle 15 Minuten.
 - [ ] `fileadmin/standorte/.htaccess` mit `Require all denied` liegt auf dem Server (fileadmin ist nicht in Git).
 
+### Redirects
+
+Am 01.12.2026 erhoben: alle Seiten der `legacy`-DB und alle 28 Redirects der alten Website gegen
+www.sonnentuch.ch abgefragt und über `SEITENABGLEICH.html` den neuen Seiten zugeordnet.
+
+- Quelle mit Host `*`, Status 301, Ziel `t3://page?uid=<uid>`, bei Abschnitten mit Anker
+  (`t3://page?uid=61#c364`, lokal getestet). Ein Schrägstrich am Ende der alten URL braucht keinen eigenen
+  Redirect, TYPO3 findet beide Varianten.
+- Die Anker sind uids von Inhaltselementen. Falls die Inhalte vor dem Go-live neu importiert werden, die uids
+  nachführen.
+- Unter `/stoffgenerator/` läuft neu die App (Apache liefert sie vor TYPO3 aus). Dafür braucht es keinen Redirect.
+- `/login` existiert schon (siehe oben).
+- Kein Redirect für URLs, die live schon 404 liefern (14 Seiten, 12 alte Redirects, v. a. alte Stelleninserate
+  und News), für technische Seiten (`/404`, `/abmeldung-erfolgt`, `/extern`, `/footer-content`, `/loginbox`)
+  und für `/verkaufsdokumentation` (Link auf ein PDF, das live fehlt). Ebenso nicht für den alten Redirect
+  `/sonnentuch.ch/`.
+- «Vorschlag» heisst: keine Entsprechung auf der neuen Website, Ziel ist eine Annahme.
+
+| Alte URL | Neue Seite | Bemerkung |
+|---|---|---|
+| `/ausschreibungstexte` | 50 `/service/infocenter/downloads` |  |
+| `/fachhaendlersuche` | 45 `/service/fachhaendlersuche` |  |
+| `/firma` | 61 `/ueber-uns/sonnentuch-ag` | Ordner, live Shortcut auf Sonnentuch AG |
+| `/firma/sonnentuch-ag` | 61 `/ueber-uns/sonnentuch-ag` |  |
+| `/firma/sonnentuch-ag/chronik` | 63 `/ueber-uns/sonnentuch-ag/chronik` |  |
+| `/firma/sonnentuch-ag/fertigung` | 62 `/ueber-uns/sonnentuch-ag/ueberzeugung-qualitaet` |  |
+| `/firma/sonnentuch-ag/kontakt-und-anfahrt` | 61 `/ueber-uns/sonnentuch-ag#c364` |  |
+| `/firma/sonnentuch-ag/made-in-stgallen` | 61 `/ueber-uns/sonnentuch-ag#c331` |  |
+| `/firma/sonnentuch-ag/ueber-uns` | 61 `/ueber-uns/sonnentuch-ag#c330` |  |
+| `/kontakt` | 61 `/ueber-uns/sonnentuch-ag#c364` | live Shortcut auf «Kontakt und Anfahrt», Top-Navigation |
+| `/offene-stellen` | 59 `/ueber-uns/wir-suchen` | Ordner, live Shortcut auf Stelleninserate |
+| `/offene-stellen/news/getrieberoller` | 31 `/produkte/fenster-fassade/rollos/getrieberoller` | live Shortcut auf das Produkt |
+| `/offene-stellen/news/matic-impulsschweissanlage` | 64 `/ueber-uns/sonnentuch-ag/news` | Vorschlag: alte News, nicht übernommen |
+| `/offene-stellen/news/motorroller` | 32 `/produkte/fenster-fassade/rollos/motorroller` | live Shortcut auf das Produkt |
+| `/offene-stellen/news/neue-kollektion` | 92 `/inspiration/stoffkollektionen#c374` | live Shortcut auf Sonnacryl |
+| `/offene-stellen/news/releva` | 15 `/produkte/terrasse-balkon/gelenkarmmarkisen/releva` | live Shortcut auf das Produkt |
+| `/offene-stellen/news/rocca-300400` | 64 `/ueber-uns/sonnentuch-ag/news` | Vorschlag: alte News, nicht übernommen |
+| `/offene-stellen/stelleninserate` | 59 `/ueber-uns/wir-suchen` |  |
+| `/offene-stellen/stelleninserate/produktionsmitarbeiter` | 59 `/ueber-uns/wir-suchen` |  |
+| `/produkte-und-informationen` | 2 `/produkte` | Ordner, live Shortcut auf Gelenkarmmarkisen; neu die Produktübersicht |
+| `/produkte-und-informationen/antriebe-und-steuerungen` | 40 `/produkte/smart-home` |  |
+| `/produkte-und-informationen/antriebe-und-steuerungen/elero` | 43 `/produkte/smart-home/elero` |  |
+| `/produkte-und-informationen/antriebe-und-steuerungen/somfy` | 41 `/produkte/smart-home/somfy` |  |
+| `/produkte-und-informationen/antriebe-und-steuerungen/somfy-io-homecontrolr` | 42 `/produkte/smart-home/somfy-io-homecontrolr` |  |
+| `/produkte-und-informationen/endverbraucher/bedienungsanleitung-fuer-endverbraucher` | 49 `/service/infocenter/gebrauchs-pflegehinweise` |  |
+| `/produkte-und-informationen/fassadenmarkisen` | 22 `/produkte/fenster-fassade/fassadenmarkisen` |  |
+| `/produkte-und-informationen/fassadenmarkisen/fara` | 23 `/produkte/fenster-fassade/fassadenmarkisen/fara` |  |
+| `/produkte-und-informationen/fassadenmarkisen/lero` | 24 `/produkte/fenster-fassade/fassadenmarkisen/lero` |  |
+| `/produkte-und-informationen/fassadenmarkisen/lero-zip-130-ii` | 25 `/produkte/fenster-fassade/fassadenmarkisen/lero-zip-130-ii` |  |
+| `/produkte-und-informationen/fassadenmarkisen/lerotec` | 26 `/produkte/fenster-fassade/fassadenmarkisen/lerotec` |  |
+| `/produkte-und-informationen/fassadenmarkisen/typ-f` | 28 `/produkte/fenster-fassade/fassadenmarkisen/typ-f` |  |
+| `/produkte-und-informationen/fassadenmarkisen/typ-s` | 27 `/produkte/fenster-fassade/fassadenmarkisen/typ-s` |  |
+| `/produkte-und-informationen/gelenkarmmarkisen` | 4 `/produkte/terrasse-balkon/gelenkarmmarkisen` |  |
+| `/produkte-und-informationen/gelenkarmmarkisen/comfort` | 7 `/produkte/terrasse-balkon/gelenkarmmarkisen/comfort` |  |
+| `/produkte-und-informationen/gelenkarmmarkisen/comfort-duo-sitzplatz` | 8 `/produkte/terrasse-balkon/gelenkarmmarkisen/comfort-duo-sitzplatz` |  |
+| `/produkte-und-informationen/gelenkarmmarkisen/normara` | 5 `/produkte/terrasse-balkon/gelenkarmmarkisen/normara` |  |
+| `/produkte-und-informationen/gelenkarmmarkisen/varietta` | 9 `/produkte/terrasse-balkon/gelenkarmmarkisen/varietta` |  |
+| `/produkte-und-informationen/gelenkarmmarkisen/wandara` | 6 `/produkte/terrasse-balkon/gelenkarmmarkisen/wandara` |  |
+| `/produkte-und-informationen/innenbeschattungen` | 49 `/service/infocenter/gebrauchs-pflegehinweise` |  |
+| `/produkte-und-informationen/kassettenmarkisen` | 4 `/produkte/terrasse-balkon/gelenkarmmarkisen` | keine eigene Kategorie mehr |
+| `/produkte-und-informationen/kassettenmarkisen/calmina-250` | 11 `/produkte/terrasse-balkon/gelenkarmmarkisen/calmina-250` |  |
+| `/produkte-und-informationen/kassettenmarkisen/excellino` | 14 `/produkte/terrasse-balkon/gelenkarmmarkisen/excellino` |  |
+| `/produkte-und-informationen/kassettenmarkisen/releva` | 15 `/produkte/terrasse-balkon/gelenkarmmarkisen/releva` |  |
+| `/produkte-und-informationen/kassettenmarkisen/rocca-300` | 12 `/produkte/terrasse-balkon/gelenkarmmarkisen/rocca-300` |  |
+| `/produkte-und-informationen/kassettenmarkisen/rocca-400` | 13 `/produkte/terrasse-balkon/gelenkarmmarkisen/rocca-400` |  |
+| `/produkte-und-informationen/spezialprodukte` | 34 `/produkte/sonderloesungen` |  |
+| `/produkte-und-informationen/spezialprodukte/alu-springrollo` | 30 `/produkte/fenster-fassade/rollos/alu-springrollo` |  |
+| `/produkte-und-informationen/spezialprodukte/getrieberoller` | 31 `/produkte/fenster-fassade/rollos/getrieberoller` |  |
+| `/produkte-und-informationen/spezialprodukte/korbmarkisen` | 85 `/produkte/fenster-fassade/korbmarkisen/korbmarkisen` |  |
+| `/produkte-und-informationen/spezialprodukte/motorroller` | 32 `/produkte/fenster-fassade/rollos/motorroller` |  |
+| `/produkte-und-informationen/spezialprodukte/sonn-roll` | 89 `/produkte/sonderloesungen/sicht-und-windwand/sonn-roll` |  |
+| `/produkte-und-informationen/spezialprodukte/sonnenschirme` | 90 `/produkte/terrasse-balkon/sonnenschirme/sonnenschirme` |  |
+| `/produkte-und-informationen/spezialprodukte/wandklappschirm` | 91 `/produkte/sonderloesungen/wandklappschirm/wandklappschirm` |  |
+| `/produkte-und-informationen/stoffe-und-dessins` | 92 `/inspiration/stoffkollektionen` |  |
+| `/produkte-und-informationen/stoffe-und-dessins/beschriftungen` | 92 `/inspiration/stoffkollektionen#c380` |  |
+| `/produkte-und-informationen/stoffe-und-dessins/sonnacryl` | 92 `/inspiration/stoffkollektionen#c374` |  |
+| `/produkte-und-informationen/stoffe-und-dessins/sonnplus` | 92 `/inspiration/stoffkollektionen#c375` |  |
+| `/produkte-und-informationen/stoffe-und-dessins/stoffgenerator` | 46 `/service/stoffgenerator` |  |
+| `/produkte-und-informationen/wintergaerten-und-terrassen` | 16 `/produkte/terrasse-balkon/terrassen-wintergartenmarkisen` |  |
+| `/produkte-und-informationen/wintergaerten-und-terrassen/sonnara-2000` | 17 `/produkte/terrasse-balkon/terrassen-wintergartenmarkisen/sonnara-2000` |  |
+| `/produkte-und-informationen/wintergaerten-und-terrassen/sonnara-2600` | 18 `/produkte/terrasse-balkon/terrassen-wintergartenmarkisen/sonnara-2600` |  |
+| `/rechtlichesagb` | 75 `/agb` | Vorschlag: Seite ohne Gegenstück |
+| `/rechtlichesagb/agb` | 75 `/agb` |  |
+| `/rechtlichesagb/datenschutz` | 74 `/datenschutz` |  |
+| `/rechtlichesagb/impressum` | 73 `/impressum` |  |
+| `/sitemap` | 1 `/` | Vorschlag: keine HTML-Sitemap mehr |
+| `/firma/sonnentuch-ag/ueber-uns-1` | 61 `/ueber-uns/sonnentuch-ag#c331` | alter Redirect, Ziel wie die alte Seite |
+| `/news-und-stellen` | 59 `/ueber-uns/wir-suchen` | alter Redirect, Ziel wie die alte Seite |
+| `/news-und-stellen/stelleninserate` | 59 `/ueber-uns/wir-suchen` | alter Redirect, Ziel wie die alte Seite |
+| `/news-und-stellen/stelleninserate/produktionsmitarbeiter` | 59 `/ueber-uns/wir-suchen` | alter Redirect, Ziel wie die alte Seite |
+| `/news-und-stellen/news/getrieberoller` | 31 `/produkte/fenster-fassade/rollos/getrieberoller` | alter Redirect, live Shortcut auf das Produkt |
+| `/news-und-stellen/news/motorroller` | 32 `/produkte/fenster-fassade/rollos/motorroller` | alter Redirect, live Shortcut auf das Produkt |
+| `/news-und-stellen/news/releva` | 15 `/produkte/terrasse-balkon/gelenkarmmarkisen/releva` | alter Redirect, live Shortcut auf das Produkt |
+| `/news-und-stellen/news/neue-kollektion` | 92 `/inspiration/stoffkollektionen#c374` | alter Redirect, live Shortcut auf Sonnacryl |
+| `/news-und-stellen/news/matic-impulsschweissanlage` | 64 `/ueber-uns/sonnentuch-ag/news` | alter Redirect, Vorschlag: alte News, nicht übernommen |
+| `/news-und-stellen/news/rocca-300400` | 64 `/ueber-uns/sonnentuch-ag/news` | alter Redirect, Vorschlag: alte News, nicht übernommen |
+| `/produkte-und-informationen/bedienungsanleitung-fuer-endverbraucher` | 49 `/service/infocenter/gebrauchs-pflegehinweise` | alter Redirect, Ziel wie die alte Seite |
+| `/produkte-und-informationen/kassettenmarkisen/rocca-300-1` | 11 `/produkte/terrasse-balkon/gelenkarmmarkisen/calmina-250` | alter Redirect, Ziel wie die alte Seite |
+| `/produkte/stoffe-und-dessins/stoffgenerator/` | 46 `/service/stoffgenerator` | alter Redirect, Ziel wie die alte Seite |
+
 ### Danach prüfen
 
+- [ ] Redirects: Jede alte URL aus der Tabelle unter Redirects antwortet mit 301 auf die neue Seite
+  (`curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://www.sonnentuch.ch/kontakt`).
 - [ ] Upgrade-Wizards gelaufen: `vendor/bin/typo3 upgrade:list` zeigt `sonnentuchInternArea` und
   `sonnentuchNoIndexPages` nicht mehr.
 - [ ] Sitemap: `curl -s https://www.sonnentuch.ch/sitemap-type/pages/sitemap.xml | grep -E 'intern|fachhaendlerbereich|suche|seite-nicht-gefunden'`
