@@ -2,3 +2,8 @@
 [data-theme=fresh] {
     --token-color-primary-base: #000B40;
 }
+
+/* The wizard renders its item icons with size=medium inside shadow DOM; the size token inherits into it. */
+typo3-backend-new-record-wizard {
+    --icon-size-medium: 48px;
+}
