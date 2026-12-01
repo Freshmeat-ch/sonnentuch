@@ -218,6 +218,10 @@ u. a.; Zuordnung wie bei den Downloads): Seitenkopf mit dem ersten Bannerbild, T
 Galerie bzw. Text mit Bild, Google-Maps-Karten als HTML-Element. Die Platzhalter auf
 «Überzeugung & Qualität» werden ersetzt. Bilder aus `fileadmin/user_upload` müssen
 vorher von der alten Website kopiert sein; fehlende listet der Command auf.
+`--page` importiert eine später zugeordnete neue Seite, `--old-page` hängt eine alte
+Seite als Abschnitt ans Ende einer schon importierten Seite (so kam «Beschriftungen»
+auf «Stoffkollektionen»). `sonnentuch:legacy:import-downloads --page` holt die
+Downloads einer später zugeordneten Seite nach.
 
 `sonnentuch:legacy:import-be-users` (einmalig) übernimmt die Backend-Benutzer
 `sonnentuch` (Admin) und `editor` mit ihren Passwörtern; der alte `admin` bleibt
@@ -263,7 +267,7 @@ Am 23.11.2026 durchgegangen.
 
 - Link «Made in St.Gallen» fehlt (Site-Setting `sonnentuch.contact.madeInSg`,
   heute `#`).
-- Produkte: Noch nicht zugeordnet: Beschriftungen, Kontaktseite; unklar, ob Seitenbeschattungen einem alten Produkt entspricht.
+- Produkte: Noch nicht zugeordnet: Kontaktseite; unklar, ob Seitenbeschattungen einem alten Produkt entspricht.
 - Produkte: «Terrassen- & Wintergartenmarkisen» in zwei Seiten aufteilen
   (Piktogramme `pikto_terrassenmarkise` und `pikto_wintergartenmarkise`); bis
   dahin zeigt die Seite das Terrassenmarkisen-Piktogramm.

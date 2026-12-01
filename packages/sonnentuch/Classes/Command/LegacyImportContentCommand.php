@@ -33,7 +33,7 @@ final class LegacyImportContentCommand extends Command
     /** New page => old pages, in the order they appear on it. Same mapping as the downloads. */
     private const PAGES = [
         41 => [39], 42 => [40], 43 => [41], 49 => [125], 59 => [124], 61 => [86, 147, 88], 62 => [89], 63 => [91],
-        73 => [10], 74 => [117], 75 => [119], 92 => [60, 62],
+        73 => [10], 74 => [117], 75 => [119], 92 => [60, 62, 24],
     ];
     /** Pages whose placeholder elements (text, text with image, gallery) the old content replaces. */
     private const PLACEHOLDER_PAGES = [62];
@@ -55,6 +55,7 @@ final class LegacyImportContentCommand extends Command
         $this->addOption('connection', null, InputOption::VALUE_REQUIRED, 'TYPO3 database connection of the old website', 'Legacy');
         $this->addOption('dry-run', null, InputOption::VALUE_NONE, 'Only list what would be created');
         $this->addOption('page', null, InputOption::VALUE_REQUIRED, 'Only import this new page, e.g. one added after the first run');
+        $this->addOption('old-page', null, InputOption::VALUE_REQUIRED, 'Only append this old page to its new page, e.g. one added to a page already imported');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -71,8 +72,24 @@ final class LegacyImportContentCommand extends Command
             }
             $pages = [$page => self::PAGES[$page]];
         }
+        $append = null;
+        if ($input->getOption('old-page') !== null) {
+            $oldPage = (int)$input->getOption('old-page');
+            $newPage = array_find_key(self::PAGES, static fn(array $oldPages): bool => in_array($oldPage, $oldPages, true));
+            if ($newPage === null) {
+                $io->error(sprintf('Old page %d is not in the mapping.', $oldPage));
+                return Command::FAILURE;
+            }
+            $section = $this->oldPageTitle($connection, $oldPage);
+            if ($this->elementWithHeader($newPage, $section) !== null) {
+                $io->error(sprintf('Page %d already has a section «%s», the import only runs once.', $newPage, $section));
+                return Command::FAILURE;
+            }
+            $pages = [$newPage => [$oldPage]];
+            $append = $this->lastElement($newPage);
+        }
 
-        $blocking = $this->blockingElements(array_keys($pages));
+        $blocking = $append === null ? $this->blockingElements(array_keys($pages)) : [];
         if ($blocking !== []) {
             $io->error(['The target pages already have content besides downloads, the import only runs once:', ...$blocking]);
             return Command::FAILURE;
@@ -83,7 +100,7 @@ final class LegacyImportContentCommand extends Command
         $report = [];
         $missingFiles = [];
         foreach ($pages as $newPage => $oldPages) {
-            $previous = null;
+            $previous = $append;
             $add = function (string $id, array $record, string $line) use (&$dataMap, &$previous, &$report, $newPage): void {
                 // The first element goes to the top of the page, above the downloads; the others follow it.
                 $dataMap['tt_content'][$id] = ['pid' => $previous === null ? $newPage : '-' . $previous, 'colPos' => 0, ...$record];
@@ -114,16 +131,18 @@ final class LegacyImportContentCommand extends Command
                 return implode(',', $ids);
             };
 
-            $banner = $this->images($connection, $oldPages[0], 'dce_dceuid6');
-            if ($banner === []) {
-                $io->error(sprintf('Old page %d has no banner image for the page head.', $oldPages[0]));
-                return Command::FAILURE;
+            if ($append === null) {
+                $banner = $this->images($connection, $oldPages[0], 'dce_dceuid6');
+                if ($banner === []) {
+                    $io->error(sprintf('Old page %d has no banner image for the page head.', $oldPages[0]));
+                    return Command::FAILURE;
+                }
+                $add('NEWhead' . $newPage, [
+                    'CType' => 'variabel_pagehead',
+                    'header' => $this->pageTitle($newPage),
+                    'image' => $references([$banner[0]], 'NEWheadimage' . $newPage),
+                ], sprintf('Seitenkopf mit Bild %s', $banner[0]['identifier']));
             }
-            $add('NEWhead' . $newPage, [
-                'CType' => 'variabel_pagehead',
-                'header' => $this->pageTitle($newPage),
-                'image' => $references([$banner[0]], 'NEWheadimage' . $newPage),
-            ], sprintf('Seitenkopf mit Bild %s', $banner[0]['identifier']));
 
             foreach ($oldPages as $oldPage) {
                 $texts = $this->texts($connection, $oldPage);
@@ -132,7 +151,7 @@ final class LegacyImportContentCommand extends Command
                 $imagesBesideText = count($gallery) === 1 || ($gallery !== [] && in_array($newPage, self::IMAGES_BESIDE_TEXT, true));
                 // The addresses are separated by rules; each map belongs to the address before it.
                 $parts = $maps === [] ? $texts : (preg_split('#\s*<hr />\s*#', implode('', $texts)) ?: []);
-                $header = count($oldPages) > 1 ? $this->oldPageTitle($connection, $oldPage) : '';
+                $header = count(self::PAGES[$newPage]) > 1 ? $this->oldPageTitle($connection, $oldPage) : '';
                 foreach ($parts as $index => $bodytext) {
                     $id = sprintf('NEWtext%d_%d', $oldPage, $index);
                     $record = ['CType' => 'variabel_text', 'header' => $index === 0 ? $header : '', 'bodytext' => $bodytext];
@@ -279,6 +298,7 @@ final class LegacyImportContentCommand extends Command
         $replacements = [
             // Empty lines between blocks become paragraphs.
             '#<br />\s*(&nbsp;)?\s*<br />\s*#' => '</p><p>',
+            '#(\s*<br />)?(\s|&nbsp;)*&nbsp;\s*(</p>|</li>)#' => '$3',
             '#\s*title="Opens internal link in current window"#' => '',
             '#<a class="[^"]*"#' => '<a',
             // The page head is the only h1.
@@ -344,6 +364,29 @@ final class LegacyImportContentCommand extends Command
             ->orderBy('sorting')
             ->executeQuery()
             ->fetchAllAssociative();
+    }
+
+    private function elementWithHeader(int $page, string $header): ?int
+    {
+        $uid = $this->connectionPool->getConnectionForTable('tt_content')->select(
+            ['uid'],
+            'tt_content',
+            ['pid' => $page, 'header' => $header, 'colPos' => 0, 'deleted' => 0, 'sys_language_uid' => 0]
+        )->fetchOne();
+        return $uid === false ? null : (int)$uid;
+    }
+
+    private function lastElement(int $page): string
+    {
+        $uid = $this->connectionPool->getConnectionForTable('tt_content')->select(
+            ['uid'],
+            'tt_content',
+            ['pid' => $page, 'colPos' => 0, 'deleted' => 0, 'sys_language_uid' => 0],
+            [],
+            ['sorting' => 'DESC'],
+            1
+        )->fetchOne();
+        return $uid === false ? throw new \RuntimeException(sprintf('Page %d has no elements to append to.', $page), 1795700002) : (string)$uid;
     }
 
     private function oldPageTitle(string $connection, int $oldPage): string

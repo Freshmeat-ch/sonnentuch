@@ -42,15 +42,15 @@ final class LegacyImportDownloadsCommand extends Command
     /** Old page => new page, one «Downloads» with a flat folder group per plugin. */
     private const FOLDER_PAGES = [
         39 => 41, 40 => 42, 41 => 43, 86 => 61, 88 => 61, 89 => 62, 91 => 63, 119 => 75, 124 => 59, 125 => 49,
+        24 => 92, 60 => 92, 62 => 92,
     ];
+    /** New pages with a section per old page: each «Downloads» goes below the section of its old page. */
+    private const SECTION_PAGES = [92];
     /** Old page => why its plugins are not taken over. */
     private const LEFT_OUT = [
         5 => 'schon vorhanden: Downloadcenter auf Fachhändlerbereich (65)',
         104 => 'schon vorhanden: Ausschreibungstexte auf Service › Infocenter › Downloads (50)',
         147 => 'gleicher Ordner wie «Über uns», schon auf Sonnentuch AG (61)',
-        24 => 'gestrichen: Stoff-Seiten gibt es neu nicht',
-        60 => 'gestrichen: Stoff-Seiten gibt es neu nicht',
-        62 => 'gestrichen: Stoff-Seiten gibt es neu nicht',
     ];
     private const DRAWINGS_FOLDER = '/downloads/5_DRAWS/';
     private const DRAWING_FORMATS = ['pdf', 'dwg', 'dxf', 'html'];
@@ -66,6 +66,7 @@ final class LegacyImportDownloadsCommand extends Command
     {
         $this->addOption('connection', null, InputOption::VALUE_REQUIRED, 'TYPO3 database connection of the old website', 'Legacy');
         $this->addOption('dry-run', null, InputOption::VALUE_NONE, 'Only list what would be created');
+        $this->addOption('page', null, InputOption::VALUE_REQUIRED, 'Only import the plugins of this new page, e.g. one added after the first run');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -73,11 +74,21 @@ final class LegacyImportDownloadsCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $dryRun = (bool)$input->getOption('dry-run');
         $plugins = $this->fetchPlugins((string)$input->getOption('connection'));
+        $existingWhere = ['CType' => 'variabel_downloads', 'deleted' => 0];
+        if ($input->getOption('page') !== null) {
+            $page = (int)$input->getOption('page');
+            $plugins = array_values(array_filter(
+                $plugins,
+                static fn(array $plugin): bool => (self::PRODUCT_PAGES[(int)$plugin['pid']] ?? self::FOLDER_PAGES[(int)$plugin['pid']] ?? null) === $page
+            ));
+            if ($plugins === []) {
+                $io->error(sprintf('No old plugin is mapped to page %d.', $page));
+                return Command::FAILURE;
+            }
+            $existingWhere['pid'] = $page;
+        }
 
-        $existing = (int)$this->connectionPool->getConnectionForTable('tt_content')->count('*', 'tt_content', [
-            'CType' => 'variabel_downloads',
-            'deleted' => 0,
-        ]);
+        $existing = (int)$this->connectionPool->getConnectionForTable('tt_content')->count('*', 'tt_content', $existingWhere);
         if ($existing > 0 && !$dryRun) {
             $io->error('There are already elements «Downloads». The import only runs once.');
             return Command::FAILURE;
@@ -104,8 +115,13 @@ final class LegacyImportDownloadsCommand extends Command
                 $folder = dirname((string)$plugin['identifier']) . '/';
                 $id = 'NEW' . $plugin['uid'];
                 $header = $this->header((string)$plugin['header']);
+                $position = isset($lastOnPage[$newPage]) ? '-' . $lastOnPage[$newPage] : $this->positionAtEnd($newPage);
+                if (in_array($newPage, self::SECTION_PAGES, true)) {
+                    $header .= ' ' . $plugin['page_title'];
+                    $position = $this->positionAfterSection($newPage, (string)$plugin['page_title']);
+                }
                 $dataMap['tt_content'][$id] = [
-                    'pid' => isset($lastOnPage[$newPage]) ? '-' . $lastOnPage[$newPage] : $this->positionAtEnd($newPage),
+                    'pid' => $position,
                     'CType' => 'variabel_downloads',
                     'colPos' => 0,
                     'header' => $header,
@@ -121,7 +137,7 @@ final class LegacyImportDownloadsCommand extends Command
                     'file_types' => 'pdf',
                 ];
                 $lastOnPage[$newPage] = $id;
-                $report[] = [$label, sprintf('Downloads (Ordner ohne eigenen Eintrag) auf Seite %d: %s', $newPage, $folder)];
+                $report[] = [$label, sprintf('«%s» (Ordner ohne eigenen Eintrag) auf Seite %d: %s', $header, $newPage, $folder)];
             } else {
                 $report[] = [$label, 'NICHT ZUGEORDNET'];
             }
@@ -309,6 +325,16 @@ final class LegacyImportDownloadsCommand extends Command
             ['pid' => $page, 'CType' => 'variabel_technicaldata', 'colPos' => 0, 'deleted' => 0, 'sys_language_uid' => 0]
         )->fetchOne();
         return $uid === false ? $page : -(int)$uid;
+    }
+
+    private function positionAfterSection(int $page, string $section): int
+    {
+        $uid = $this->connectionPool->getConnectionForTable('tt_content')->select(
+            ['uid'],
+            'tt_content',
+            ['pid' => $page, 'header' => $section, 'colPos' => 0, 'deleted' => 0, 'sys_language_uid' => 0]
+        )->fetchOne();
+        return $uid === false ? throw new \RuntimeException(sprintf('Page %d has no section «%s».', $page, $section), 1795700003) : -(int)$uid;
     }
 
     private function positionAtEnd(int $page): int
