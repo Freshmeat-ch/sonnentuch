@@ -22,10 +22,10 @@
     /* Not in Figma: invalid form fields. 4:1 against yellow, white text on it 5.8:1. */
     --color-error: #c8102e;
 
-    /* Layout from the Figma homepage: 24px/64px at 390, 120px/120px at 1440.
-       Desktop section paddings vary in Figma (90–140px) and are unified here. */
-    --container-page: 75rem;
-    --spacing-gutter: clamp(1.5rem, -0.7286rem + 9.1429vw, 7.5rem);
+    /* Content lines up with the header (logo), not with the narrower Figma content (120px gutter at 1440):
+       the header width minus its gutter at full size. Desktop section paddings vary in Figma (90–140px) and are unified here. */
+    --container-page: 82rem;
+    --spacing-gutter: var(--spacing-header-gutter);
     --spacing-section: clamp(4rem, 2.7rem + 5.3333vw, 7.5rem);
 
     /* Header is wider than the content: 24px at 390, 64px at 1440, max 1440px incl. gutter. */
