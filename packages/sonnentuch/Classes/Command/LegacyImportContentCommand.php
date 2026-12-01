@@ -297,8 +297,9 @@ final class LegacyImportContentCommand extends Command
         }
         $replacements = [
             // Empty lines between blocks become paragraphs.
-            '#<br />\s*(&nbsp;)?\s*<br />\s*#' => '</p><p>',
-            '#(\s*<br />)?(\s|&nbsp;)*&nbsp;\s*(</p>|</li>)#' => '$3',
+            '#<br />(\s|&nbsp;)*<br />\s*#' => '</p><p>',
+            '#(\s*<br />)?(\s|&nbsp;)*&nbsp;\s*(</p>|</li>|</strong>)#' => '$3',
+            '#&nbsp;(\s|&nbsp;)*#' => ' ',
             '#\s*title="Opens internal link in current window"#' => '',
             '#<a class="[^"]*"#' => '<a',
             // The page head is the only h1.
