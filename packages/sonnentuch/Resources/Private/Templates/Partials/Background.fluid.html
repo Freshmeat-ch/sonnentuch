@@ -1,0 +1,11 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Background classes from the core field layout (labels in page.tsconfig). Full class names, Tailwind only generates
+    classes it finds in the source. Params: layout
+</f:comment>
+<f:switch expression="{layout}">
+    <f:case value="1">bg-sand</f:case>
+    <f:case value="2">bg-yellow</f:case>
+    <f:case value="3">bg-slate text-inverse</f:case>
+</f:switch>
+</html>

@@ -1,0 +1,53 @@
+/* Selectable background of text, text-image and gallery (data-background from tt_content.layout, Partials/Background).
+   Not in Figma: the yellow and dark variants re-colour what would vanish on them. */
+@layer components {
+    [data-background="2"] {
+        .rte ul > li::before {
+            @apply bg-slate;
+        }
+
+        .rte a:not(.btn) {
+            @apply hover:bg-white focus-visible:bg-white;
+        }
+
+        .btn-yellow {
+            @apply bg-slate text-inverse before:bg-yellow;
+        }
+
+        .gallery-frame {
+            @apply border-slate;
+        }
+
+        .gallery-thumb {
+            @apply after:border-slate;
+        }
+    }
+
+    [data-background="3"] {
+        .rte a:not(.btn) {
+            @apply hover:bg-yellow hover:text-primary focus-visible:bg-yellow focus-visible:text-primary;
+        }
+
+        .btn-primary {
+            @apply bg-white text-primary;
+        }
+
+        .btn-secondary {
+            @apply text-inverse before:bg-yellow;
+            box-shadow: inset 0 0 0 1.5px var(--color-white);
+        }
+    }
+}
+
+@layer utilities {
+    /* Charcoal focus outlines are invisible on dark grey; they are utilities, so the override is one too. */
+    [data-background="3"] :focus-visible {
+        outline-color: var(--color-white);
+    }
+
+    /* Two areas of the same colour read as one: the second drops its top padding. Also after a block with a fixed
+       background of that colour (categories, technical-data, …). */
+    :is(.bg-sand + .bg-sand, .bg-yellow + .bg-yellow, .bg-slate + .bg-slate)[data-background] > .py-section {
+        padding-top: 0;
+    }
+}

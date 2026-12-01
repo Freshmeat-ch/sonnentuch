@@ -4,6 +4,8 @@ group: sonnentuch_text
 prefixFields: true
 prefixType: full
 fields:
+  - identifier: layout
+    useExistingField: true
   - identifier: heading
     type: Palette
     fields:
@@ -45,5 +47,3 @@ fields:
         value: '50'
       - label: '2/3'
         value: '66'
-  - identifier: layout
-    useExistingField: true
