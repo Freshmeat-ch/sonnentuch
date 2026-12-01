@@ -23,7 +23,7 @@ GeneralUtility::makeInstance(Registry::class)->configureContainer(
             ],
         ]
     ))
-        ->setIcon('EXT:container/Resources/Public/Icons/container-2col.svg')
+        ->setIcon('EXT:sonnentuch/Resources/Public/Container/container-2col.svg')
         ->setGroup('sonnentuch_text')
 );
 
