@@ -4,21 +4,12 @@
     data-namespace-typo3-fluid="true"
 >
 <f:comment>A folder tree from dl:folderDownloads, for the folder groups of «Downloads».
-    Files of the folder itself come first as a plain list, each subfolder is an accordion entry, nested as deep as
-    the folders go. Technical drawings show one entry per drawing instead of a file row.
+    Each subfolder is an accordion entry, nested as deep as the folders go; the files of the folder itself follow
+    as a plain list, below a line when there are subfolders. Technical drawings show one entry per drawing
+    instead of a file row.
     Arguments: node (the tree), group (unique name prefix of the accordion levels), openFirst, nested (the
     folders are a second level: smaller head, sand when open).</f:comment>
 
-<f:if condition="{node.files}">
-    <ul class="pt-1">
-        <f:for each="{node.files}" as="entry">
-            <f:render partial="Download/File" arguments="{href: '{dl:downloadUri(file: entry.file)}', title: entry.title, extension: entry.extension, size: entry.file.size}"/>
-        </f:for>
-    </ul>
-</f:if>
-<f:if condition="{node.drawings}">
-    <f:render section="Drawings" arguments="{drawings: node.drawings}"/>
-</f:if>
 <f:for each="{node.folders}" as="folder" iteration="iteration">
     <f:comment>Open: grey head (Figma #CECDCA, here the line grey), sand on the second level. The open state is taken from the own
         details only (not group-open, which also matches an open outer level). Entries of one level share a name,
@@ -40,12 +31,22 @@
         </div>
     </details>
 </f:for>
+<f:if condition="{node.files}">
+    <ul class="{f:if(condition: node.folders, then: 'border-t border-line ')}pt-1">
+        <f:for each="{node.files}" as="entry">
+            <f:render partial="Download/File" arguments="{href: '{dl:downloadUri(file: entry.file)}', title: entry.title, extension: entry.extension, size: entry.file.size}"/>
+        </f:for>
+    </ul>
+</f:if>
+<f:if condition="{node.drawings}">
+    <f:render section="Drawings" arguments="{drawings: node.drawings, separated: node.folders}"/>
+</f:if>
 
 <f:section name="Drawings">
     <f:comment>Not in Figma, derived from the file rows. The preview opens in the lightbox (lightbox.js), the arrows
         step through the drawings of this folder; without JS the link leads to the large image. The 3D view opens
         in the lightbox too, without JS on its own.</f:comment>
-    <ul data-lightbox-group>
+    <ul class="{f:if(condition: separated, then: 'border-t border-line')}" data-lightbox-group>
         <f:for each="{drawings}" as="drawing">
             <li class="flex items-start gap-4 border-b border-line px-4 py-4 last:border-b-0 sm:gap-6" data-download-item>
                 <f:if condition="{drawing.preview}">
