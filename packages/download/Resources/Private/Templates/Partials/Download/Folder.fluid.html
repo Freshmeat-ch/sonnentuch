@@ -22,8 +22,9 @@
 <f:for each="{node.folders}" as="folder" iteration="iteration">
     <f:comment>Open: grey head (Figma #CECDCA, here the line grey), sand on the second level. The open state is taken from the own
         details only (not group-open, which also matches an open outer level). Entries of one level share a name,
-        so only one of them is open at a time.</f:comment>
-    <details class="group/accordion border-t border-line last:border-b" data-accordion name="downloads-{group}"{f:if(condition: '{openFirst} && {iteration.isFirst}', then: ' open')}>
+        so only one of them is open at a time. Nested levels have no line at their top and bottom edge, the
+        outer level draws those.</f:comment>
+    <details class="group/accordion border-t border-line {f:if(condition: nested, then: 'first:border-t-0', else: 'last:border-b')}" data-accordion name="downloads-{group}"{f:if(condition: '{openFirst} && {iteration.isFirst}', then: ' open')}>
         <summary class="flex cursor-pointer items-center justify-between gap-6 px-4 transition-colors {f:if(condition: nested, then: 'py-2 text-body [[open]>&]:bg-sand', else: 'py-3.5 text-lead [[open]>&]:bg-line')}">
             {folder.title}
             <svg class="size-5 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -33,7 +34,7 @@
         </summary>
         <f:comment>Padding on the inner box: accordion.js animates the outer height to 0. Nested levels are indented.</f:comment>
         <div>
-            <div class="{f:if(condition: folder.folders, then: 'pb-4 ')}pl-4">
+            <div class="pl-4">
                 <f:render partial="Download/Folder" arguments="{node: folder, group: '{group}-{folder.key}', openFirst: 0, nested: 1}"/>
             </div>
         </div>
