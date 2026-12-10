@@ -8,7 +8,7 @@
 
 <section class="hero hero-animated relative isolate overflow-hidden bg-white" aria-labelledby="hero-title-{data.uid}">
     <f:if condition="{data.image.0}">
-        <f:image image="{data.image.0}" width="1600" srcset="{st:srcset(image: data.image.0, width: 1600)}" sizes="(min-width: 1024px) 67vw, 100vw" class="hero-image" />
+        <f:image image="{data.image.0}" width="1600" srcset="{st:srcset(image: data.image.0, width: 1600)}" sizes="(min-width: 1024px) 67vw, 100vw" class="hero-image" style="object-position: {st:focusPosition(image: data.image.0)}" />
     </f:if>
 
     <div class="hero-sun" aria-hidden="true"></div>

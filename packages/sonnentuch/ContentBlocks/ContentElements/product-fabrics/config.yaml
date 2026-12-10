@@ -16,3 +16,23 @@ fields:
   - identifier: image
     useExistingField: true
     maxitems: 1
+    # Free crop plus a focus area: the arc and the screen width cut the photo differently, the focus stays in view
+    # (st:focusPosition). Default focus: the middle third, the same as the former centring.
+    cropVariants:
+      default:
+        title: 'LLL:EXT:core/Resources/Private/Language/locallang_wizards.xlf:imwizard.crop_variant.default'
+        allowedAspectRatios:
+          NaN:
+            title: 'LLL:EXT:core/Resources/Private/Language/locallang_wizards.xlf:imwizard.ratio.free'
+            value: 0.0
+        selectedRatio: NaN
+        cropArea:
+          x: 0.0
+          y: 0.0
+          width: 1.0
+          height: 1.0
+        focusArea:
+          x: 0.333
+          y: 0.333
+          width: 0.333
+          height: 0.333
