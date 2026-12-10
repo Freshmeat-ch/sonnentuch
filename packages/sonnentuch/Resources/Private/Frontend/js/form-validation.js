@@ -66,8 +66,9 @@ export function initFormValidation() {
           edited = true;
           if (control.hasAttribute('aria-invalid')) validate(unit);
         });
-        control.addEventListener('blur', () => {
-          if (edited) validate(unit);
+        // Focus moves to the next box of a group before the click ticks it: checking then would flash the error.
+        control.addEventListener('blur', (event) => {
+          if (edited && !unit.controls.includes(event.relatedTarget)) validate(unit);
         });
       });
     });
