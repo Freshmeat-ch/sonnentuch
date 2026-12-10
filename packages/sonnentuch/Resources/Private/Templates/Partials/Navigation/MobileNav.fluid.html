@@ -7,7 +7,7 @@
 <div id="mobile-nav" class="fixed inset-x-0 top-18 bottom-0 flex flex-col overflow-y-auto bg-white outline-none xl:hidden" tabindex="-1" hidden>
     <nav class="px-6 pt-4 pb-2" aria-label="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:nav.mainMobile')}">
         <form class="pt-4 pb-2" role="search" action="{searchLink}">
-            <label class="flex h-10 items-center gap-3 rounded-full border border-line px-4.5">
+            <label class="flex h-7.5 items-center gap-3 rounded-full border border-line px-4.5">
                 <f:render partial="Icon/Search" arguments="{class: 'size-5 shrink-0'}" />
                 <span class="sr-only"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.label" /></span>
                 <input class="w-full min-w-0 bg-transparent text-body-s outline-none placeholder:text-slate" type="search" name="tx_kesearch_pi1[sword]" placeholder="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:search.placeholder')}">
@@ -19,7 +19,7 @@
                 <li>
                     <f:comment>The section of the current page starts open.</f:comment>
                     <details class="group/l1" name="mobile-nav"{f:if(condition: item.active, then: ' open')}>
-                        <summary class="flex h-9 cursor-pointer items-center justify-between rounded-full bg-sand px-3 pt-0.75 text-label uppercase group-open/l1:bg-yellow">
+                        <summary class="flex h-7.5 cursor-pointer items-center justify-between rounded-full bg-sand px-3 pt-0.75 text-label uppercase group-open/l1:bg-yellow">
                             {item.title}
                             <f:render partial="Icon/Chevron" arguments="{class: 'size-4 group-open/l1:rotate-180'}" />
                         </summary>

@@ -24,7 +24,7 @@
                     <li>
                         <f:comment>Padding is always there (compensated by negative margin) so the open-state pill does not shift the layout.
                             The section of the current page gets the same yellow pill.</f:comment>
-                        <button class="group -mx-3.5 flex h-8.5 items-center gap-1.25 rounded-full px-3.5 text-label uppercase transition-colors aria-expanded:bg-yellow aria-[current=true]:bg-yellow" type="button" aria-expanded="false" aria-controls="megamenu-{iterator.index}" aria-current="{f:if(condition: item.active, then: 'true', else: 'false')}" data-megamenu-toggle>
+                        <button class="group -mx-3.5 flex h-7.5 items-center gap-1.25 rounded-full px-3.5 text-label uppercase transition-colors aria-expanded:bg-yellow aria-[current=true]:bg-yellow" type="button" aria-expanded="false" aria-controls="megamenu-{iterator.index}" aria-current="{f:if(condition: item.active, then: 'true', else: 'false')}" data-megamenu-toggle>
                             {item.title}
                             <f:render partial="Icon/Chevron" arguments="{class: 'size-3 group-aria-expanded:rotate-180'}" />
                         </button>
