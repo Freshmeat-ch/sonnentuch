@@ -55,4 +55,8 @@
     .btn-yellow {
         @apply bg-yellow text-primary before:bg-slate;
     }
+
+    .btn-sand {
+        @apply bg-sand text-primary;
+    }
 }
