@@ -53,7 +53,7 @@
     </div>
 
     <f:for each="{mainNavigation}" as="item" iteration="iterator">
-        <f:render partial="Navigation/Megamenu" arguments="{item: item, index: iterator.index, dealerSearchLink: dealerSearchLink, fabricGeneratorLink: fabricGeneratorLink}" />
+        <f:render partial="Navigation/Megamenu" arguments="{item: item, index: iterator.index, fabricGeneratorLink: fabricGeneratorLink}" />
     </f:for>
 
     <f:render partial="Navigation/MobileNav" arguments="{_all}" />

@@ -2,7 +2,7 @@
 <f:comment>
     Megamenu panel for one main navigation entry. Three plain columns, then all subpages with
     «In Nebenspalte rechts» (tx_sonnentuch_nav_secondary) stacked in a sand column.
-    Params: item, index, dealerSearchLink, fabricGeneratorLink
+    Params: item, index, fabricGeneratorLink
 </f:comment>
 <div id="megamenu-{index}" class="absolute inset-x-0 top-full bg-white shadow-header" hidden>
     <div class="mx-auto flex max-w-header justify-between gap-6 px-header-gutter py-10">
@@ -25,9 +25,8 @@
     </div>
 
     <div class="bg-sand">
-        <div class="mx-auto flex max-w-header items-center justify-between gap-10 px-header-gutter py-5.5">
+        <div class="mx-auto max-w-header px-header-gutter py-5.5">
             <f:render partial="LinkDot" arguments="{label: '{f:if(condition: item.data.tx_sonnentuch_nav_overview_label, then: item.data.tx_sonnentuch_nav_overview_label, else: item.title)}', href: item.link}" />
-            <f:render partial="Button" arguments="{variant: 'yellow', label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch\')}', href: dealerSearchLink}" />
         </div>
     </div>
 </div>
