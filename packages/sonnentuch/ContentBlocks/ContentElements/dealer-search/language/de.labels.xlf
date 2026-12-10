@@ -7,8 +7,8 @@
         <target>Händlersuche</target>
       </trans-unit>
       <trans-unit id="description">
-        <source>Teaser with round image and a button to the dealer search</source>
-        <target>Teaser mit rundem Bild und Button zur Fachhändlersuche</target>
+        <source>Teaser with an image in the arc and a button to the dealer search</source>
+        <target>Teaser mit Bild im Bogen und Button zur Fachhändlersuche</target>
       </trans-unit>
       <trans-unit id="title.label">
         <source>Title</source>

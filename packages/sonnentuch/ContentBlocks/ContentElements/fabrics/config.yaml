@@ -27,6 +27,9 @@ fields:
         required: true
   - identifier: figures_note
     type: Text
+  - identifier: image
+    useExistingField: true
+    maxitems: 1
   - identifier: buttons
     type: Tab
   - identifier: primary_button

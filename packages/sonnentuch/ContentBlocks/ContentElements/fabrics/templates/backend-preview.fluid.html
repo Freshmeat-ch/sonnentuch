@@ -7,28 +7,35 @@
 
 <f:layout name="Preview"/>
 
-<f:comment>Empty on purpose: suppresses the core header, the title is shown in the content.</f:comment>
+<f:comment>Empty on purpose: suppresses the core header, the title is shown next to the image.</f:comment>
 <f:section name="Header"></f:section>
 
 <f:section name="Content">
     <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
-        <p style="margin:0; font-weight:bold;">{data.title -> f:format.nl2br()}</p>
-        <f:if condition="{data.bodytext}">
-            <p style="margin:8px 0 0; font-size:12px; color:#6b7280;">{data.bodytext -> f:format.crop(maxCharacters: 120, append: '…')}</p>
-        </f:if>
-        <f:if condition="{data.figures}">
-            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:12px; margin-top:16px;">
-                <f:for each="{data.figures}" as="figure">
-                    <div style="border:1px solid #e5e7eb; border-radius:12px; padding:12px;">
-                        <p style="margin:0; font-size:18px; font-weight:bold;">{figure.value}</p>
-                        <p style="margin:2px 0 0; font-size:11px; color:#6b7280;">{figure.label}</p>
-                    </div>
-                </f:for>
-            </div>
-            <f:if condition="{data.figures_note}">
-                <p style="margin:8px 0 0; font-size:11px; color:#6b7280;">{data.figures_note}</p>
+        <div style="display:grid; grid-template-columns: fit-content(400px) 1fr; grid-gap:16px;">
+            <f:if condition="{data.image.0}">
+                <f:image image="{data.image.0}" width="200c" height="200c" style="border-radius:12px; object-fit:cover;"/>
             </f:if>
-        </f:if>
+            <div>
+                <p style="margin:0; font-weight:bold;">{data.title -> f:format.nl2br()}</p>
+                <f:if condition="{data.bodytext}">
+                    <p style="margin:8px 0 0; font-size:12px; color:#6b7280;">{data.bodytext -> f:format.crop(maxCharacters: 120, append: '…')}</p>
+                </f:if>
+                <f:if condition="{data.figures}">
+                    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:12px; margin-top:16px;">
+                        <f:for each="{data.figures}" as="figure">
+                            <div style="border:1px solid #e5e7eb; border-radius:12px; padding:12px;">
+                                <p style="margin:0; font-size:18px; font-weight:bold;">{figure.value}</p>
+                                <p style="margin:2px 0 0; font-size:11px; color:#6b7280;">{figure.label}</p>
+                            </div>
+                        </f:for>
+                    </div>
+                    <f:if condition="{data.figures_note}">
+                        <p style="margin:8px 0 0; font-size:11px; color:#6b7280;">{data.figures_note}</p>
+                    </f:if>
+                </f:if>
+            </div>
+        </div>
     </be:link.editRecord>
 </f:section>
 

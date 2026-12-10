@@ -7,8 +7,8 @@
         <target>Stoffe</target>
       </trans-unit>
       <trans-unit id="description">
-        <source>Fabric collection with key figures, fabric fan and two buttons</source>
-        <target>Stoffkollektion mit Kennzahlen, Stofffächer und zwei Buttons</target>
+        <source>Fabric collection with key figures, image in the arc and two buttons</source>
+        <target>Stoffkollektion mit Kennzahlen, Bild im Bogen und zwei Buttons</target>
       </trans-unit>
       <trans-unit id="title.label">
         <source>Title</source>

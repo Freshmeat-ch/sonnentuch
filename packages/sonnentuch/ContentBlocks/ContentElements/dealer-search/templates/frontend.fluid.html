@@ -1,19 +1,20 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:variable name="dealerSearchLink" value="{f:if(condition: settings.dealerSearchPage, then: '{f:uri.page(pageUid: settings.dealerSearchPage)}', else: '#')}" />
-<section class="bg-yellow py-section" aria-labelledby="dealer-title-{data.uid}">
-    <div class="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-        <div class="flex flex-col items-start gap-6">
+<section class="photo-arc bg-yellow" aria-labelledby="dealer-title-{data.uid}">
+    <div class="container-page relative z-10 pt-section pb-12 lg:py-18">
+        <div class="photo-arc-content flex flex-col items-start gap-6 [--photo-arc-content-max:35.125rem]">
             <h2 id="dealer-title-{data.uid}">{data.title -> f:format.nl2br()}</h2>
             <f:if condition="{data.bodytext}">
                 <p class="max-w-130 text-lead">{data.bodytext}</p>
             </f:if>
             <f:render partial="Button" arguments="{variant: 'primary', label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch\')}', href: dealerSearchLink}" />
         </div>
-        <f:if condition="{data.image.0}">
-            <f:image image="{data.image.0}" width="582c" height="582c" loading="lazy"
-                     srcset="{st:srcset(image: data.image.0, width: 582, height: 582)}" sizes="(min-width: 1280px) 521px, (min-width: 1024px) 42vw, 325px"
-                     class="photo-o w-81.25 justify-self-center lg:w-130.25 lg:justify-self-end" />
-        </f:if>
     </div>
+    <f:if condition="{data.image.0}">
+        <div class="photo-arc-media">
+            <div class="photo-arc-ring" aria-hidden="true"></div>
+            <f:image image="{data.image.0}" width="1600" srcset="{st:srcset(image: data.image.0, width: 1600)}" sizes="(min-width: 1024px) 50vw, 100vw" loading="lazy" class="photo-arc-image" />
+        </div>
+    </f:if>
 </section>
 </html>

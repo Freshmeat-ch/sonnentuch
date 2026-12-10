@@ -6,7 +6,7 @@
         <source>Dealer search</source>
       </trans-unit>
       <trans-unit id="description">
-        <source>Teaser with round image and a button to the dealer search</source>
+        <source>Teaser with an image in the arc and a button to the dealer search</source>
       </trans-unit>
       <trans-unit id="title.label">
         <source>Title</source>
