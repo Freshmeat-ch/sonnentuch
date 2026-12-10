@@ -1,62 +1,67 @@
 @layer components {
-    /* Split section with the photo inside the hero «O» (Figma home page «Bild im O (halbrund)»): text on a flat
-       colour, the photo cut by the arc. Side by side the circle is the hero's (Ø 98.1vw, left 50.4vw, 660 of 1440
-       high), centred on the section; the shadow is Figma's «Schatten O». No Figma for narrow screens: stacked, the
-       photo sits below the text, its top cut by the arc of the hero sun at 390. The ring is fixed, as in the hero. */
+    /* Split section with the photo inside the home page sun (Figma «Fenster & Fassade – Übersicht», Intro, and the
+       home page «Bild im O (halbrund)»): text on a flat colour, photo cut by the arc. Figma 1440: 660 high,
+       circle Ø 1413 at x 726, centred vertically, white ring outside the circle, fixed like the home page hero
+       (14px stacked, 18px side by side), shadow 36/36/60/8.
+       Stacked (not in Figma): photo below the text, its top edge arched like the sun on the home page. */
     .photo-arc {
-        --arc-size: max(251vw, 60rem);
-        --arc-ring: 0.875rem;
-        @apply relative isolate overflow-hidden;
+        @apply relative isolate flex flex-col overflow-hidden;
 
         @variant lg {
-            --arc-size: 98.1vw;
-            --arc-ring: 1.125rem;
-            display: flex;
-            align-items: center;
+            @apply flex-row items-center;
             min-height: min(45.833vw, 41.25rem);
         }
     }
 
     .photo-arc-media {
-        @apply relative h-97.5;
+        --radius: 125.5vw;
+        position: relative;
+        height: min(75vw, 28rem);
+
+        img {
+            clip-path: circle(var(--radius) at 50% var(--radius));
+        }
 
         @variant lg {
+            --radius: 49.05vw;
             position: absolute;
-            inset: 0 0 0 50.4vw;
+            inset-block: 0;
+            left: 50.4vw;
+            right: 0;
             height: auto;
+
+            img {
+                clip-path: circle(var(--radius) at var(--radius) 50%);
+            }
         }
     }
 
+    /* The ring is a box-shadow spread: outer shadows never paint inside the circle, so the photo stays clear. */
     .photo-arc-ring {
+        --ring: 0.875rem;
         position: absolute;
         top: 0;
-        left: calc(50% - var(--arc-size) / 2);
-        width: var(--arc-size);
+        left: 50%;
+        width: calc(var(--radius) * 2);
         aspect-ratio: 1;
-        border: var(--arc-ring) solid var(--color-white);
+        translate: -50% 0;
         border-radius: 9999px;
-        /* Figma's offset points into the photo, so on the flat colour only the blur edge shows. */
-        box-shadow: 0 36px 60px 8px rgb(0 0 0);
+        box-shadow:
+            0 0 0 var(--ring) var(--color-white),
+            0 36px 60px calc(8px + var(--ring)) rgb(0 0 0);
 
         @variant lg {
+            --ring: 1.125rem;
             top: 50%;
             left: 0;
             translate: 0 -50%;
-            box-shadow: 36px 36px 60px 8px rgb(0 0 0);
+            box-shadow:
+                0 0 0 var(--ring) var(--color-white),
+                36px 36px 60px calc(8px + var(--ring)) rgb(0 0 0);
         }
     }
 
-    /* Clipped to the inside of the ring, so the photo keeps its own crop instead of covering the whole circle. */
-    .photo-arc-image {
-        @apply absolute inset-0 size-full object-cover;
-        clip-path: circle(calc(var(--arc-size) / 2 - var(--arc-ring)) at 50% calc(var(--arc-size) / 2));
-
-        @variant lg {
-            clip-path: circle(calc(var(--arc-size) / 2 - var(--arc-ring)) at calc(var(--arc-size) / 2) 50%);
-        }
-    }
-
-    /* Ends 40px before the arc at its leftmost point (Figma 1440: 44px). */
+    /* Text inside container-page: ends 40px before the arc at its leftmost point (Figma 1440: 44px). */
     .photo-arc-content {
         @variant lg {
             max-width: min(var(--photo-arc-content-max), calc(50.4vw - max(var(--spacing-gutter), (100vw - var(--container-page)) / 2) - 2.5rem));
