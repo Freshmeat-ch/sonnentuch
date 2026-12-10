@@ -13,9 +13,8 @@
                         <div class="w-65 max-w-full">
                             <f:render partial="{element.templateName}" arguments="{element: element, form: form}" />
                         </div>
-                        <f:comment>Level with the input, also when an error stands below it: label line (1lh of text-body) + 8px gap.
-                            The button takes the input height (40px instead of 34px) next to it.</f:comment>
-                        <div class="text-body sm:pt-[calc(1lh+0.5rem)] [&_.btn]:[--btn-height:--spacing(10)]">
+                        <f:comment>Level with the input, also when an error stands below it: label line (1lh of text-body) + 8px gap.</f:comment>
+                        <div class="text-body sm:pt-[calc(1lh+0.5rem)]">
                             <f:render partial="Form/Navigation" arguments="{form: form}" />
                         </div>
                     </div>

@@ -40,7 +40,7 @@
                 <fieldset class="flex shrink-0 gap-2">
                     <legend class="sr-only">{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.set')}</legend>
                     <f:for each="{0: 'customers', 1: 'dealers'}" as="set">
-                        <label class="inline-flex h-10 cursor-pointer items-center rounded-full bg-sand px-5 text-body-s has-checked:bg-slate has-checked:text-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal">
+                        <label class="inline-flex h-7.5 cursor-pointer items-center rounded-full bg-sand px-5 text-body-s has-checked:bg-slate has-checked:text-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal">
                             <input class="sr-only" type="radio" name="set" value="{set}" {f:if(condition: '{set} == \'customers\'', then: 'checked')}>
                             {f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:internMap.{set}')}
                         </label>
