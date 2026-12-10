@@ -7,16 +7,12 @@ type: Form
 prototypeName: standard
 renderingOptions:
   submitButtonLabel: Anfrage senden
-  # Yellow section with steps and photo (Templates/Form/DealerSearch/Form.fluid.html).
+  # Yellow section with photo (Templates/Form/DealerSearch/Form.fluid.html).
   templateRootPaths:
     100: 'EXT:sonnentuch/Resources/Private/Templates/Form/DealerSearch/'
   # Shown on the postcode step only.
   title: 'Beratung und Montage in Ihrer Nähe.'
   lead: 'Sonnentuch beliefert ausschliesslich den Fachhandel. Wir vermitteln Ihnen gerne einen Fachhändler in Ihrer Region, der Sie berät, ausmisst und montiert.'
-  steps:
-    1: Postleitzahl
-    2: Kontaktdaten
-    3: Gesendet
 finishers:
   # First, so a request is kept even if a mail fails. The folder (pid) is set from the site setting
   # sonnentuch.pages.dealerRequests in Configuration/TypoScript/Extensions/Form.typoscript.
@@ -197,5 +193,5 @@ renderables:
         identifier: recommendationNote
         type: StaticText
         properties:
-          text: 'Persönliche Empfehlung: Unser Innendienst prüft jede Anfrage persönlich und empfiehlt Ihnen den Fachhändler, der am besten zu Ihrem Projekt passt.'
-          containerClassAttribute: 'flex gap-3.5 rounded-lg bg-white px-5 py-4 text-body-s before:mt-1.5 before:size-3 before:shrink-0 before:rounded-full before:bg-slate before:content-[""]'
+          text: 'Unser Innendienst prüft jede Anfrage persönlich und empfiehlt Ihnen den Fachhändler, der am besten zu Ihrem Projekt passt.'
+          containerClassAttribute: 'text-body-s font-bold'

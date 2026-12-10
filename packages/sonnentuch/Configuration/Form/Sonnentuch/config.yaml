@@ -35,11 +35,11 @@ prototypes:
       Textarea:
         properties:
           containerClassAttribute: ''
-          elementClassAttribute: 'form-input block h-30 rounded-lg bg-white py-3.5 placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-error'
+          elementClassAttribute: 'form-input block h-20 rounded-lg bg-white py-3.5 placeholder:text-secondary aria-invalid:outline-2 aria-invalid:outline-error'
       MultiCheckbox:
         properties:
           fieldsetClassAttribute: ''
-          labelClassAttribute: 'inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full bg-white pr-5 pl-4 text-body-s has-checked:bg-slate has-checked:text-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal has-aria-invalid:outline-2 has-aria-invalid:outline-error'
+          labelClassAttribute: 'inline-flex h-7.5 cursor-pointer items-center gap-2.5 rounded-full bg-white pr-5 pl-4 text-body-s has-checked:bg-slate has-checked:text-inverse has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-charcoal has-aria-invalid:outline-2 has-aria-invalid:outline-error'
           elementClassAttribute: 'size-4.5 shrink-0 cursor-pointer appearance-none rounded border-[1.5px] border-slate bg-white checked:border-yellow checked:bg-yellow focus-visible:outline-none'
       GridRow:
         properties:
