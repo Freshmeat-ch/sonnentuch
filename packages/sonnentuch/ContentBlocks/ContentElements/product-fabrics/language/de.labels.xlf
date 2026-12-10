@@ -7,8 +7,8 @@
         <target>Stoffe &amp; Dessins</target>
       </trans-unit>
       <trans-unit id="description">
-        <source>Dark band with fabric generator and dealer link (product pages)</source>
-        <target>Dunkles Band mit Stoffgenerator und Fachhändler-Link (Produktseiten)</target>
+        <source>Dark band with image in the arc, fabric generator and dealer link (product pages)</source>
+        <target>Dunkles Band mit Bild im Bogen, Stoffgenerator und Fachhändler-Link (Produktseiten)</target>
       </trans-unit>
       <trans-unit id="eyebrow.label">
         <source>Eyebrow</source>

@@ -13,3 +13,6 @@ fields:
   - identifier: bodytext
     useExistingField: true
     rows: 4
+  - identifier: image
+    useExistingField: true
+    maxitems: 1
