@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Pause button of a slideshow, required for content that changes by itself (WCAG 2.2.2). Pressed = paused.
+    Hidden with reduced motion: the images don't change then. Params: class (position).</f:comment>
+<button class="{class} group z-10 grid size-10 place-items-center rounded-full bg-white/85 text-primary transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:hidden" type="button" aria-pressed="false" data-slideshow-toggle>
+    <span class="sr-only"><f:translate key="LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:slideshow.pause" /></span>
+    <svg class="size-4 group-aria-pressed:hidden" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.5 1.5h2.5v9H2.5zM7 1.5h2.5v9H7z"/></svg>
+    <svg class="hidden size-4 group-aria-pressed:block" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.2l7.5 4.8L3 10.8z"/></svg>
+</button>
+</html>

@@ -1,0 +1,15 @@
+@layer components {
+    /* Crossfading images (slideshow.js). Until a slide is about to show it stays display: none, so its lazy image
+       does not load; without the script only the first image shows. */
+    [data-slide] {
+        transition: opacity 1.5s ease-in-out;
+    }
+
+    [data-slide]:not([data-slide="1"], [data-ready]) {
+        display: none;
+    }
+
+    [data-slideshow][data-running] [data-slide]:not([data-active]) {
+        opacity: 0;
+    }
+}

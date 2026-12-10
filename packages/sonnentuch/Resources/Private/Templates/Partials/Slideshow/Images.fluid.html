@@ -1,0 +1,9 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Images of a slideshow (slideshow.js), stacked; with one image just that image.
+    Params: images, class, sizes, loading (of the first image; the others are lazy and load shortly before their turn).</f:comment>
+<f:for each="{images}" as="image" iteration="iteration">
+    <f:image image="{image}" width="1600" srcset="{st:srcset(image: image, width: 1600)}" sizes="{sizes}"
+             loading="{f:if(condition: iteration.isFirst, then: loading, else: 'lazy')}" class="{class}"
+             style="object-position: {st:focusPosition(image: image)}" data="{slide: iteration.cycle}" />
+</f:for>
+</html>

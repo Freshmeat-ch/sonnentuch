@@ -29,7 +29,7 @@ fields:
     type: Text
   - identifier: image
     useExistingField: true
-    maxitems: 1
+    maxitems: 5
     # Free crop plus a focus area: the arc and the screen width cut the photo differently, the focus stays in view
     # (st:focusPosition). Default focus: the middle third, the same as the former centring.
     cropVariants:

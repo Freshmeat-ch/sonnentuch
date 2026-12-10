@@ -8,7 +8,13 @@
 
 <section class="hero hero-animated relative isolate overflow-hidden bg-white" aria-labelledby="hero-title-{data.uid}">
     <f:if condition="{data.image.0}">
-        <f:image image="{data.image.0}" width="1600" srcset="{st:srcset(image: data.image.0, width: 1600)}" sizes="(min-width: 1024px) 67vw, 100vw" class="hero-image" style="object-position: {st:focusPosition(image: data.image.0)}" />
+        <f:comment>display: contents keeps the images positioned against the section, as without the slideshow.</f:comment>
+        <div class="contents"{f:if(condition: '{data.image -> f:count()} > 1', then: ' data-slideshow')}>
+            <f:render partial="Slideshow/Images" arguments="{images: data.image, class: 'hero-image', sizes: '(min-width: 1024px) 67vw, 100vw', loading: 'eager'}" />
+            <f:if condition="{data.image -> f:count()} > 1">
+                <f:render partial="Slideshow/Toggle" arguments="{class: 'absolute top-4 left-gutter lg:top-auto lg:bottom-12 lg:left-header-gutter'}" />
+            </f:if>
+        </div>
     </f:if>
 
     <div class="hero-sun" aria-hidden="true"></div>

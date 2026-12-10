@@ -119,6 +119,9 @@
       <trans-unit id="gallery.next">
         <source>Next image</source>
       </trans-unit>
+      <trans-unit id="slideshow.pause">
+        <source>Pause image change</source>
+      </trans-unit>
       <trans-unit id="gallery.show">
         <source>Show image %1$s of %2$s</source>
       </trans-unit>

@@ -154,6 +154,10 @@
         <source>Previous image</source>
         <target>Vorheriges Bild</target>
       </trans-unit>
+      <trans-unit id="slideshow.pause">
+        <source>Pause image change</source>
+        <target>Bildwechsel anhalten</target>
+      </trans-unit>
       <trans-unit id="gallery.next">
         <source>Next image</source>
         <target>Nächstes Bild</target>
