@@ -37,6 +37,8 @@ fields:
       items:
         - label: 'Entdecken'
           value: 'Entdecken'
+        - label: 'Mehr erfahren'
+          value: 'Mehr erfahren'
   - identifier: show_subpages
     type: Checkbox
     renderType: checkboxToggle

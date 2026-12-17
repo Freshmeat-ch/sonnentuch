@@ -36,6 +36,8 @@ fields:
       items:
         - label: 'Entdecken'
           value: 'Entdecken'
+        - label: 'Mehr erfahren'
+          value: 'Mehr erfahren'
   - identifier: spacing
     type: Tab
   - identifier: space_before_class
