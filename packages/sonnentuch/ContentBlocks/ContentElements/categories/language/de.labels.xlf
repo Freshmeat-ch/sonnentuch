@@ -54,6 +54,14 @@
         <source>Spacing</source>
         <target>Abstand</target>
       </trans-unit>
+      <trans-unit id="tile_label.label">
+        <source>Text on the tiles</source>
+        <target>Text auf den Kacheln</target>
+      </trans-unit>
+      <trans-unit id="tile_label.description">
+        <source>Shown on every tile below its title. Leave empty for no text.</source>
+        <target>Erscheint auf jeder Kachel unter dem Titel. Leer lassen für keinen Text.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

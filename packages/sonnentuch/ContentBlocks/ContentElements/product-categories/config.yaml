@@ -24,11 +24,23 @@ fields:
         value: subpages
       - label: 'Subpages of the current page'
         value: current
-  # Tile text and product types come from the page tree (TypoScript menu), not from this element.
+  # Tile text and subpages come from the page tree (TypoScript menu), not from this element.
   - identifier: pages
     useExistingField: true
     displayCond: 'FIELD:variabel_productcategories_mode:!=:current'
     minitems: 1
+  - identifier: tile_label
+    type: Text
+    default: 'Entdecken'
+    max: 30
+    valuePicker:
+      items:
+        - label: 'Entdecken'
+          value: 'Entdecken'
+  - identifier: show_subpages
+    type: Checkbox
+    renderType: checkboxToggle
+    default: 1
   - identifier: spacing
     type: Tab
   - identifier: space_before_class

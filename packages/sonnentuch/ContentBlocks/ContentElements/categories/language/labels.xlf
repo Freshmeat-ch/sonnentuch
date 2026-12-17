@@ -40,6 +40,12 @@
       <trans-unit id="tabs.spacing">
         <source>Spacing</source>
       </trans-unit>
+      <trans-unit id="tile_label.label">
+        <source>Text on the tiles</source>
+      </trans-unit>
+      <trans-unit id="tile_label.description">
+        <source>Shown on every tile below its title. Leave empty for no text.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

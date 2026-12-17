@@ -13,6 +13,7 @@
 <f:section name="Content">
     <be:link.editRecord uid="{data.uid}" table="{data.mainType}">
         <p style="margin:0; font-weight:bold;">{data.header}</p>
+        <f:if condition="{data.tile_label}"><p style="margin:4px 0 0; font-size:12px; color:#6b7280;"><f:translate key="{cb:languagePath()}:tile_label.label"/>: «{data.tile_label}»</p></f:if>
         <f:comment>The subpages are only known to the frontend menu; tiles of the parent page would mislead.</f:comment>
         <f:if condition="{data.mode} == 'subpages' || {data.mode} == 'current'">
             <f:then>

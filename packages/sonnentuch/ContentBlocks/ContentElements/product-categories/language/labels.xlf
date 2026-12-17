@@ -3,10 +3,10 @@
   <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/product-categories">
     <body>
       <trans-unit id="title">
-        <source>Product categories</source>
+        <source>Page tiles (grid)</source>
       </trans-unit>
       <trans-unit id="description">
-        <source>Grid with one tile per selected page, its short text and its subpages as links</source>
+        <source>Grid with one tile per selected page, its short text and optionally its subpages as links</source>
       </trans-unit>
       <trans-unit id="header.label">
         <source>Title</source>
@@ -42,6 +42,18 @@
       </trans-unit>
       <trans-unit id="tabs.spacing">
         <source>Spacing</source>
+      </trans-unit>
+      <trans-unit id="tile_label.label">
+        <source>Text on the tiles</source>
+      </trans-unit>
+      <trans-unit id="tile_label.description">
+        <source>Shown on every tile below its title. Leave empty for no text.</source>
+      </trans-unit>
+      <trans-unit id="show_subpages.label">
+        <source>Show subpages</source>
+      </trans-unit>
+      <trans-unit id="show_subpages.description">
+        <source>Lists the subpages of each page as links below its tile.</source>
       </trans-unit>
     </body>
   </file>

@@ -28,6 +28,14 @@ fields:
     useExistingField: true
     displayCond: 'FIELD:variabel_categories_mode:!=:current'
     minitems: 1
+  - identifier: tile_label
+    type: Text
+    default: 'Entdecken'
+    max: 30
+    valuePicker:
+      items:
+        - label: 'Entdecken'
+          value: 'Entdecken'
   - identifier: spacing
     type: Tab
   - identifier: space_before_class

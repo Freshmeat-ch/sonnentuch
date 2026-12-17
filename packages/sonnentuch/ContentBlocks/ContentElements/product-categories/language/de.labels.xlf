@@ -3,12 +3,12 @@
   <file datatype="plaintext" original="labels.xlf" source-language="en" target-language="de" product-name="variabel/product-categories">
     <body>
       <trans-unit id="title">
-        <source>Product categories</source>
-        <target>Produktkategorien</target>
+        <source>Page tiles (grid)</source>
+        <target>Seitenkacheln (Raster)</target>
       </trans-unit>
       <trans-unit id="description">
-        <source>Grid with one tile per selected page, its short text and its subpages as links</source>
-        <target>Raster mit einer Kachel pro gewählter Seite, ihrem Kurztext und den Unterseiten als Links</target>
+        <source>Grid with one tile per selected page, its short text and optionally its subpages as links</source>
+        <target>Raster mit einer Kachel pro gewählter Seite, ihrem Kurztext und auf Wunsch den Unterseiten als Links</target>
       </trans-unit>
       <trans-unit id="header.label">
         <source>Title</source>
@@ -57,6 +57,22 @@
       <trans-unit id="tabs.spacing">
         <source>Spacing</source>
         <target>Abstand</target>
+      </trans-unit>
+      <trans-unit id="tile_label.label">
+        <source>Text on the tiles</source>
+        <target>Text auf den Kacheln</target>
+      </trans-unit>
+      <trans-unit id="tile_label.description">
+        <source>Shown on every tile below its title. Leave empty for no text.</source>
+        <target>Erscheint auf jeder Kachel unter dem Titel. Leer lassen für keinen Text.</target>
+      </trans-unit>
+      <trans-unit id="show_subpages.label">
+        <source>Show subpages</source>
+        <target>Unterseiten anzeigen</target>
+      </trans-unit>
+      <trans-unit id="show_subpages.description">
+        <source>Lists the subpages of each page as links below its tile.</source>
+        <target>Listet unter jeder Kachel die Unterseiten der Seite als Links auf.</target>
       </trans-unit>
     </body>
   </file>

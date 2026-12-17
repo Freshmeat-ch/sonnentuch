@@ -1,7 +1,7 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>
-    Product category tile (Figma «Kachel / Produktkategorie») for one page. Width comes from the caller.
-    Params: href, title, image (first page image of the menu item)
+    Page tile (Figma «Kachel / Produktkategorie») for one page. Width comes from the caller.
+    Params: href, title, image (first page image of the menu item), label (below the title, with the dot; none if empty)
     Hover/focus: image zooms 10%, gradient darkens, text moves up 17px, dot grows from 12 to 18px (via scale, so its centre stays put).
     Without page image the yellow fabric placeholder shows (design: always used when there is no fitting photo).
 </f:comment>
@@ -22,10 +22,12 @@
 
     <span class="absolute inset-x-6 bottom-7 flex flex-col items-start gap-2.5 transition-transform duration-500 ease-out group-hover:-translate-y-4.25 group-focus-visible:-translate-y-4.25">
         <span class="text-h3 text-inverse">{title}</span>
-        <span class="inline-flex items-center gap-2.5 text-label text-inverse uppercase">
-            <span class="dot transition-transform duration-500 group-hover:scale-150 group-focus-visible:scale-150" aria-hidden="true"></span>
-            Entdecken
-        </span>
+        <f:if condition="{label}">
+            <span class="inline-flex items-center gap-2.5 text-label text-inverse uppercase">
+                <span class="dot transition-transform duration-500 group-hover:scale-150 group-focus-visible:scale-150" aria-hidden="true"></span>
+                {label}
+            </span>
+        </f:if>
     </span>
 </a>
 </html>

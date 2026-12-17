@@ -1,5 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<f:comment>Products overview (Figma «Produkte – Übersicht»): per category the tile, its short text and the product types (subpages).
+<f:comment>Page tiles (Figma «Produkte – Übersicht»): per page the tile, its short text and optionally its subpages.
     The id is the target of «Produkte entdecken» in the hero (link with #c…).</f:comment>
 <section id="c{data.uid}" class="py-section" data-space-before="{data.space_before_class}" data-space-after="{data.space_after_class}" aria-labelledby="product-categories-title-{data.uid}">
     <div class="container-page">
@@ -13,11 +13,11 @@
         <ul class="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-y-14">
             <f:for each="{categories}" as="category">
                 <li class="flex flex-col gap-5">
-                    <f:render partial="CategoryTile" arguments="{href: category.link, title: category.title, image: category.files.0}" />
+                    <f:render partial="CategoryTile" arguments="{href: category.link, title: category.title, image: category.files.0, label: data.tile_label}" />
                     <f:if condition="{category.data.variabel_default_overview_text}">
                         <p class="text-body-s text-secondary">{category.data.variabel_default_overview_text -> f:format.nl2br()}</p>
                     </f:if>
-                    <f:if condition="{category.children}">
+                    <f:if condition="{data.show_subpages} && {category.children}">
                         <ul class="flex flex-col gap-2 text-body-s">
                             <f:for each="{category.children}" as="type">
                                 <li><a class="link-pill flex w-fit items-center gap-2" href="{type.link}">{type.title} <f:render partial="Icon/Arrow" /></a></li>
