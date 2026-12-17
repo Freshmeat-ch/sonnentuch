@@ -1,5 +1,14 @@
 @import "base/jquery-ui.css";
-@import url(https://fonts.googleapis.com/css?family=Rajdhani:400,300,500,600,700);
+@font-face {
+	font-family: 'Rajdhani';
+	font-weight: 400;
+	src: url(../fonts/rajdhani-400.woff2) format('woff2');
+}
+@font-face {
+	font-family: 'Rajdhani';
+	font-weight: 700;
+	src: url(../fonts/rajdhani-700.woff2) format('woff2');
+}
 
 body {
 	margin: 0;
