@@ -15,11 +15,12 @@ use TYPO3\CMS\Core\Resource\FileRepository;
 use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
 
 /**
- * The subpages the category slider shows, for its backend preview. The frontend gets them from a TypoScript
- * directory menu with includeNotInMenu, which does not run in the backend; keep both filters in sync.
+ * The subpages the tile elements show, for their backend previews. The frontend gets them from a TypoScript
+ * directory menu (the slider with includeNotInMenu, the grid without), which does not run in the backend; keep the
+ * filters in sync.
  * «media» holds the file references like the field of a page record, so the preview renders both alike.
  *
- * <st:subpages pageUid="{data.pid}" as="pages">…</st:subpages>
+ * <st:subpages pageUid="{data.pid}" inMenuOnly="1" as="pages">…</st:subpages>
  */
 #[Autoconfigure(public: true)]
 final class SubpagesViewHelper extends AbstractViewHelper
@@ -38,6 +39,7 @@ final class SubpagesViewHelper extends AbstractViewHelper
     {
         $this->registerArgument('pageUid', 'int', 'Page whose subpages are shown', true);
         $this->registerArgument('as', 'string', 'Variable name for the subpages', false, 'pages');
+        $this->registerArgument('inMenuOnly', 'bool', 'Leave out pages hidden in menus', false, false);
     }
 
     public function render(): string
@@ -48,7 +50,7 @@ final class SubpagesViewHelper extends AbstractViewHelper
             ->add(new HiddenRestriction())
             ->add(new StartTimeRestriction())
             ->add(new EndTimeRestriction());
-        $pages = $queryBuilder
+        $queryBuilder
             ->select('uid', 'title')
             ->from('pages')
             ->where(
@@ -56,7 +58,11 @@ final class SubpagesViewHelper extends AbstractViewHelper
                 $queryBuilder->expr()->eq('sys_language_uid', 0),
                 $queryBuilder->expr()->notIn('doktype', self::EXCLUDED_DOKTYPES),
             )
-            ->orderBy('sorting')
+            ->orderBy('sorting');
+        if ($this->arguments['inMenuOnly']) {
+            $queryBuilder->andWhere($queryBuilder->expr()->eq('nav_hide', 0));
+        }
+        $pages = $queryBuilder
             ->executeQuery()
             ->fetchAllAssociative();
         foreach ($pages as &$page) {
