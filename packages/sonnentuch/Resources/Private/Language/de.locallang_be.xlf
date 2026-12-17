@@ -90,6 +90,22 @@
         <source>H3</source>
         <target>H3</target>
       </trans-unit>
+      <trans-unit id="tabs.spacing">
+        <source>Spacing</source>
+        <target>Abstand</target>
+      </trans-unit>
+      <trans-unit id="tt_content.space_before_class">
+        <source>Spacing top</source>
+        <target>Abstand oben</target>
+      </trans-unit>
+      <trans-unit id="tt_content.space_after_class">
+        <source>Spacing bottom</source>
+        <target>Abstand unten</target>
+      </trans-unit>
+      <trans-unit id="tt_content.space_class.half">
+        <source>Half</source>
+        <target>Halb</target>
+      </trans-unit>
       <trans-unit id="tt_content.layout.white">
         <source>White (default)</source>
         <target>Weiss (Standard)</target>

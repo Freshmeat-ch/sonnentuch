@@ -8,7 +8,7 @@
     <f:defaultCase><f:variable name="grid" value="lg:grid-cols-2" /><f:variable name="textSpan" value="" /><f:variable name="imageSpan" value="" /><f:variable name="sizes" value="(min-width: 1440px) 620px, (min-width: 1024px) 43vw, 87vw" /></f:defaultCase>
 </f:switch>
 <div class="{f:render(partial: 'Background', arguments: {layout: data.layout}) -> f:format.trim()}" data-background="{data.layout}">
-    <div class="container-page grid gap-10 py-section {grid} lg:items-start xl:gap-18">
+    <div class="container-page grid gap-10 py-section {grid} lg:items-start xl:gap-18" data-space-before="{data.space_before_class}" data-space-after="{data.space_after_class}">
         <div class="{textSpan}">
             <f:render partial="ContentHeader" arguments="{data: data, class: 'mb-8 lg:mb-12'}" />
             <div class="rte">{data.bodytext -> f:format.html()}</div>

@@ -33,7 +33,7 @@
 </f:if>
 
 <f:if condition="{products} || {hasGroups}">
-    <div class="bg-sand py-section">
+    <div class="bg-sand py-section" data-space-before="{data.space_before_class}" data-space-after="{data.space_after_class}">
         <div class="container-page flex flex-col gap-16 lg:gap-24">
             <f:comment>Product type page (products directly below, «current» mode): title and abstract are its page head.
                 Category pages have no direct products and a page head element instead, so there is one h1.</f:comment>

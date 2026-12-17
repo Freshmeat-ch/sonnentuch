@@ -12,3 +12,15 @@
 @utility ps-content {
     padding-inline-start: max(var(--spacing-gutter), calc((100% - var(--container-page)) / 2));
 }
+
+/* «Abstand oben/unten: Halb» (tt_content.space_before_class / space_after_class). :where keeps it at the specificity
+   of py-section, so the breadcrumb, same-colour and two-columns rules that zero or set this padding still win. */
+@layer utilities {
+    .py-section:where([data-space-before="half"]) {
+        padding-top: calc(var(--spacing-section) / 2);
+    }
+
+    .py-section:where([data-space-after="half"]) {
+        padding-bottom: calc(var(--spacing-section) / 2);
+    }
+}

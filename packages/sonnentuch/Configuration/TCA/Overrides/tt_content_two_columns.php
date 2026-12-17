@@ -45,5 +45,6 @@ ExtensionManagementUtility::addTCAcolumns('tt_content', [
 
 $GLOBALS['TCA']['tt_content']['types']['variabel_twocolumns']['showitem'] = '
     layout, header, header_layout, tx_sonnentuch_column_width,
+    --div--;' . $ll . 'tabs.spacing, space_before_class, space_after_class,
 ';
 $GLOBALS['TCA']['tt_content']['types']['variabel_twocolumns']['previewRenderer'] = TwoColumnsPreviewRenderer::class;

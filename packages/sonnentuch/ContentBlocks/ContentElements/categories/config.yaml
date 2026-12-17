@@ -28,3 +28,9 @@ fields:
     useExistingField: true
     displayCond: 'FIELD:variabel_categories_mode:!=:current'
     minitems: 1
+  - identifier: spacing
+    type: Tab
+  - identifier: space_before_class
+    useExistingField: true
+  - identifier: space_after_class
+    useExistingField: true

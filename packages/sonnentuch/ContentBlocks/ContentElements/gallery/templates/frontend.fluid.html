@@ -22,7 +22,7 @@
 </f:if>
 
 <div class="{f:render(partial: 'Background', arguments: {layout: data.layout}) -> f:format.trim()}" data-background="{data.layout}">
-    <div class="container-page py-section">
+    <div class="container-page py-section" data-space-before="{data.space_before_class}" data-space-after="{data.space_after_class}">
         <f:render partial="ContentHeader" arguments="{data: data, class: 'mb-8 lg:mb-12'}" />
         <f:comment>Each link opens the image in the lightbox (lightbox.js); without JS it leads to the large image.</f:comment>
         <ul class="grid gap-5 lg:gap-8 {columnClasses}" data-lightbox-group>

@@ -41,6 +41,19 @@ TCEFORM {
       2 = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.layout.yellow
       3 = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.layout.slate
     }
+
+    # Halves the section padding on that side (css/utilities.css); only the elements with section padding show the fields.
+    space_before_class {
+      label = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.space_before_class
+      removeItems = extra-small, small, medium, large, extra-large
+      addItems.half = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.space_class.half
+    }
+
+    space_after_class {
+      label = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.space_after_class
+      removeItems = extra-small, small, medium, large, extra-large
+      addItems.half = LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:tt_content.space_class.half
+    }
   }
 
   # Set by SetBackendLayoutHook for news and product pages.

@@ -21,3 +21,9 @@ fields:
   - identifier: limit
     type: Number
     default: 3
+  - identifier: spacing
+    type: Tab
+  - identifier: space_before_class
+    useExistingField: true
+  - identifier: space_after_class
+    useExistingField: true

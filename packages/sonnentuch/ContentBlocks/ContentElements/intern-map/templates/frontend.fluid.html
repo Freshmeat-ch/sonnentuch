@@ -3,7 +3,7 @@
     Customer map of the internal area, filled by intern-map.js from InternMapRoute (data-url). The data never lies in
     the page: the route answers only users of the group «Intern». Icons st0–st7.png are the customer categories of NAV.
 </f:comment>
-<section class="container-page py-section" data-intern-map
+<section class="container-page py-section" data-space-before="{data.space_before_class}" data-space-after="{data.space_after_class}" data-intern-map
          data-url="/api/intern-map"
          data-api-key="{settings.googleMaps.apiKey}"
          data-icon-base="{f:uri.resource(path: 'EXT:sonnentuch/Resources/Public/Icons/InternMap/', useCacheBusting: false)}"

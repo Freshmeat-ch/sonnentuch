@@ -1,6 +1,6 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <div class="{f:render(partial: 'Background', arguments: {layout: data.layout}) -> f:format.trim()}" data-background="{data.layout}">
-    <div class="container-page py-section">
+    <div class="container-page py-section" data-space-before="{data.space_before_class}" data-space-after="{data.space_after_class}">
         <div class="max-w-200">
             <f:render partial="ContentHeader" arguments="{data: data, class: 'mb-8 lg:mb-12'}" />
             <div class="rte">{data.bodytext -> f:format.html()}</div>

@@ -17,3 +17,9 @@ fields:
     useExistingField: true
     enableRichtext: true
     required: true
+  - identifier: spacing
+    type: Tab
+  - identifier: space_before_class
+    useExistingField: true
+  - identifier: space_after_class
+    useExistingField: true

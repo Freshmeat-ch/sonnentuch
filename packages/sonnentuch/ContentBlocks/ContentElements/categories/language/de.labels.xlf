@@ -50,6 +50,10 @@
         <source>Subpages of this page</source>
         <target>Unterseiten dieser Seite</target>
       </trans-unit>
+      <trans-unit id="tabs.spacing">
+        <source>Spacing</source>
+        <target>Abstand</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

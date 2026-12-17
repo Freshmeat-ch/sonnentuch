@@ -47,3 +47,9 @@ fields:
         value: '50'
       - label: '2/3'
         value: '66'
+  - identifier: spacing
+    type: Tab
+  - identifier: space_before_class
+    useExistingField: true
+  - identifier: space_after_class
+    useExistingField: true

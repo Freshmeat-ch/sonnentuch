@@ -41,6 +41,9 @@
       <trans-unit id="preview.empty">
         <source>No product pages found. Groups are pages with product pages below them, their text is the field «Abstract».</source>
       </trans-unit>
+      <trans-unit id="tabs.spacing">
+        <source>Spacing</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

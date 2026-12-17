@@ -70,6 +70,10 @@
         <source>Colours are maintained in the folder «Farben».</source>
         <target>Die Farben werden im Ordner «Farben» gepflegt.</target>
       </trans-unit>
+      <trans-unit id="tabs.spacing">
+        <source>Spacing</source>
+        <target>Abstand</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

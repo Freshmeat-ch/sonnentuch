@@ -1,7 +1,7 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:comment>Products overview (Figma «Produkte – Übersicht»): per category the tile, its short text and the product types (subpages).
     The id is the target of «Produkte entdecken» in the hero (link with #c…).</f:comment>
-<section id="c{data.uid}" class="py-section" aria-labelledby="product-categories-title-{data.uid}">
+<section id="c{data.uid}" class="py-section" data-space-before="{data.space_before_class}" data-space-after="{data.space_after_class}" aria-labelledby="product-categories-title-{data.uid}">
     <div class="container-page">
         <div class="flex max-w-190 flex-col gap-4">
             <h2 id="product-categories-title-{data.uid}">{data.header}</h2>

@@ -96,3 +96,9 @@ fields:
         foreign_table: tx_sonnentuch_color
         foreign_table_where: 'AND {#tx_sonnentuch_color}.{#sys_language_uid} IN (-1, 0) ORDER BY tx_sonnentuch_color.sorting'
         minitems: 1
+  - identifier: spacing
+    type: Tab
+  - identifier: space_before_class
+    useExistingField: true
+  - identifier: space_after_class
+    useExistingField: true

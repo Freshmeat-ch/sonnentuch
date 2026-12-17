@@ -46,6 +46,10 @@
         <source>Text</source>
         <target>Text</target>
       </trans-unit>
+      <trans-unit id="tabs.spacing">
+        <source>Spacing</source>
+        <target>Abstand</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

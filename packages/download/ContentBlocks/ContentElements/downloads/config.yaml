@@ -89,3 +89,9 @@ fields:
           AND:
             - 'FIELD:source:=:folder'
             - 'FIELD:display:=:list'
+  - identifier: spacing
+    type: Tab
+  - identifier: space_before_class
+    useExistingField: true
+  - identifier: space_after_class
+    useExistingField: true

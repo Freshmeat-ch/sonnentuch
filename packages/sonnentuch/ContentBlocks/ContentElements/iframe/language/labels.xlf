@@ -23,6 +23,9 @@
       <trans-unit id="height.label">
         <source>Height in pixels</source>
       </trans-unit>
+      <trans-unit id="tabs.spacing">
+        <source>Spacing</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

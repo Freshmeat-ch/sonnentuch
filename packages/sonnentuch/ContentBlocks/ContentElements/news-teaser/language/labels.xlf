@@ -32,6 +32,9 @@
       <trans-unit id="preview.no_image">
         <source>No image</source>
       </trans-unit>
+      <trans-unit id="tabs.spacing">
+        <source>Spacing</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>

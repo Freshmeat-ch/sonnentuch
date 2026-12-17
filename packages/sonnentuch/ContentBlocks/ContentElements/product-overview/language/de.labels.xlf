@@ -54,6 +54,10 @@
         <source>No product pages found. Groups are pages with product pages below them, their text is the field «Abstract».</source>
         <target>Keine Produktseiten gefunden. Gruppen sind Seiten mit Produktseiten darunter, ihr Text ist das Feld «Abstract».</target>
       </trans-unit>
+      <trans-unit id="tabs.spacing">
+        <source>Spacing</source>
+        <target>Abstand</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

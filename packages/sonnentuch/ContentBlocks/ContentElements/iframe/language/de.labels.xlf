@@ -30,6 +30,10 @@
         <source>Height in pixels</source>
         <target>Höhe in Pixel</target>
       </trans-unit>
+      <trans-unit id="tabs.spacing">
+        <source>Spacing</source>
+        <target>Abstand</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

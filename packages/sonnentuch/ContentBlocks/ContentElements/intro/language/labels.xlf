@@ -35,6 +35,9 @@
       <trans-unit id="figures.text.label">
         <source>Text</source>
       </trans-unit>
+      <trans-unit id="tabs.spacing">
+        <source>Spacing</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
