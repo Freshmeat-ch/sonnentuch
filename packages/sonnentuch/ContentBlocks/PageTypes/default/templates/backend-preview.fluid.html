@@ -27,10 +27,7 @@
 <f:if condition="{data.media} || {data.overview_text}">
     <be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="media,variabel_default_overview_text">
         <div style="display:grid; grid-template-columns: fit-content(400px) 1fr; grid-gap:16px; margin-bottom:1rem;">
-            <f:if condition="{data.media}">
-                <f:then><f:image image="{data.media.0}" width="200c" height="200c" style="border-radius:12px; object-fit:cover;"/></f:then>
-                <f:else><span style="display:block; width:200px; height:200px; border-radius:12px; background:#f3f4f6;"></span></f:else>
-            </f:if>
+            <f:render partial="Backend/ImagePreview" arguments="{table: data.mainType, uid: data.uid, field: 'media', placeholder: 1}" />
             <div>
                 <p style="margin:0; font-size:12px; font-weight:bold; text-transform:uppercase;"><f:translate key="{cb:languagePath()}:tabs.page_image"/></p>
                 <f:if condition="{data.overview_text}">

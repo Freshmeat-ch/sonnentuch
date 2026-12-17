@@ -17,6 +17,9 @@
       <trans-unit id="preview.breadcrumb">
         <source>Breadcrumb</source>
       </trans-unit>
+      <trans-unit id="preview.hidden">
+        <source>Hidden</source>
+      </trans-unit>
       <trans-unit id="preview.background">
         <source>Background</source>
       </trans-unit>

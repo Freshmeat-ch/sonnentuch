@@ -1,0 +1,19 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+<f:comment>One image of a backend preview, greyed out with an icon if its reference is hidden (from st:fileReferences).
+    Params: image, width, height, radius</f:comment>
+<f:if condition="{image.properties.hidden}">
+    <f:then>
+        <span style="position:relative; display:block;" title="{f:translate(key: 'LLL:EXT:sonnentuch/Resources/Private/Language/locallang_be.xlf:preview.hidden')}">
+            <f:image image="{image}" width="{width}c" height="{height}c" style="display:block; border-radius:{radius}; object-fit:cover; filter:grayscale(1); opacity:0.4;"/>
+            <span style="position:absolute; top:8px; left:8px; display:flex; padding:3px; border-radius:999px; background:rgb(26 23 27 / 80%); color:#fff;"><core:icon identifier="actions-eye-slash" size="small" /></span>
+        </span>
+    </f:then>
+    <f:else>
+        <f:image image="{image}" width="{width}c" height="{height}c" style="display:block; border-radius:{radius}; object-fit:cover;"/>
+    </f:else>
+</f:if>
+</html>

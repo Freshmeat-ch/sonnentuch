@@ -1,16 +1,27 @@
 <html
     xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
     xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+    xmlns:st="http://typo3.org/ns/Variabel/Sonnentuch/ViewHelpers"
     data-namespace-typo3-fluid="true"
 >
-<f:comment>Backend previews: only the first image is shown; the badge tells how many more there are. Params: images</f:comment>
-<f:variable name="imageCount" value="{images -> f:count()}" />
-<f:if condition="{images.0}">
-    <span style="position:relative; display:inline-block;">
-        <f:image image="{images.0}" width="200c" height="200c" style="display:block; border-radius:12px; object-fit:cover;"/>
-        <f:if condition="{imageCount} > 1">
-            <span style="position:absolute; right:8px; bottom:8px; display:flex; align-items:center; gap:5px; padding:3px 8px; border-radius:999px; background:rgb(26 23 27 / 80%); color:#fff; font-size:12px; font-weight:bold;"><core:icon identifier="actions-image" size="small" />+{imageCount - 1}</span>
-        </f:if>
-    </span>
-</f:if>
+<f:comment>Backend previews: only the first image is shown, greyed out if its reference is hidden; the badge tells how
+    many more there are. Params: table, uid, field (of the record), round (circle like the page head),
+    placeholder (an empty box without any image)</f:comment>
+<st:fileReferences table="{table}" uid="{uid}" field="{field}" as="images">
+    <f:variable name="imageCount" value="{images -> f:count()}" />
+    <f:variable name="radius" value="{f:if(condition: round, then: '50%', else: '12px')}" />
+    <f:if condition="{images.0}">
+        <f:then>
+            <span style="position:relative; display:inline-block;">
+                <f:render partial="Backend/Thumbnail" arguments="{image: images.0, width: 200, height: 200, radius: radius}" />
+                <f:if condition="{imageCount} > 1">
+                    <span style="position:absolute; right:8px; bottom:8px; display:flex; align-items:center; gap:5px; padding:3px 8px; border-radius:999px; background:rgb(26 23 27 / 80%); color:#fff; font-size:12px; font-weight:bold;"><core:icon identifier="actions-image" size="small" />+{imageCount - 1}</span>
+                </f:if>
+            </span>
+        </f:then>
+        <f:else if="{placeholder}">
+            <span style="display:block; width:200px; height:200px; border-radius:{radius}; background:#f3f4f6;"></span>
+        </f:else>
+    </f:if>
+</st:fileReferences>
 </html>

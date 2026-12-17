@@ -8,9 +8,7 @@
 
 <be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="variabel_product_product_type,abstract,variabel_product_advantages,media">
     <div style="display:grid; grid-template-columns: fit-content(400px) 1fr; grid-gap:16px; margin-bottom:1rem;">
-        <f:if condition="{data.media}">
-            <f:render partial="Backend/ImagePreview" arguments="{images: data.media}" />
-        </f:if>
+        <f:render partial="Backend/ImagePreview" arguments="{table: data.mainType, uid: data.uid, field: 'media'}" />
         <div>
             <p style="margin:0; font-size:12px; font-weight:bold; text-transform:uppercase;">{data.product_type}</p>
             <p style="margin:8px 0 0;">{data.abstract}</p>

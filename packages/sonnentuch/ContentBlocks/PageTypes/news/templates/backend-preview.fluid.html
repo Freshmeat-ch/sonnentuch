@@ -8,9 +8,7 @@
 
 <be:link.editRecord uid="{data.uid}" table="{data.mainType}" fields="variabel_news_date,abstract,media">
     <div style="display:grid; grid-template-columns: fit-content(400px) 1fr; grid-gap:16px; margin-bottom:1rem;">
-        <f:if condition="{data.media}">
-            <f:render partial="Backend/ImagePreview" arguments="{images: data.media}" />
-        </f:if>
+        <f:render partial="Backend/ImagePreview" arguments="{table: data.mainType, uid: data.uid, field: 'media'}" />
         <div>
             <p style="margin:0; font-size:18px; font-weight:bold;"><f:format.date pattern="d. MMMM y">{data.date}</f:format.date></p>
             <p style="margin:8px 0 0;">{data.abstract}</p>

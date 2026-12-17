@@ -12,7 +12,7 @@
         <div style="display:flex; gap:16px; align-items:flex-start;{f:if(condition: '{data.image_position} == left', then: ' flex-direction:row-reverse; justify-content:flex-end;')}">
             <f:comment>Line breaks and block ends become spaces, otherwise stripTags glues the words together.</f:comment>
             <p style="margin:0; flex:1; font-size:12px; color:#6b7280;">{data.bodytext -> f:replace(search: {0: '<br />', 1: '</p>', 2: '</h2>', 3: '</h3>', 4: '</li>'}, replace: {0: ' ', 1: ' ', 2: ' ', 3: ' ', 4: ' '}) -> f:format.stripTags() -> f:format.crop(maxCharacters: 200, append: '…')}</p>
-            <f:render partial="Backend/ImagePreview" arguments="{images: data.image}" />
+            <f:render partial="Backend/ImagePreview" arguments="{table: data.mainType, uid: data.uid, field: 'image'}" />
         </div>
     </be:link.editRecord>
 </f:section>

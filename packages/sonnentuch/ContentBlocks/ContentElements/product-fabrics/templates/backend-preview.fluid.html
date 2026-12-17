@@ -11,9 +11,7 @@
         <div style="display:grid; grid-template-columns: fit-content(400px) 1fr; grid-gap:16px;">
             <f:if condition="{data.video.0}">
                 <f:then><f:render partial="Backend/Video" arguments="{video: data.video.0}" /></f:then>
-                <f:else if="{data.image.0}">
-                    <f:image image="{data.image.0}" width="200c" height="200c" style="border-radius:12px; object-fit:cover;"/>
-                </f:else>
+                <f:else><f:render partial="Backend/ImagePreview" arguments="{table: data.mainType, uid: data.uid, field: 'image'}" /></f:else>
             </f:if>
             <p style="margin:0; font-size:12px; color:#6b7280;">{data.bodytext -> f:format.crop(maxCharacters: 200, append: '…')}</p>
         </div>
