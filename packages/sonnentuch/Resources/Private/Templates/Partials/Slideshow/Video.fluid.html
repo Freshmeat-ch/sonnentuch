@@ -1,0 +1,7 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Silent looping video in place of the images (slideshow.js starts it). Until then, and with reduced motion,
+    the poster shows. Params: video, poster (image, optional), class.</f:comment>
+<video class="{class}" muted loop playsinline preload="none" aria-hidden="true"{f:if(condition: poster, then: ' poster="{f:uri.image(image: poster, width: 1600)}"')}>
+    <source src="{video.publicUrl}" type="{video.mimeType}">
+</video>
+</html>

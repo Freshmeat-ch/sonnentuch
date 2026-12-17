@@ -16,12 +16,16 @@
             </div>
         </div>
     </div>
-    <f:if condition="{data.image.0}">
-        <div class="photo-arc-media"{f:if(condition: '{data.image -> f:count()} > 1', then: ' data-slideshow')}>
-            <f:render partial="Slideshow/Images" arguments="{images: data.image, class: 'absolute inset-0 size-full object-cover', sizes: '(min-width: 1024px) 50vw, 100vw', loading: 'lazy'}" />
+    <f:variable name="moving" value="{f:if(condition: '{data.video.0} || {data.image -> f:count()} > 1', then: 1, else: 0)}" />
+    <f:if condition="{data.image.0} || {data.video.0}">
+        <div class="photo-arc-media"{f:if(condition: moving, then: ' data-slideshow')}>
+            <f:if condition="{data.video.0}">
+                <f:then><f:render partial="Slideshow/Video" arguments="{video: data.video.0, poster: data.image.0, class: 'absolute inset-0 size-full object-cover'}" /></f:then>
+                <f:else><f:render partial="Slideshow/Images" arguments="{images: data.image, class: 'absolute inset-0 size-full object-cover', sizes: '(min-width: 1024px) 50vw, 100vw', loading: 'lazy'}" /></f:else>
+            </f:if>
             <div class="photo-arc-ring" aria-hidden="true"></div>
-            <f:if condition="{data.image -> f:count()} > 1">
-                <f:render partial="Slideshow/Toggle" arguments="{class: 'absolute bottom-4 left-gutter lg:right-6 lg:bottom-6 lg:left-auto'}" />
+            <f:if condition="{moving}">
+                <f:render partial="Slideshow/Toggle" arguments="{class: 'absolute bottom-4 left-gutter lg:right-6 lg:bottom-6 lg:left-auto', video: data.video.0}" />
             </f:if>
         </div>
     </f:if>

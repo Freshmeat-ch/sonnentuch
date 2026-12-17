@@ -42,6 +42,14 @@
         <source>Link</source>
         <target>Link</target>
       </trans-unit>
+      <trans-unit id="video.label">
+        <source>Video</source>
+        <target>Video</target>
+      </trans-unit>
+      <trans-unit id="video.description">
+        <source>Silent, looping MP4 or WebM in place of the images. The first image is shown as its poster until it plays and with reduced motion.</source>
+        <target>Stummes MP4 oder WebM in Schleife anstelle der Bilder. Das erste Bild erscheint als Standbild, bis es läuft, und bei reduzierter Bewegung.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

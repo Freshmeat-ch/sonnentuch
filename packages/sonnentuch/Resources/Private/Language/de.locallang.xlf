@@ -154,6 +154,10 @@
         <source>Previous image</source>
         <target>Vorheriges Bild</target>
       </trans-unit>
+      <trans-unit id="video.pause">
+        <source>Pause video</source>
+        <target>Video anhalten</target>
+      </trans-unit>
       <trans-unit id="slideshow.pause">
         <source>Pause image change</source>
         <target>Bildwechsel anhalten</target>

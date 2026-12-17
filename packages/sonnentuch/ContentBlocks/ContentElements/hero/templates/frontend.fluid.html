@@ -7,12 +7,16 @@
 </f:asset.script>
 
 <section class="hero hero-animated relative isolate overflow-hidden bg-white" aria-labelledby="hero-title-{data.uid}">
-    <f:if condition="{data.image.0}">
+    <f:variable name="moving" value="{f:if(condition: '{data.video.0} || {data.image -> f:count()} > 1', then: 1, else: 0)}" />
+    <f:if condition="{data.image.0} || {data.video.0}">
         <f:comment>display: contents keeps the images positioned against the section, as without the slideshow.</f:comment>
-        <div class="contents"{f:if(condition: '{data.image -> f:count()} > 1', then: ' data-slideshow')}>
-            <f:render partial="Slideshow/Images" arguments="{images: data.image, class: 'hero-image', sizes: '(min-width: 1024px) 67vw, 100vw', loading: 'eager'}" />
-            <f:if condition="{data.image -> f:count()} > 1">
-                <f:render partial="Slideshow/Toggle" arguments="{class: 'absolute top-4 left-gutter lg:top-auto lg:bottom-12 lg:left-header-gutter'}" />
+        <div class="contents"{f:if(condition: moving, then: ' data-slideshow')}>
+            <f:if condition="{data.video.0}">
+                <f:then><f:render partial="Slideshow/Video" arguments="{video: data.video.0, poster: data.image.0, class: 'hero-image'}" /></f:then>
+                <f:else><f:render partial="Slideshow/Images" arguments="{images: data.image, class: 'hero-image', sizes: '(min-width: 1024px) 67vw, 100vw', loading: 'eager'}" /></f:else>
+            </f:if>
+            <f:if condition="{moving}">
+                <f:render partial="Slideshow/Toggle" arguments="{class: 'absolute top-4 left-gutter lg:top-auto lg:bottom-12 lg:left-header-gutter', video: data.video.0}" />
             </f:if>
         </div>
     </f:if>

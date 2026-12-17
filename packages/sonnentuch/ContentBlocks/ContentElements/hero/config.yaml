@@ -34,6 +34,10 @@ fields:
           y: 0.333
           width: 0.333
           height: 0.333
+  - identifier: video
+    type: File
+    allowed: mp4,webm
+    maxitems: 1
   - identifier: buttons
     type: Tab
   - identifier: primary_button

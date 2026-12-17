@@ -18,7 +18,7 @@
         position: relative;
         height: min(75vw, 28rem);
 
-        img {
+        img, video {
             clip-path: circle(var(--radius) at 50% var(--radius));
         }
 
@@ -30,7 +30,7 @@
             right: 0;
             height: auto;
 
-            img {
+            img, video {
                 clip-path: circle(var(--radius) at var(--radius) 50%);
             }
         }

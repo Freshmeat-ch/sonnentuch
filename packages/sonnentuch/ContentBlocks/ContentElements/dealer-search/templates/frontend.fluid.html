@@ -10,10 +10,16 @@
             <f:render partial="Button" arguments="{variant: 'primary', label: '{f:translate(key: \'LLL:EXT:sonnentuch/Resources/Private/Language/locallang.xlf:cta.dealerSearch\')}', href: dealerSearchLink}" />
         </div>
     </div>
-    <f:if condition="{data.image.0}">
-        <div class="photo-arc-media">
-            <f:image image="{data.image.0}" width="1600" srcset="{st:srcset(image: data.image.0, width: 1600)}" sizes="(min-width: 1024px) 50vw, 100vw" loading="lazy" class="size-full object-cover" style="object-position: {st:focusPosition(image: data.image.0)}" />
+    <f:if condition="{data.image.0} || {data.video.0}">
+        <div class="photo-arc-media"{f:if(condition: data.video.0, then: ' data-slideshow')}>
+            <f:if condition="{data.video.0}">
+                <f:then><f:render partial="Slideshow/Video" arguments="{video: data.video.0, poster: data.image.0, class: 'size-full object-cover'}" /></f:then>
+                <f:else><f:image image="{data.image.0}" width="1600" srcset="{st:srcset(image: data.image.0, width: 1600)}" sizes="(min-width: 1024px) 50vw, 100vw" loading="lazy" class="size-full object-cover" style="object-position: {st:focusPosition(image: data.image.0)}" /></f:else>
+            </f:if>
             <div class="photo-arc-ring" aria-hidden="true"></div>
+            <f:if condition="{data.video.0}">
+                <f:render partial="Slideshow/Toggle" arguments="{class: 'absolute bottom-4 left-gutter lg:right-6 lg:bottom-6 lg:left-auto', video: 1}" />
+            </f:if>
         </div>
     </f:if>
 </section>

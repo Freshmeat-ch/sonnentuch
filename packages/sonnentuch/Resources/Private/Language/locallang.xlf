@@ -119,6 +119,9 @@
       <trans-unit id="gallery.next">
         <source>Next image</source>
       </trans-unit>
+      <trans-unit id="video.pause">
+        <source>Pause video</source>
+      </trans-unit>
       <trans-unit id="slideshow.pause">
         <source>Pause image change</source>
       </trans-unit>
