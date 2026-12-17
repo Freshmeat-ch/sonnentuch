@@ -3,7 +3,7 @@
   <file datatype="plaintext" original="labels.xlf" source-language="en" product-name="variabel/categories">
     <body>
       <trans-unit id="title">
-        <source>Categories (slider)</source>
+        <source>Page tiles (slider)</source>
       </trans-unit>
       <trans-unit id="description">
         <source>Slider with one tile per selected page (page title and page image)</source>
