@@ -39,3 +39,21 @@
         }
     }
 }
+
+@layer utilities {
+    /* From lg the breadcrumb lies on the page head's text column, so the photo starts right below the header.
+       A utility, to outweigh the sand background of Pages/Default; the list ends where .photo-arc-content does. */
+    .breadcrumb-bar:has(+ .page-head) {
+        @variant lg {
+            position: absolute;
+            inset-inline: 0;
+            top: 0;
+            z-index: 10;
+            background-color: transparent;
+
+            ol {
+                max-width: calc(50.4vw - max(var(--spacing-gutter), (100vw - var(--container-page)) / 2) - 2.5rem);
+            }
+        }
+    }
+}
